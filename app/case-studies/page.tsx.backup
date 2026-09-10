@@ -1,0 +1,851 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BarChart3,
+  BriefcaseBusiness,
+  CheckCircle2,
+  ChevronRight,
+  Database,
+  PackageCheck,
+  Search,
+  Target,
+  TrendingUp,
+} from "lucide-react";
+
+type Accent = "orange" | "blue" | "cyan" | "pink";
+
+type EvidenceImage = {
+  src: string;
+  caption: string;
+};
+
+type CaseStudy = {
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  problem: string;
+  approach: string[];
+  skills: string[];
+  accent: Accent;
+  images: EvidenceImage[];
+};
+
+const caseStudies: CaseStudy[] = [
+  {
+    number: "01",
+    category: "AMAZON · LISTING",
+    title: "Amazon Listing Optimization",
+    description:
+      "Improving Amazon product pages through structured content, keyword placement, catalog quality, and conversion-focused listing optimization.",
+    problem:
+      "Listings can lose visibility and conversions when content is poorly structured, keywords are not strategically placed, or product information is unclear.",
+    approach: [
+      "Review existing listing structure",
+      "Analyze keywords and search intent",
+      "Improve title and bullet-point structure",
+      "Review product description and content",
+      "Identify conversion and content gaps",
+    ],
+    skills: [
+      "Amazon SEO",
+      "Keyword Research",
+      "Listing Optimization",
+      "Catalog Management",
+    ],
+    accent: "orange",
+    images: [
+      {
+        src: "/images/case-studies/listing/listing-optimization-1.png",
+        caption: "Amazon listing workflow and product-page review",
+      },
+      {
+        src: "/images/case-studies/listing/listing-optimization-2.png",
+        caption:
+          "Keyword and content structure used for listing optimization",
+      },
+      {
+        src: "/images/case-studies/listing/listing-optimization-3.png",
+        caption: "Product title and bullet-point content optimization",
+      },
+      {
+        src: "/images/case-studies/listing/listing-optimization-4.png",
+        caption: "Listing quality and catalog-content review",
+      },
+    ],
+  },
+
+  {
+    number: "02",
+    category: "AMAZON · PPC",
+    title: "Amazon PPC Management",
+    description:
+      "Structured Amazon advertising workflows covering campaign organization, keyword analysis, bid decisions, and performance monitoring.",
+    problem:
+      "PPC performance can become difficult to manage when campaigns, keywords, search terms, and budgets are not organized around clear objectives.",
+    approach: [
+      "Review campaign structure",
+      "Analyze keyword performance",
+      "Review search-term data",
+      "Identify optimization opportunities",
+      "Monitor advertising performance",
+    ],
+    skills: [
+      "Amazon PPC",
+      "Keyword Analysis",
+      "Campaign Management",
+      "Performance Analysis",
+    ],
+    accent: "blue",
+    images: [
+      {
+        src: "/images/case-studies/ppc/ppc-management-1.png",
+        caption: "Amazon advertising campaign management workflow",
+      },
+      {
+        src: "/images/case-studies/ppc/ppc-management-2.png",
+        caption: "PPC keyword and search-term performance analysis",
+      },
+      {
+        src: "/images/case-studies/ppc/ppc-management-3.png",
+        caption: "Advertising performance review and optimization data",
+      },
+      {
+        src: "/images/case-studies/ppc/ppc-management-4.png",
+        caption: "Campaign, bid, and budget management evidence",
+      },
+    ],
+  },
+
+  {
+    number: "03",
+    category: "AMAZON · RESEARCH",
+    title: "Product Research & Hunting",
+    description:
+      "Researching product opportunities using marketplace demand, competition, keywords, profitability, and product potential.",
+    problem:
+      "Choosing products without structured research can lead to highly competitive markets, weak demand, or poor profitability.",
+    approach: [
+      "Research potential product opportunities",
+      "Analyze competition",
+      "Review demand indicators",
+      "Study relevant keywords",
+      "Compare product opportunities",
+    ],
+    skills: [
+      "Product Hunting",
+      "Market Research",
+      "Competitor Research",
+      "Helium 10",
+    ],
+    accent: "cyan",
+    images: [
+      {
+        src: "/images/case-studies/product-research/product-research-1.png",
+        caption: "Product opportunity research and marketplace discovery",
+      },
+      {
+        src: "/images/case-studies/product-research/product-research-2.png",
+        caption:
+          "Competition, demand, and keyword research evidence",
+      },
+      {
+        src: "/images/case-studies/product-research/product-research-3.png",
+        caption: "Product comparison and opportunity evaluation",
+      },
+    ],
+  },
+
+  {
+    number: "04",
+    category: "AMAZON · FBA",
+    title: "FBA & Inventory Operations",
+    description:
+      "Supporting Amazon FBA workflows through inventory monitoring, shipment planning, stock management, and operational execution.",
+    problem:
+      "Poor inventory planning can create stockouts, excess inventory, shipment delays, or unnecessary operational pressure.",
+    approach: [
+      "Monitor inventory position",
+      "Review stock requirements",
+      "Prepare shipment workflows",
+      "Work with Amazon inventory data",
+      "Support replenishment decisions",
+    ],
+    skills: [
+      "FBA",
+      "Inventory Management",
+      "Shipment Planning",
+      "Seller Central",
+    ],
+    accent: "pink",
+    images: [
+      {
+        src: "/images/case-studies/fba-inventory/fba-inventory-1.png",
+        caption: "Amazon FBA inventory monitoring and stock position",
+      },
+      {
+        src: "/images/case-studies/fba-inventory/fba-inventory-2.png",
+        caption: "FBA shipment and inventory workflow evidence",
+      },
+      {
+        src: "/images/case-studies/fba-inventory/fba-inventory-3.png",
+        caption: "Inventory planning and replenishment review",
+      },
+      {
+        src: "/images/case-studies/fba-inventory/fba-inventory-4.png",
+        caption: "Amazon inventory operations and fulfillment data",
+      },
+    ],
+  },
+
+  {
+    number: "05",
+    category: "E-COMMERCE · ANALYTICS",
+    title: "E-commerce Analytics & Reporting",
+    description:
+      "Turning marketplace and business data into structured reports that support better operational and commercial decisions.",
+    problem:
+      "Raw marketplace data becomes difficult to act on when important performance indicators are scattered across multiple reports and tools.",
+    approach: [
+      "Collect relevant business data",
+      "Organize operational metrics",
+      "Analyze marketplace performance",
+      "Identify trends and issues",
+      "Present findings for decision making",
+    ],
+    skills: [
+      "Excel",
+      "Power BI",
+      "Tableau",
+      "Data Analysis",
+    ],
+    accent: "blue",
+    images: [
+      {
+        src: "/images/case-studies/analytics/ecommerce-analytics-1.png",
+        caption: "E-commerce sales and business reporting dashboard",
+      },
+      {
+        src: "/images/case-studies/analytics/ecommerce-analytics-2.png",
+        caption: "Monthly performance analysis and reporting workflow",
+      },
+      {
+        src: "/images/case-studies/analytics/ecommerce-analytics-3.png",
+        caption:
+          "Structured marketplace data prepared for decision making",
+      },
+    ],
+  },
+
+  {
+    number: "06",
+    category: "DATA · AI",
+    title: "Data Science & AI Projects",
+    description:
+      "Applying machine learning, deep learning, computer vision, and Generative AI concepts to research and practical problem solving.",
+    problem:
+      "Complex business and research problems often require more than conventional reporting and benefit from machine learning and AI-based approaches.",
+    approach: [
+      "Define the analytical problem",
+      "Prepare and analyze data",
+      "Develop machine learning or deep learning workflows",
+      "Evaluate model performance",
+      "Translate results into useful insights",
+    ],
+    skills: [
+      "Python",
+      "Machine Learning",
+      "Deep Learning",
+      "Generative AI",
+    ],
+    accent: "cyan",
+    images: [
+      {
+        src: "/images/case-studies/data-science-ai/data-science-ai-1.png",
+        caption:
+          "Data Science project workflow and model development evidence",
+      },
+      {
+        src: "/images/case-studies/data-science-ai/data-science-ai-2.png",
+        caption:
+          "Machine learning or deep learning analysis workflow",
+      },
+      {
+        src: "/images/case-studies/data-science-ai/data-science-ai-3.png",
+        caption:
+          "Model evaluation, visualization, and analytical results",
+      },
+      {
+        src: "/images/case-studies/data-science-ai/data-science-ai-4.png",
+        caption:
+          "AI-based research or practical solution evidence",
+      },
+    ],
+  },
+];
+
+const accentStyles: Record<
+  Accent,
+  {
+    text: string;
+    bg: string;
+    border: string;
+    gradient: string;
+  }
+> = {
+  orange: {
+    text: "text-orange-400",
+    bg: "bg-orange-500/10",
+    border: "border-orange-400/20",
+    gradient: "from-orange-500/20",
+  },
+
+  blue: {
+    text: "text-blue-400",
+    bg: "bg-blue-500/10",
+    border: "border-blue-400/20",
+    gradient: "from-blue-500/20",
+  },
+
+  cyan: {
+    text: "text-cyan-400",
+    bg: "bg-cyan-500/10",
+    border: "border-cyan-400/20",
+    gradient: "from-cyan-500/20",
+  },
+
+  pink: {
+    text: "text-pink-400",
+    bg: "bg-pink-500/10",
+    border: "border-pink-400/20",
+    gradient: "from-pink-500/20",
+  },
+};
+
+const icons = [
+  Search,
+  Target,
+  BarChart3,
+  PackageCheck,
+  TrendingUp,
+  Database,
+];
+
+export default function CaseStudiesPage() {
+  return (
+    <main className="min-h-screen overflow-hidden bg-[#060a11] text-white">
+
+      {/* ============================================================
+          HERO
+      ============================================================ */}
+
+      <section className="relative overflow-hidden border-b border-white/[0.07]">
+
+        <div className="pointer-events-none absolute -left-56 -top-48 h-[650px] w-[650px] rounded-full bg-blue-600/[0.09] blur-[160px]" />
+
+        <div className="pointer-events-none absolute -right-56 top-0 h-[600px] w-[600px] rounded-full bg-orange-500/[0.07] blur-[160px]" />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.8) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+        />
+
+        <div className="relative mx-auto max-w-[1200px] px-5 py-20 sm:px-8 lg:py-28">
+
+          <div className="max-w-4xl">
+
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/20 bg-orange-500/[0.07] px-4 py-2">
+
+              <BriefcaseBusiness
+                size={12}
+                className="text-orange-400"
+              />
+
+              <span className="text-[9px] font-black uppercase tracking-[0.24em] text-orange-300">
+                Selected Case Studies
+              </span>
+
+            </div>
+
+            <h1 className="mt-7 text-[clamp(3rem,7vw,6.5rem)] font-black leading-[0.86] tracking-[-0.07em]">
+
+              Real workflows.
+
+              <span className="block bg-gradient-to-r from-orange-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                Structured thinking.
+              </span>
+
+            </h1>
+
+            <p className="mt-7 max-w-3xl text-base leading-8 text-slate-400 sm:text-lg">
+              A selection of Amazon marketplace, e-commerce, analytics,
+              Data Science, and AI work organized around practical problems,
+              workflows, and evidence.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+
+              <span className="rounded-full border border-blue-400/20 bg-blue-500/10 px-4 py-2 text-[9px] font-black uppercase tracking-[0.12em] text-blue-300">
+                Amazon
+              </span>
+
+              <span className="rounded-full border border-orange-400/20 bg-orange-500/10 px-4 py-2 text-[9px] font-black uppercase tracking-[0.12em] text-orange-300">
+                E-commerce
+              </span>
+
+              <span className="rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-2 text-[9px] font-black uppercase tracking-[0.12em] text-cyan-300">
+                Data
+              </span>
+
+              <span className="rounded-full border border-pink-400/20 bg-pink-500/10 px-4 py-2 text-[9px] font-black uppercase tracking-[0.12em] text-pink-300">
+                AI
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* ============================================================
+          CASE STUDIES
+      ============================================================ */}
+
+      <section className="bg-[#070b12]">
+
+        <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 lg:py-28">
+
+          <div className="mb-12">
+
+            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-blue-400">
+              Portfolio Work
+            </p>
+
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.055em] text-white sm:text-5xl">
+              How I approach the work.
+            </h2>
+
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500">
+              Real screenshots are presented with each workflow so visitors
+              can see the type of marketplace, analytics, and technical work
+              behind the case study.
+            </p>
+
+          </div>
+
+          <div className="grid gap-8">
+
+            {caseStudies.map((study, index) => {
+
+              const styles = accentStyles[study.accent];
+
+              const Icon = icons[index];
+
+              return (
+
+                <article
+                  key={study.number}
+                  className="overflow-hidden rounded-[2rem] border border-white/[0.08] bg-[#0b111a] transition duration-300 hover:-translate-y-1 hover:border-white/[0.14] hover:shadow-[0_30px_90px_rgba(0,0,0,.25)]"
+                >
+
+                  <div className="grid lg:grid-cols-[1fr_1.15fr]">
+
+                    {/* ==================================================
+                        REAL IMAGE GALLERY
+                    ================================================== */}
+
+                    <div className="relative overflow-hidden border-b border-white/[0.07] bg-[#0d1420] p-4 sm:p-6 lg:border-b-0 lg:border-r">
+
+                      <div
+                        className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${styles.gradient} via-transparent to-transparent opacity-60`}
+                      />
+
+                      <div
+                        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(rgba(255,255,255,.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.8) 1px, transparent 1px)",
+                          backgroundSize: "40px 40px",
+                        }}
+                      />
+
+                      <div className="relative mb-4 flex items-center justify-between gap-3">
+
+                        <span
+                          className={`rounded-full border ${styles.border} ${styles.bg} px-3 py-1.5 text-[8px] font-black uppercase tracking-[0.18em] ${styles.text}`}
+                        >
+                          Case Study {study.number}
+                        </span>
+
+                        <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-600">
+                          {study.images.length}{" "}
+                          {study.images.length === 1
+                            ? "Evidence Image"
+                            : "Evidence Images"}
+                        </span>
+
+                      </div>
+
+                      <div className="relative grid grid-cols-2 gap-3">
+
+                        {study.images.map((image, imageIndex) => (
+
+                          <figure
+                            key={image.src}
+                            className={`group/image relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111a27] shadow-[0_15px_45px_rgba(0,0,0,.18)] ${
+                              imageIndex === 0
+                                ? "col-span-2 aspect-[16/9]"
+                                : "aspect-[4/3]"
+                            }`}
+                          >
+
+                            <Image
+                              src={image.src}
+                              alt={`${study.title} — ${image.caption}`}
+                              fill
+                              sizes={
+                                imageIndex === 0
+                                  ? "(max-width: 1024px) 100vw, 46vw"
+                                  : "(max-width: 1024px) 50vw, 23vw"
+                              }
+                              className="object-contain p-1 transition duration-500 group-hover/image:scale-[1.025]"
+                              priority={
+                                study.number === "01" &&
+                                imageIndex === 0
+                              }
+                            />
+
+                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pb-3 pt-10">
+
+                              <figcaption className="text-[9px] font-semibold leading-4 text-white/90">
+                                {image.caption}
+                              </figcaption>
+
+                            </div>
+
+                            <span
+                              className={`absolute left-3 top-3 rounded-full border ${styles.border} bg-black/60 px-2 py-1 text-[8px] font-black text-white/80 backdrop-blur-sm`}
+                            >
+                              {String(imageIndex + 1).padStart(2, "0")}
+                            </span>
+
+                          </figure>
+
+                        ))}
+
+                      </div>
+
+                    </div>
+
+                    {/* ==================================================
+                        CONTENT
+                    ================================================== */}
+
+                    <div className="p-7 sm:p-9 lg:p-11">
+
+                      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
+
+                        <div>
+
+                          <div className="flex items-center gap-3">
+
+                            <div
+                              className={`flex h-10 w-10 items-center justify-center rounded-xl border ${styles.border} ${styles.bg}`}
+                            >
+
+                              <Icon
+                                size={17}
+                                className={styles.text}
+                              />
+
+                            </div>
+
+                            <p
+                              className={`text-[8px] font-black uppercase tracking-[0.2em] ${styles.text}`}
+                            >
+                              {study.category}
+                            </p>
+
+                          </div>
+
+                          <h3 className="mt-6 text-2xl font-black tracking-[-0.035em] text-white sm:text-3xl">
+                            {study.title}
+                          </h3>
+
+                        </div>
+
+                        <span className="text-4xl font-black tracking-[-0.06em] text-white/[0.05]">
+                          {study.number}
+                        </span>
+
+                      </div>
+
+                      <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-400">
+                        {study.description}
+                      </p>
+
+                      {/* BUSINESS PROBLEM */}
+
+                      <div className="mt-8 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
+
+                        <p className="text-[8px] font-black uppercase tracking-[0.2em] text-orange-400">
+                          Business Problem
+                        </p>
+
+                        <p className="mt-3 text-xs leading-6 text-slate-400">
+                          {study.problem}
+                        </p>
+
+                      </div>
+
+                      {/* APPROACH */}
+
+                      <div className="mt-7">
+
+                        <p className="text-[8px] font-black uppercase tracking-[0.2em] text-blue-400">
+                          Approach
+                        </p>
+
+                        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+
+                          {study.approach.map((step) => (
+
+                            <div
+                              key={step}
+                              className="flex items-start gap-3"
+                            >
+
+                              <CheckCircle2
+                                size={14}
+                                className={`mt-0.5 shrink-0 ${styles.text}`}
+                              />
+
+                              <span className="text-xs leading-5 text-slate-400">
+                                {step}
+                              </span>
+
+                            </div>
+
+                          ))}
+
+                        </div>
+
+                      </div>
+
+                      {/* SKILLS */}
+
+                      <div className="mt-8 flex flex-wrap gap-2">
+
+                        {study.skills.map((skill) => (
+
+                          <span
+                            key={skill}
+                            className={`rounded-lg border ${styles.border} ${styles.bg} px-3 py-2 text-[9px] font-bold ${styles.text}`}
+                          >
+                            {skill}
+                          </span>
+
+                        ))}
+
+                      </div>
+
+                      {/* ACTION */}
+
+                      <div className="mt-9 border-t border-white/[0.07] pt-6">
+
+                        <Link
+                          href="/contact"
+                          className="group/link inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.14em] text-white"
+                        >
+
+                          Discuss a Similar Project
+
+                          <ArrowRight
+                            size={14}
+                            className={`transition-transform group-hover/link:translate-x-1 ${styles.text}`}
+                          />
+
+                        </Link>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </article>
+
+              );
+
+            })}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* ============================================================
+          METHODOLOGY
+      ============================================================ */}
+
+      <section className="border-y border-white/[0.07] bg-[#090e17]">
+
+        <div className="mx-auto max-w-[1100px] px-5 py-20 sm:px-8 lg:py-24">
+
+          <div className="text-center">
+
+            <p className="text-[10px] font-black uppercase tracking-[0.25em] text-cyan-400">
+              Working Philosophy
+            </p>
+
+            <h2 className="mt-4 text-4xl font-black tracking-[-0.055em] text-white sm:text-5xl">
+              Research → Execute → Measure → Improve
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-400">
+              The goal is not simply to complete marketplace tasks.
+              The workflow is structured around understanding the problem,
+              taking action, measuring what happens, and improving the
+              process.
+            </p>
+
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            {[
+              {
+                number: "01",
+                title: "Research",
+                text: "Understand the market, product, customer, competition, and available data.",
+              },
+              {
+                number: "02",
+                title: "Execute",
+                text: "Apply structured marketplace, analytical, or technical workflows.",
+              },
+              {
+                number: "03",
+                title: "Measure",
+                text: "Review performance indicators, results, errors, and opportunities.",
+              },
+              {
+                number: "04",
+                title: "Improve",
+                text: "Use the findings to optimize the next decision or workflow.",
+              },
+            ].map((item) => (
+
+              <div
+                key={item.number}
+                className="rounded-[1.5rem] border border-white/[0.08] bg-white/[0.025] p-6 transition hover:-translate-y-1 hover:border-white/[0.15]"
+              >
+
+                <span className="text-[9px] font-black text-slate-600">
+                  {item.number}
+                </span>
+
+                <h3 className="mt-5 text-lg font-black text-white">
+                  {item.title}
+                </h3>
+
+                <p className="mt-3 text-xs leading-6 text-slate-400">
+                  {item.text}
+                </p>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* ============================================================
+          FINAL CTA
+      ============================================================ */}
+
+      <section className="bg-[#060a11]">
+
+        <div className="mx-auto max-w-[1100px] px-5 py-16 sm:px-8 lg:py-24">
+
+          <div className="relative overflow-hidden rounded-[2rem] border border-blue-400/20 bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 p-8 shadow-[0_30px_90px_rgba(37,99,235,.16)] sm:p-12">
+
+            <div className="pointer-events-none absolute -right-32 -top-32 h-[380px] w-[380px] rounded-full bg-cyan-400/15 blur-[110px]" />
+
+            <div className="pointer-events-none absolute -bottom-32 -left-32 h-[300px] w-[300px] rounded-full bg-orange-400/10 blur-[100px]" />
+
+            <div className="relative">
+
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/10">
+
+                <BriefcaseBusiness
+                  size={20}
+                  className="text-white"
+                />
+
+              </div>
+
+              <p className="text-[9px] font-black uppercase tracking-[0.22em] text-blue-100">
+                Have a Similar Challenge?
+              </p>
+
+              <h2 className="mt-4 max-w-3xl text-3xl font-black leading-[0.95] tracking-[-0.055em] text-white sm:text-5xl">
+                Let&apos;s build a practical solution around your business.
+              </h2>
+
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-blue-100/80">
+                Whether you need Amazon marketplace support, e-commerce
+                analytics, or a data-driven project, let&apos;s discuss
+                the problem first.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+
+                <Link
+                  href="/contact"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-black text-blue-700 transition hover:-translate-y-1 hover:bg-slate-100"
+                >
+
+                  Start a Conversation
+
+                  <ChevronRight
+                    size={16}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+
+                </Link>
+
+                <Link
+                  href="/experience"
+                  className="inline-flex h-12 items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 text-sm font-bold text-white transition hover:bg-white/10"
+                >
+                  View Experience
+                </Link>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+  );
+}
