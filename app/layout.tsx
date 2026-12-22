@@ -1,16 +1,14 @@
+import { MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Image from "next/image";
 import Link from "next/link";
-import Header from "@/components/Header";
-import { nav, site } from "@/data/site";
+import Effects from "@/components/Effects";
+import Navbar from "@/components/Navbar";
+import { site } from "@/data/site";
 import "./globals.css";
 
-const archivo = localFont({
-  src: "./fonts/archivo.woff2",
-  weight: "100 900",
-  variable: "--font-archivo",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
-});
+const jakarta = localFont({ src: "./fonts/jakarta.woff2", weight: "200 800", variable: "--font-jakarta" });
 
 const description =
   "Amazon PPC, listings and inventory for marketplace brands. Five years of experience across Amazon, Walmart, eBay, TikTok Shop and Temu.";
@@ -24,44 +22,67 @@ export const metadata: Metadata = {
 };
 
 const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
-  url: site.url,
-  email: site.email,
-  sameAs: [site.linkedin],
+  "@context": "https://schema.org", "@type": "Person", name: site.name, jobTitle: site.role,
+  url: site.url, email: site.email, sameAs: [site.linkedin],
 };
+
+const setup = `document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme-v2")||"light"}catch(e){}`;
+
+const columns = [
+  { title: "Explore", links: [["About", "/about"], ["Services", "/services"], ["Case Studies", "/case-studies"], ["Results", "/results"]] },
+  { title: "Details", links: [["Marketplaces", "/marketplaces"], ["Process", "/process"], ["Skills", "/skills"], ["Experience", "/experience"]] },
+];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable}>
-      <body>
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <Header />
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: setup }} />
+      </head>
+      <body className={jakarta.variable}>
+        <a className="skip" href="#main">Skip to content</a>
+        <Effects />
+        <Navbar />
         <main id="main">{children}</main>
         <footer className="foot">
           <div className="wrap">
-            <span>
-              {site.name}, Lahore. Available worldwide for remote work.
-            </span>
-            <nav aria-label="Footer">
-              {nav.map((n) => (
-                <Link key={n.href} href={n.href}>
-                  {n.label}
+            <div className="foot-grid">
+              <div>
+                <Link href="/" className="brand">
+                  <Image src="/hassan-cutout.webp" width={88} height={88} alt="" /> {site.name}
                 </Link>
+                <p style={{ maxWidth: "38ch" }}>
+                  Amazon PPC, listings and operations for brands that want their marketplace numbers to make sense.
+                </p>
+              </div>
+              {columns.map((c) => (
+                <div key={c.title}>
+                  <h3>{c.title}</h3>
+                  <ul>
+                    {c.links.map(([label, href]) => (
+                      <li key={href}><Link href={href}>{label}</Link></li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-              <a href={site.linkedin}>LinkedIn</a>
-              <a href={`mailto:${site.email}`}>Email</a>
-            </nav>
+              <div>
+                <h3>Get in touch</h3>
+                <ul>
+                  <li><Link href="/contact">Contact</Link></li>
+                  <li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li>
+                  <li><a href={`mailto:${site.email}`}>Email</a></li>
+                  <li><a href={site.linkedin}>LinkedIn</a></li>
+                  <li><Link href="/cv">CV</Link></li>
+                </ul>
+              </div>
+            </div>
+            <p className="end">© 2026 Hassan Iqbal. Based in Lahore, working worldwide.</p>
           </div>
         </footer>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
-        />
+        <a className="fab" href={`https://wa.me/${site.whatsapp}`} aria-label="Message Hassan on WhatsApp">
+          <MessageCircle size={27} />
+        </a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>
   );

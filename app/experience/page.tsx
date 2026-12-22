@@ -1,82 +1,37 @@
+import { Download, FileText, GraduationCap, Megaphone, ShoppingCart, Users } from "lucide-react";
 import type { Metadata } from "next";
-import Closing from "@/components/Closing";
-import { education, jobs, site, skills } from "@/data/site";
+import { Cta, Head, order, PageHero, Ticks } from "@/components/ui";
+import { education, jobs, site } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description: "Five years in marketplace e-commerce: PPC, listings, wholesale and operations. MS Data Science, BS Mathematics.",
-};
+export const metadata: Metadata = { title: "Experience", description: "Five years in marketplace e-commerce: PPC, listings, wholesale and operations. MS Data Science, BS Mathematics." };
+
+const marks = [{ Icon: Users, tone: "" }, { Icon: Megaphone, tone: "or" }, { Icon: FileText, tone: "cy" }, { Icon: ShoppingCart, tone: "vi" }];
 
 export default function Experience() {
   return (
     <>
-      <header className="page-head">
+      <PageHero photo title={<>5 years of <span className="grad">marketplace experience.</span></>} text="From wholesale buying to listings, to PPC, to leading a team.">
+        <a href={site.cv} download className="btn btn-main"><Download size={19} /> Download CV</a>
+      </PageHero>
+      <section className="sec alt">
+        <div className="wrap" style={{ maxWidth: 1000 }}>
+          <Head title="Work" />
+          <ol className="time">
+            {jobs.map((j, i) => { const { Icon, tone } = marks[i]; return (
+              <li key={j.company} data-r=""><span className={`ico ${tone}`}><Icon size={24} /></span><div className="card"><p className="when">{j.dates}</p><h3>{j.title}</h3><p>{[j.company, j.place].filter(Boolean).join(", ")}</p><Ticks items={j.points} /></div></li>
+            ); })}
+          </ol>
+        </div>
+      </section>
+      <section className="sec">
         <div className="wrap">
-          <h1>Five years in marketplace e-commerce</h1>
-          <p className="lead">
-            From wholesale buying to listings, to PPC, to leading a team. Backed by degrees in
-            Mathematics and Data Science.
-          </p>
-          <div className="actions" style={{ marginTop: 28 }}>
-            <a className="btn btn-light" href={site.cv} download>
-              Download CV
-            </a>
+          <Head title="Education" />
+          <div className="g2">
+            {education.map((e, i) => <div className="card" key={e.degree} data-r="" style={order(i)}><span className={i ? "ico cy" : "ico"}><GraduationCap size={25} /></span><h3 style={{ fontSize: "1.5rem" }}>{e.degree}</h3><p>{e.school}</p><p className="muted">{e.dates}</p><span className="tag hands" style={{ marginTop: 16 }}>{e.note}</span></div>)}
           </div>
         </div>
-      </header>
-      <section className="band">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 28 }}>Work</h2>
-          {jobs.map((j) => (
-            <div className="job" key={j.company}>
-              <p className="muted">{j.dates}</p>
-              <div>
-                <h3>{j.title}</h3>
-                <p className="muted">{[j.company, j.place].filter(Boolean).join(", ")}</p>
-                <ul>
-                  {j.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
-      <section className="band mist">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 28 }}>Education</h2>
-          {education.map((e) => (
-            <div className="job" key={e.degree} style={{ paddingBlock: 24 }}>
-              <p className="muted">{e.dates}</p>
-              <div>
-                <h3>{e.degree}</h3>
-                <p className="muted">
-                  {e.school}. {e.note}.
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="band">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 28 }}>Skills</h2>
-          <ul className="plan">
-            {skills.map((s) => (
-              <li key={s.name}>
-                <strong>{s.name}</strong>
-                <span>{s.items}</span>
-              </li>
-            ))}
-            <li>
-              <strong>Languages</strong>
-              <span>English (professional), Urdu (native)</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <Closing />
+      <Cta />
     </>
   );
 }

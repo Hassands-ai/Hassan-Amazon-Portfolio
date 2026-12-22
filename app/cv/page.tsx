@@ -1,4 +1,6 @@
+import { Download, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
+import { PageHero } from "@/components/ui";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = { title: "CV", description: "Read or download the CV of Hassan Iqbal." };
@@ -6,23 +8,11 @@ export const metadata: Metadata = { title: "CV", description: "Read or download 
 export default function CV() {
   return (
     <>
-      <header className="page-head">
-        <div className="wrap">
-          <h1>CV</h1>
-          <p className="lead">Two pages covering PPC, marketplaces, experience and education.</p>
-          <div className="actions" style={{ marginTop: 28 }}>
-            <a className="btn btn-light" href={site.cv} download>
-              Download CV
-            </a>
-            <a className="btn btn-line" href={site.cv} target="_blank" rel="noopener">
-              Open in browser
-            </a>
-          </div>
-        </div>
-      </header>
-      <section className="wrap" style={{ paddingBlock: 48 }}>
-        <iframe className="cv-frame" src={`${site.cv}#view=FitH`} title="CV of Hassan Iqbal" />
-      </section>
+      <PageHero photo title={<>My CV, <span className="grad">in two pages.</span></>} text="PPC, marketplaces, experience and education.">
+        <a className="btn btn-main" href={site.cv} download><Download size={19} /> Download CV</a>
+        <a className="btn btn-soft" href={site.cv} target="_blank" rel="noopener">Open in browser <ExternalLink size={18} /></a>
+      </PageHero>
+      <section className="sec alt"><div className="wrap"><iframe className="cv-frame" src={`${site.cv}#view=FitH`} title="CV of Hassan Iqbal" /></div></section>
     </>
   );
 }

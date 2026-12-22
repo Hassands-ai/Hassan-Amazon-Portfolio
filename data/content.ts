@@ -1,0 +1,35 @@
+import { BarChart3, Boxes, ClipboardList, FileSpreadsheet, FileText, Megaphone, PackageSearch, Rocket, Search, ShieldCheck, Sparkles, Store, TrendingUp } from "lucide-react";
+
+export const services = [
+  { icon: Store, tone: "", name: "Amazon account management", text: "Daily Seller Central work, so listings stay live, stock stays healthy and problems get caught early.", get: ["Account health checks", "Catalog and pricing upkeep", "Case handling with Amazon"] },
+  { icon: Megaphone, tone: "or", name: "Amazon PPC management", text: "Campaign structure, bids, budgets and negatives across every Sponsored ad type.", get: ["Search term review and negative list", "Research and scaling campaigns", "Break-even ACoS for each product"] },
+  { icon: FileText, tone: "cy", name: "Listing optimization", text: "Titles, bullets, backend keywords and A+ Content based on how shoppers search.", get: ["Keyword map by intent", "Copy ready to upload", "Image and A+ brief"] },
+  { icon: PackageSearch, tone: "vi", name: "Product research and hunting", text: "A clear yes or no on a product before you put money into stock.", get: ["Demand and competition scorecard", "Landed cost and margin check", "Supplier shortlist"] },
+  { icon: Boxes, tone: "gr", name: "FBA and inventory", text: "Shipments, restock plans and aged stock handled before fees build up.", get: ["Restock plan in full cases", "Shipment tracking", "Aged stock action list"] },
+  { icon: FileSpreadsheet, tone: "or", name: "Catalog and flat files", text: "Bulk uploads and variation fixes that Amazon accepts.", get: ["Parent and child variations", "Bulk updates", "Suppressed listing recovery"] },
+  { icon: BarChart3, tone: "cy", name: "Analytics and reporting", text: "Reports in plain language that end with what to do next.", get: ["ACoS, TACoS and margin report", "SKU profitability", "Power BI dashboards"] },
+  { icon: Sparkles, tone: "vi", name: "Multi-channel expansion", text: "Taking a product that works on Amazon to Walmart, eBay, TikTok Shop and Temu.", get: ["Channel fit check", "Listings adapted per platform", "Price and stock control"] },
+];
+
+export const steps = [
+  { icon: Search, tone: "", name: "Audit", text: "I read your reports, listings and stock levels, and list the problems by what they cost you." },
+  { icon: ClipboardList, tone: "or", name: "Plan", text: "You get a short written plan: what changes first, what it needs and how we will judge it." },
+  { icon: Rocket, tone: "vi", name: "Execute", text: "I make the changes in small batches, so we can see what each one did." },
+  { icon: TrendingUp, tone: "gr", name: "Improve", text: "You see the numbers, what I learned from them and the next step." },
+];
+
+export const principles = [
+  { icon: Search, tone: "", name: "Research before spend", text: "Keywords, competitors and margin come first. Budget comes after." },
+  { icon: BarChart3, tone: "cy", name: "Decide with data", text: "A search term with clicks and no orders gets cut, however relevant it looks." },
+  { icon: Boxes, tone: "or", name: "See the whole account", text: "Price, images and stock often explain a bad ad result, so I check them too." },
+  { icon: ShieldCheck, tone: "gr", name: "Keep it confidential", text: "Client names, product codes and account details stay private." },
+];
+
+export const faqs = [
+  { q: "Which marketplaces do you work on?", a: "Amazon is my main channel. I have also worked on Walmart, eBay, TikTok Shop and Temu. For Noon and Shopify I can share a launch plan, which you can read on the Marketplaces page." },
+  { q: "How do we start?", a: "Send me a product or store link on WhatsApp or through the contact form, with one sentence about the problem. I will look at it and tell you what I would check first." },
+  { q: "Do you need my Amazon password?", a: "No. You invite me as a user in Seller Central and choose what I can see and change. You can remove that access whenever you like." },
+  { q: "How do you decide if ads are working?", a: "I compare ACoS with the break-even point of each product, and look at TACoS to see what ads cost against total sales. A single ACoS target for a whole account hides good and bad products." },
+  { q: "Can I hire you for one task?", a: "Yes. A listing rewrite, a PPC audit or a product research report can each be done on its own. Ongoing account management is also available." },
+  { q: "Where are you based?", a: "Lahore, Pakistan (UTC+5). I work remotely with clients worldwide, and on-site in Lahore." },
+];

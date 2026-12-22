@@ -5,8 +5,9 @@ import { nav, site } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    "",
-    "/contact",
+    "/process",
+    "/skills",
+    "/cv",
     ...nav.map((n) => n.href),
     ...cases.map((c) => `/case-studies/${c.slug}`),
     ...marketplaces.map((m) => `/marketplaces/${m.slug}`),

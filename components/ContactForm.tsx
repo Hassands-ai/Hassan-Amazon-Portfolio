@@ -49,7 +49,7 @@ export default function ContactForm() {
         <button className="btn btn-main" value="whatsapp">
           Open in WhatsApp
         </button>
-        <button className="btn btn-line" value="email">
+        <button className="btn btn-soft" value="email">
           Open in email
         </button>
       </div>

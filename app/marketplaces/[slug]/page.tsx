@@ -1,7 +1,7 @@
+import { Lightbulb, Rocket, Search, Wrench } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import Closing from "@/components/Closing";
+import { Cta, Head, order, PageHero } from "@/components/ui";
 import { marketplaces } from "@/data/marketplaces";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -10,96 +10,54 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return marketplaces.map(({ slug }) => ({ slug }));
 }
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const m = marketplaces.find((x) => x.slug === slug);
-  return { title: m && `${m.name}: ${m.headline.toLowerCase()}`, description: m?.summary };
+  return { title: m && `${m.name} plan`, description: m?.summary };
 }
+
+const marks = [{ Icon: Search, tone: "" }, { Icon: Wrench, tone: "or" }, { Icon: Rocket, tone: "gr" }];
 
 export default async function MarketplacePage({ params }: Props) {
   const { slug } = await params;
   const m = marketplaces.find((x) => x.slug === slug);
   if (!m) notFound();
-
   return (
     <>
-      <header className="page-head">
+      <PageHero back={{ href: "/marketplaces", label: "All marketplaces" }} title={<><span className="grad">{m.name}.</span> {m.headline}</>} text={m.summary}>
+        <span className={m.basis === "Hands-on" ? "tag hands" : "tag"}>{m.basis}</span>
+        <span className="tag">{m.basisNote}</span>
+      </PageHero>
+      <section className="sec alt">
         <div className="wrap">
-          <Link className="back" href="/marketplaces">
-            All marketplaces
-          </Link>
-          <h1>
-            {m.name}: {m.headline.charAt(0).toLowerCase() + m.headline.slice(1)}
-          </h1>
-          <p className="lead">{m.summary}</p>
-          <p className="meta">
-            {m.basis}. {m.basisNote}
-          </p>
-        </div>
-      </header>
-      <section className="band">
-        <div className="wrap two">
-          {m.different.map((d) => (
-            <div key={d.heading}>
-              <h2 style={{ fontSize: "1.5rem" }}>{d.heading}</h2>
-              <p>{d.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="band mist">
-        <div className="wrap example">
-          <div>
-            <h2>{m.example.title}</h2>
-            <p className="muted" style={{ marginTop: 12 }}>{m.example.intro}</p>
-            <p style={{ marginTop: 18, fontWeight: 560 }}>{m.example.result}</p>
+          <Head title={`What is different on ${m.name}`} />
+          <div className="g2">
+            {m.different.map((d, i) => <div className="card" key={d.heading} data-r="" style={order(i)}><span className={i ? "ico cy" : "ico vi"}><Lightbulb size={24} /></span><h3>{d.heading}</h3><p>{d.body}</p></div>)}
           </div>
-          {m.arabic ? (
-            <div className="titles">
-              <p>{m.arabic.en}</p>
-              <p lang="ar" dir="rtl">{m.arabic.ar}</p>
-            </div>
-          ) : (
-            <table className="num">
-              <tbody>
-                {m.example.rows.map(([k, v]) => (
-                  <tr key={k}>
-                    <th scope="row">{k}</th>
-                    <td>{v}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
         </div>
       </section>
-      <section className="band">
-        <div className="wrap">
-          <h2 style={{ marginBottom: 26 }}>The first 30 days</h2>
-          <ol className="plan">
-            {m.plan.map((p) => (
-              <li key={p.when}>
-                <strong>{p.when}</strong>
-                <span>{p.what}</span>
-              </li>
-            ))}
+      <section className="sec">
+        <div className="wrap split" style={{ alignItems: "start" }}>
+          <div data-r="left"><div className="head"><p className="kick">Worked example</p><h2>{m.example.title}</h2><p>{m.example.intro}</p></div><p className="proof" style={{ margin: 0 }}>{m.example.result}</p></div>
+          <div className="card" data-r="right">
+            {m.arabic ? <div className="titles"><p>{m.arabic.en}</p><p lang="ar" dir="rtl">{m.arabic.ar}</p></div> : (
+              <table className="ledger num"><tbody>{m.example.rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+            )}
+          </div>
+        </div>
+      </section>
+      <section className="sec alt">
+        <div className="wrap" style={{ maxWidth: 960 }}>
+          <Head title="The first 30 days" />
+          <ol className="time">
+            {m.plan.map((p, i) => { const { Icon, tone } = marks[i]; return (
+              <li key={p.when} data-r=""><span className={`ico ${tone}`}><Icon size={24} /></span><div className="card"><p className="when">{p.when}</p><p>{p.what}</p></div></li>
+            ); })}
           </ol>
-          {m.sources && (
-            <p className="sources" style={{ marginTop: 34 }}>
-              Platform rules checked in December 2026:{" "}
-              {m.sources.map((s, i) => (
-                <span key={s.href}>
-                  {i > 0 && ", "}
-                  <a href={s.href}>{s.label}</a>
-                </span>
-              ))}
-              . They can change.
-            </p>
-          )}
+          {m.sources && <p className="src muted" style={{ marginTop: 32 }}>Platform rules checked in December 2026: {m.sources.map((s, i) => <span key={s.href}>{i > 0 && ", "}<a href={s.href}>{s.label}</a></span>)}. They can change.</p>}
         </div>
       </section>
-      <Closing />
+      <Cta />
     </>
   );
 }

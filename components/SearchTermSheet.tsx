@@ -26,10 +26,6 @@ export default function SearchTermSheet() {
 
   return (
     <div className="sheet">
-      <div className="sheet-top">
-        <h2 style={{ fontSize: "1.3rem" }}>Which searches would you stop paying for?</h2>
-        <p>Eight rows from a real search term report. Cut a few and watch the ACoS.</p>
-      </div>
       <table className="num">
         <thead>
           <tr>
@@ -83,7 +79,7 @@ export default function SearchTermSheet() {
             ? "Same sales, 62% less spend. “Fabric” stays on watch with a lower bid because it does sell."
             : "ACoS is ad spend divided by ad sales. Lower is better."}
         </p>
-        <button onClick={() => setCut(isMine ? none : mine)}>
+        <button className="btn btn-main sm" onClick={() => setCut(isMine ? none : mine)}>
           {isMine ? "Start again" : "Show my cuts"}
         </button>
       </div>

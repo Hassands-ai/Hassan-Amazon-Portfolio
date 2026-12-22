@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import Closing from "@/components/Closing";
+import Shots from "@/components/Shots";
+import { CaseCard, Cta, Figure, Head, order, PageHero } from "@/components/ui";
 import { cases } from "@/data/cases";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -11,7 +10,6 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return cases.map(({ slug }) => ({ slug }));
 }
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = cases.find((c) => c.slug === slug);
@@ -20,85 +18,53 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CasePage({ params }: Props) {
   const { slug } = await params;
-  const index = cases.findIndex((c) => c.slug === slug);
-  if (index < 0) notFound();
-  const item = cases[index];
-  const next = cases[(index + 1) % cases.length];
+  const at = cases.findIndex((c) => c.slug === slug);
+  if (at < 0) notFound();
+  const item = cases[at];
+  const next = [1, 2, 3].map((n) => cases[(at + n) % cases.length]);
   const max = Math.max(...(item.bars?.rows.map((r) => r.value) ?? [1]));
 
   return (
     <>
-      <header className="page-head">
-        <div className="wrap">
-          <Link className="back" href="/case-studies">
-            All case studies
-          </Link>
-          <h1>{item.title}</h1>
-          <p className="lead">{item.summary}</p>
-          <p className="meta">{item.context}</p>
-        </div>
-      </header>
-      <div className="wrap">
-        {item.facts.length > 0 && (
-          <dl className="fact-strip num">
-            {[item.figure, ...item.facts].map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <article className="article">
-          {item.sections.map((s) => (
-            <section key={s.heading}>
-              <h2>{s.heading}</h2>
-              {s.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </section>
+      <PageHero back={{ href: "/case-studies", label: "All case studies" }} title={item.title} text={item.summary}>
+        <span className="tag">{item.area}</span>
+        <span className="tag">{item.context}</span>
+      </PageHero>
+      {item.facts.length > 0 && (
+        <div className="wrap fig-strip" style={{ paddingBottom: 56 }}>
+          {[item.figure, ...item.facts].map((f, i) => (
+            <div className="card" key={f.label} data-r="" style={order(i)}><Figure value={f.value} label={f.label} /></div>
           ))}
-          {item.bars && (
-            <div className="bars num">
-              <h3>{item.bars.title}</h3>
-              {item.bars.rows.map((r) => (
-                <div className="bar" key={r.label}>
-                  <div className="bar-top">
-                    <span>{r.label}</span>
-                    <b>{r.display}</b>
-                  </div>
-                  <div className={`bar-fill ${r.tone}`} style={{ width: `${(r.value / max) * 100}%` }} />
-                </div>
-              ))}
-            </div>
-          )}
-          {item.note && <p className="note">{item.note}</p>}
-        </article>
-        {item.images.length > 0 && (
-          <div className="evidence">
-            {item.images.map((img) => (
-              <figure key={img.src}>
-                <a href={img.src} target="_blank" rel="noopener" aria-label={`Open full size: ${img.caption}`}>
-                  <Image src={img.src} width={img.w} height={img.h} alt={img.alt} sizes="(max-width: 1228px) 95vw, 1180px" />
-                </a>
-                <figcaption>{img.caption}</figcaption>
-              </figure>
+        </div>
+      )}
+      <section className="sec alt">
+        <div className="wrap article">
+          <div>
+            {item.sections.map((s) => (
+              <section key={s.heading} data-r=""><h2>{s.heading}</h2>{s.body.map((p) => <p key={p} className="muted">{p}</p>)}</section>
             ))}
           </div>
-        )}
-      </div>
-      <section className="band mist" style={{ paddingBlock: 44 }}>
-        <div className="wrap next">
-          <div>
-            <p className="muted">Next case study</p>
-            <h3>{next.title}</h3>
-          </div>
-          <Link className="btn btn-main" href={`/case-studies/${next.slug}`}>
-            Read next
-          </Link>
+          <aside>
+            {item.bars && (
+              <div className="card num" data-r="right">
+                <h3>{item.bars.title}</h3>
+                {item.bars.rows.map((r) => (
+                  <div className="bar" key={r.label}>
+                    <div className="bar-top"><span>{r.label}</span><b>{r.display}</b></div>
+                    <div className={`bar-fill ${r.tone}`} style={{ width: `${(r.value / max) * 100}%` }} />
+                  </div>
+                ))}
+              </div>
+            )}
+            {item.note && <div className="card" data-r="right"><h3>Worth knowing</h3><p>{item.note}</p></div>}
+          </aside>
         </div>
       </section>
-      <Closing />
+      {item.images.length > 0 && <section className="sec"><div className="wrap"><Head center title="The evidence" /><Shots images={item.images} /></div></section>}
+      <section className={item.images.length ? "sec alt" : "sec"}>
+        <div className="wrap"><Head title="More case studies" /><div className="g3">{next.map((c, i) => <CaseCard key={c.slug} item={c} i={i} />)}</div></div>
+      </section>
+      <Cta />
     </>
   );
 }

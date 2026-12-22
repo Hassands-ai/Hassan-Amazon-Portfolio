@@ -10,11 +10,14 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Case studies", href: "/case-studies" },
-  { label: "Marketplaces", href: "/marketplaces" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Marketplaces", href: "/marketplaces" },
+  { label: "Results", href: "/results" },
   { label: "Experience", href: "/experience" },
-  { label: "CV", href: "/cv" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export type Job = {

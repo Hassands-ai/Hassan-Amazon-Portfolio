@@ -1,0 +1,63 @@
+"use client";
+
+import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { nav, site } from "@/data/site";
+
+export default function Navbar() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+
+  function toggleTheme() {
+    const el = document.documentElement;
+    const next = el.dataset.theme === "dark" ? "light" : "dark";
+    el.dataset.theme = next;
+    try {
+      localStorage.setItem("portfolio-theme-v2", next);
+    } catch {}
+  }
+
+  return (
+    <header className="nav-shell">
+      <div className="nav">
+        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+          <Image src="/hassan-cutout.webp" width={88} height={88} alt="" />
+          {site.name}
+        </Link>
+        <nav id="links" className={open ? "links open" : "links"} aria-label="Main">
+          {nav.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              onClick={() => setOpen(false)}
+              aria-current={(n.href === "/" ? path === "/" : path.startsWith(n.href)) ? "page" : undefined}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="nav-end">
+          <button className="icon-btn" onClick={toggleTheme} aria-label="Switch between light and dark theme">
+            <Moon className="moon" size={19} />
+            <Sun className="sun" size={19} />
+          </button>
+          <Link href="/contact" className="btn btn-main sm">
+            Let’s work together <ArrowRight className="go" size={17} />
+          </Link>
+          <button
+            className="icon-btn menu-btn"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="links"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
