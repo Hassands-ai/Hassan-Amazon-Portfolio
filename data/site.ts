@@ -5,9 +5,17 @@ export const site = {
   email: "mrhassaniqbal67@gmail.com",
   phone: "+92 320 6759926",
   whatsapp: "923206759926",
-  linkedin: "https://www.linkedin.com/in/hassaniqbal-153346297",
+  linkedin: "https://www.linkedin.com/in/hassan-iqbal-153346297/",
   cv: "/Hassan_Iqbal_CV.pdf",
 };
+
+/** Headline numbers on the homepage. Update these as your totals grow. */
+export const stats = [
+  { value: "5 years", label: "in marketplace e-commerce" },
+  { value: "$483K", label: "ad sales in one account, 2026" },
+  { value: "5+", label: "brands worked on" },
+  { value: "5", label: "marketplaces, hands-on" },
+];
 
 export const nav = [
   { label: "Home", href: "/" },

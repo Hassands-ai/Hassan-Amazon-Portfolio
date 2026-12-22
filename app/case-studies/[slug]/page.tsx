@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import Shots from "@/components/Shots";
-import { CaseCard, Cta, Figure, Head, order, PageHero } from "@/components/ui";
-import { cases } from "@/data/cases";
+import { CaseCard, Cover, Cta, Figure, Head, order, PageHero, Ticks } from "@/components/ui";
+import { cases } from "@/data/all";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,9 +28,13 @@ export default async function CasePage({ params }: Props) {
   return (
     <>
       <PageHero back={{ href: "/case-studies", label: "All case studies" }} title={item.title} text={item.summary}>
-        <span className="tag">{item.area}</span>
+        <span className={item.kind === "Client work" ? "tag hands" : "tag sample"}>{item.kind}</span>
         <span className="tag">{item.context}</span>
       </PageHero>
+      <div className="wrap" style={{ paddingBottom: 32 }}><div data-r="zoom" className="cover-wide"><Cover item={item} /></div></div>
+      {item.kind === "Sample project" && (
+        <div className="wrap"><p className="notice">This is a sample project. The brand is invented and the numbers are modelled to show how I would approach the problem. It is not a client result.</p></div>
+      )}
       {item.facts.length > 0 && (
         <div className="wrap fig-strip" style={{ paddingBottom: 56 }}>
           {[item.figure, ...item.facts].map((f, i) => (
@@ -40,11 +45,17 @@ export default async function CasePage({ params }: Props) {
       <section className="sec alt">
         <div className="wrap article">
           <div>
-            {item.sections.map((s) => (
-              <section key={s.heading} data-r=""><h2>{s.heading}</h2>{s.body.map((p) => <p key={p} className="muted">{p}</p>)}</section>
+            {item.sections.map((s, i) => (
+              <Fragment key={s.heading}>
+                <section data-r=""><h2>{s.heading}</h2>{s.body.map((p) => <p key={p} className="muted">{p}</p>)}</section>
+                {i === 0 && item.plan && <section data-r=""><h2>The plan</h2><Ticks items={item.plan} /></section>}
+              </Fragment>
             ))}
           </div>
           <aside>
+            {item.sums && (
+              <div className="card" data-r="right"><h3>The numbers</h3><table className="ledger num"><tbody>{item.sums.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
+            )}
             {item.bars && (
               <div className="card num" data-r="right">
                 <h3>{item.bars.title}</h3>

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { cases } from "@/data/cases";
+import { cases } from "@/data/all";
 import { marketplaces } from "@/data/marketplaces";
 import { nav, site } from "@/data/site";
 

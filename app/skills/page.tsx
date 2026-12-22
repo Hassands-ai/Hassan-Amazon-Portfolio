@@ -16,7 +16,7 @@ const groups = [
 export default function Skills() {
   return (
     <>
-      <PageHero photo title={<>Marketplace skills <span className="grad">with a data edge.</span></>} text="What I use to run ads, fix listings, plan stock and explain the numbers." />
+      <PageHero ads={4} title={<>Marketplace skills <span className="grad">with a data edge.</span></>} text="What I use to run ads, fix listings, plan stock and explain the numbers." />
       <section className="sec alt">
         <div className="wrap g3">
           {groups.map(({ icon: Icon, ...g }, i) => (

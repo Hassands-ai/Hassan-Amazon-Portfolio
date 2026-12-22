@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SalesChart from "@/components/SalesChart";
 import { Aura, CaseCard, Cta, Figure, Head, order, PageHero } from "@/components/ui";
-import { cases } from "@/data/cases";
+import { cases } from "@/data/all";
 
 export const metadata: Metadata = { title: "Results", description: "Amazon Ads, TACoS and inventory results with the evidence behind each number." };
 
@@ -16,7 +16,7 @@ const tiles = [
 export default function Results() {
   return (
     <>
-      <PageHero photo title={<>Results you can <span className="grad">check for yourself.</span></>} text="Every number here links to the case study it came from, with the screenshot or the sums shown." />
+      <PageHero ads={2} title={<>Results you can <span className="grad">check for yourself.</span></>} text="Every number here links to the case study it came from, with the screenshot or the sums shown." />
       <section className="sec night">
         <Aura />
         <div className="wrap">

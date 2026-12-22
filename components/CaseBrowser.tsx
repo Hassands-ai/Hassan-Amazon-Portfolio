@@ -1,24 +1,42 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { cases } from "@/data/cases";
+import { cases } from "@/data/all";
 import { CaseCard } from "./ui";
 
-const areas = ["All", "Advertising", "Listings", "Research", "Operations", "Data"];
+const tests: Record<string, (c: (typeof cases)[number]) => boolean> = {
+  All: () => true,
+  "Client work": (c) => c.kind === "Client work",
+  "Sample projects": (c) => c.kind !== "Client work",
+  Advertising: (c) => c.area === "Advertising",
+  Listings: (c) => c.area === "Listings",
+  Research: (c) => c.area === "Research",
+  Operations: (c) => c.area === "Operations",
+  Data: (c) => c.area === "Data",
+};
 
 export default function CaseBrowser() {
-  const [area, setArea] = useState("All");
+  const [on, setOn] = useState("All");
+  const shown = cases.filter(tests[on]);
   return (
     <>
       <div className="filters" role="group" aria-label="Filter case studies">
-        {areas.map((a) => (
-          <button key={a} aria-pressed={a === area} onClick={() => setArea(a)}>{a}</button>
+        {Object.keys(tests).map((t) => (
+          <button key={t} aria-pressed={t === on} onClick={() => setOn(t)}>
+            {t} <span className="num">{cases.filter(tests[t]).length}</span>
+          </button>
         ))}
       </div>
-      <div className="g3" key={area}>
-        {cases.filter((c) => area === "All" || c.area === area).map((c, i) => (
-          <CaseCard key={c.slug} item={c} i={i} pop />
-        ))}
+      <div className="g3" key={on}>
+        {shown.map((c, i) => <CaseCard key={c.slug} item={c} i={Math.min(i, 8)} pop />)}
+        {on === "All" && (
+          <div className="card wide one pop" style={{ "--i": 8 } as React.CSSProperties}>
+            <h3>Is your problem on this list?</h3>
+            <p>Send me the product link and tell me which study sounds like you. I’ll tell you what I would check first.</p>
+            <Link className="btn btn-white" href="/contact">Tell me about it</Link>
+          </div>
+        )}
       </div>
     </>
   );

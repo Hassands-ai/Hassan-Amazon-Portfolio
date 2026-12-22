@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -16,7 +15,7 @@ export default function Navbar() {
     const next = el.dataset.theme === "dark" ? "light" : "dark";
     el.dataset.theme = next;
     try {
-      localStorage.setItem("portfolio-theme-v2", next);
+      localStorage.setItem("portfolio-theme-v3", next);
     } catch {}
   }
 
@@ -24,7 +23,7 @@ export default function Navbar() {
     <header className="nav-shell">
       <div className="nav">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <Image src="/hassan-cutout.webp" width={88} height={88} alt="" />
+          <span className="mono">HI</span>
           {site.name}
         </Link>
         <nav id="links" className={open ? "links open" : "links"} aria-label="Main">

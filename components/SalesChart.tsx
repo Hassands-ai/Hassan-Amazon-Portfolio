@@ -6,13 +6,13 @@ const line = pts.map(([, v], i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join("");
 
 export default function SalesChart() {
   return (
-    <svg className="chart" viewBox="0 0 670 300" role="img" aria-label="Monthly ad sales rose from about $20K in January to about $95K in June 2026, then eased to about $57K by 23 August">
+    <svg className="chart" viewBox="-14 0 684 300" role="img" aria-label="Monthly ad sales rose from about $20K in January to about $95K in June 2026, then eased to about $57K by 23 August">
       <defs>
         <linearGradient id="ln" x1="0" x2="1" y1="0" y2="0">
-          <stop stopColor="#4f8bff" /><stop offset=".5" stopColor="#a08bff" /><stop offset="1" stopColor="#38d3f2" />
+          <stop stopColor="#a285ff" /><stop offset=".5" stopColor="#f07be8" /><stop offset="1" stopColor="#ff8a7a" />
         </linearGradient>
         <linearGradient id="ar" x1="0" x2="0" y1="0" y2="1">
-          <stop stopColor="#6d86ff" stopOpacity=".42" /><stop offset="1" stopColor="#6d86ff" stopOpacity="0" />
+          <stop stopColor="#b04bff" stopOpacity=".42" /><stop offset="1" stopColor="#b04bff" stopOpacity="0" />
         </linearGradient>
       </defs>
       {[0, 50, 100].map((v) => (

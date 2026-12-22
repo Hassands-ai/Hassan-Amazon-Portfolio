@@ -9,13 +9,13 @@ export const metadata: Metadata = { title: "Contact", description: "Contact Hass
 const ways = [
   { icon: MessageCircle, tone: "gr", name: "WhatsApp", value: site.phone, href: `https://wa.me/${site.whatsapp}` },
   { icon: Mail, tone: "or", name: "Email", value: site.email, href: `mailto:${site.email}` },
-  { icon: Link2, tone: "", name: "LinkedIn", value: "hassaniqbal-153346297", href: site.linkedin },
+  { icon: Link2, tone: "", name: "LinkedIn", value: "hassan-iqbal-153346297", href: site.linkedin },
 ];
 
 export default function Contact() {
   return (
     <>
-      <PageHero photo title={<>Tell me <span className="grad">what you sell.</span></>} text="A product link and one sentence about the problem is enough to start." />
+      <PageHero ads={6} title={<>Tell me <span className="grad">what you sell.</span></>} text="A product link and one sentence about the problem is enough to start." />
       <section className="sec alt">
         <div className="wrap split flip" style={{ alignItems: "start" }}>
           <div className="panel" data-r="left"><ContactForm /></div>

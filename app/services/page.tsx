@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Services", description: "Amazon PPC,
 export default function Services() {
   return (
     <>
-      <PageHero photo title={<>Amazon support built <span className="grad">around your goals.</span></>} text="Take one service, or have me run the account. Remote for clients worldwide, on-site in Lahore.">
+      <PageHero ads={1} title={<>Amazon support built <span className="grad">around your goals.</span></>} text="Take one service, or have me run the account. Remote for clients worldwide, on-site in Lahore.">
         <Link href="/contact" className="btn btn-main">Discuss your project <ArrowRight className="go" size={19} /></Link>
         <Link href="/case-studies" className="btn btn-soft">View case studies</Link>
       </PageHero>

@@ -10,7 +10,7 @@ const marks = [{ Icon: Users, tone: "" }, { Icon: Megaphone, tone: "or" }, { Ico
 export default function Experience() {
   return (
     <>
-      <PageHero photo title={<>5 years of <span className="grad">marketplace experience.</span></>} text="From wholesale buying to listings, to PPC, to leading a team.">
+      <PageHero ads={8} title={<>5 years of <span className="grad">marketplace experience.</span></>} text="From wholesale buying to listings, to PPC, to leading a team.">
         <a href={site.cv} download className="btn btn-main"><Download size={19} /> Download CV</a>
       </PageHero>
       <section className="sec alt">

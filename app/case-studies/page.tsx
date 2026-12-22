@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Case studies", description: "Amazon 
 export default function CaseStudies() {
   return (
     <>
-      <PageHero photo title={<>Work that can be <span className="grad">inspected.</span></>} text="What was wrong, what I decided and what the data showed. Client names and product codes are hidden where they need to be." />
+      <PageHero ads={5} title={<>Work that can be <span className="grad">inspected.</span></>} text="20 studies across seven platforms. “Client work” uses real account data. “Sample project” is a modelled example that shows how I would solve a common problem." />
       <section className="sec alt"><div className="wrap"><CaseBrowser /></div></section>
       <section className="sec">
         <div className="wrap">

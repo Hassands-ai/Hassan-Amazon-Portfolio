@@ -1,7 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Image from "next/image";
 import Link from "next/link";
 import Effects from "@/components/Effects";
 import Navbar from "@/components/Navbar";
@@ -26,7 +25,7 @@ const person = {
   url: site.url, email: site.email, sameAs: [site.linkedin],
 };
 
-const setup = `document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme-v2")||"light"}catch(e){}`;
+const setup = `document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme-v3")||"light"}catch(e){}`;
 
 const columns = [
   { title: "Explore", links: [["About", "/about"], ["Services", "/services"], ["Case Studies", "/case-studies"], ["Results", "/results"]] },
@@ -49,7 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div className="foot-grid">
               <div>
                 <Link href="/" className="brand">
-                  <Image src="/hassan-cutout.webp" width={88} height={88} alt="" /> {site.name}
+                  <span className="mono">HI</span> {site.name}
                 </Link>
                 <p style={{ maxWidth: "38ch" }}>
                   Amazon PPC, listings and operations for brands that want their marketplace numbers to make sense.

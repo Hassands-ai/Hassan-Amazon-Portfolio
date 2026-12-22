@@ -35,6 +35,10 @@ export default function Effects() {
       const h = document.documentElement;
       const max = h.scrollHeight - innerHeight;
       if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      document.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--drift", `${(r.top + r.height / 2 - innerHeight / 2) * Number(el.dataset.drift)}px`);
+      });
       document.querySelectorAll<HTMLElement>(".time").forEach((t) => {
         const r = t.getBoundingClientRect();
         const fill = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
@@ -53,6 +57,8 @@ export default function Effects() {
       const r = card.getBoundingClientRect();
       card.style.setProperty("--x", `${e.clientX - r.left}px`);
       card.style.setProperty("--y", `${e.clientY - r.top}px`);
+      card.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`);
+      card.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 7}deg`);
     };
     paint();
     addEventListener("scroll", onScroll, { passive: true });

@@ -1,9 +1,10 @@
 import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { CaseStudy } from "@/data/cases";
+import type { Case } from "@/data/all";
 import { site } from "@/data/site";
+import { AdFan } from "./Ads";
+import Art from "./Art";
 import Counter from "./Counter";
 
 export const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
@@ -19,10 +20,17 @@ export function Aura() {
 }
 
 export function Head({ kick, title, text, center }: { kick?: string; title: ReactNode; text?: string; center?: boolean }) {
+  let w = 0;
   return (
     <div className={center ? "head center" : "head"} data-r="">
       {kick && <p className="kick">{kick}</p>}
-      <h2>{title}</h2>
+      <h2>
+        {typeof title === "string"
+          ? title.split(" ").map((t, i) => (
+              <span key={i}><span className="word" style={order(w++)}><span>{t}</span></span>{" "}</span>
+            ))
+          : title}
+      </h2>
       {text && <p>{text}</p>}
     </div>
   );
@@ -32,13 +40,13 @@ export function PageHero({
   title,
   text,
   back,
-  photo,
+  ads,
   children,
 }: {
   title: ReactNode;
   text: string;
   back?: { href: string; label: string };
-  photo?: boolean;
+  ads?: number;
   children?: ReactNode;
 }) {
   return (
@@ -61,9 +69,7 @@ export function PageHero({
             </div>
           )}
         </div>
-        {photo && (
-          <Image className="rise" src="/hassan-cutout.webp" width={963} height={1086} alt="Hassan Iqbal" sizes="310px" priority />
-        )}
+        {ads !== undefined && <AdFan from={ads} />}
       </div>
     </section>
   );
@@ -82,40 +88,33 @@ export function Ticks({ items }: { items: string[] }) {
   );
 }
 
-export function CaseCard({ item, i = 0, pop }: { item: CaseStudy; i?: number; pop?: boolean }) {
-  const img = item.images[0];
+export function Cover({ item }: { item: Case }) {
+  return (
+    <div className={`cover hue-${item.hue}`}>
+      <div>
+        <span className="cover-ch">{item.channel}</span>
+        <p className="cover-n num">{item.figure.value}</p>
+      </div>
+      <Art name={item.art} />
+    </div>
+  );
+}
+
+export function CaseCard({ item, i = 0, pop }: { item: Case; i?: number; pop?: boolean }) {
   return (
     <Link
       href={`/case-studies/${item.slug}`}
-      className={pop ? "card case pop" : "card case"}
+      className={pop ? "card case tilt pop" : "card case tilt"}
       data-r={pop ? undefined : ""}
       style={order(i)}
     >
-      <div className="shot">
-        {img ? (
-          <Image src={img.src} width={img.w} height={img.h} alt="" sizes="(max-width: 760px) 92vw, 400px" />
-        ) : (
-          <div className="donut">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="46" fill="none" stroke="#ff8f2b" strokeWidth="20" />
-              <circle cx="60" cy="60" r="46" fill="none" stroke="#1f5eff" strokeWidth="20" pathLength="100" strokeDasharray="79.2 100" transform="rotate(-90 60 60)" />
-            </svg>
-            <div>
-              <b>79% organic</b>
-              <span className="muted">21% from ads</span>
-            </div>
-          </div>
-        )}
-      </div>
+      <Cover item={item} />
       <div className="in">
-        <span className="tag">{item.area}</span>
-        <p className="big grad">{item.figure.value}</p>
+        <span className={item.kind === "Client work" ? "tag hands" : "tag sample"}>{item.kind}</span>
         <p className="lab">{item.figure.label}</p>
         <h3>{item.title}</h3>
         <p className="muted" style={{ marginTop: 8 }}>{item.summary}</p>
-        <span className="more">
-          Read case study <ArrowRight size={18} />
-        </span>
+        <span className="more">Read case study <ArrowRight size={18} /></span>
       </div>
     </Link>
   );
@@ -155,7 +154,7 @@ export function Cta({
               </Link>
             </div>
           </div>
-          <Image src="/hassan-cutout.webp" width={963} height={1086} alt="" sizes="370px" />
+          <AdFan from={3} />
         </div>
       </div>
     </section>

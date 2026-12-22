@@ -1,7 +1,7 @@
 import { ArrowRight, Brain, Calculator, LineChart, PackageCheck, Users } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import RankStage from "@/components/RankStage";
 import { Cta, Head, order, PageHero } from "@/components/ui";
 import { principles } from "@/data/content";
 
@@ -18,7 +18,7 @@ const story = [
 export default function About() {
   return (
     <>
-      <PageHero photo title={<>Amazon expertise, <span className="grad">strengthened by data.</span></>} text="I’m Hassan Iqbal. I manage ads, listings and operations for marketplace brands, and I like problems that come with a spreadsheet.">
+      <PageHero ads={0} title={<>Amazon expertise, <span className="grad">strengthened by data.</span></>} text="I’m Hassan Iqbal. I manage ads, listings and operations for marketplace brands, and I like problems that come with a spreadsheet.">
         <Link href="/services" className="btn btn-main">Explore services <ArrowRight className="go" size={19} /></Link>
         <Link href="/contact" className="btn btn-soft">Start a conversation</Link>
       </PageHero>
@@ -32,9 +32,7 @@ export default function About() {
               <p>Data Science adds the last piece. I can take a messy export, clean it in Python and show you which decision it points to.</p>
             </div>
           </div>
-          <div className="photo" data-r="right">
-            <Image src="/hassan-outdoor.webp" width={1080} height={1080} alt="Hassan Iqbal outdoors under brick arches" sizes="(max-width: 900px) 460px, 500px" />
-          </div>
+          <div data-r="right"><RankStage /></div>
         </div>
       </section>
       <section className="sec">
