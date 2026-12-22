@@ -1,13 +1,14 @@
 "use client";
 
 import { ArrowUp, Search } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import Art from "./Art";
+import { photo } from "@/data/photos";
 
 const scenes = [
-  { q: "titanium cutting board", art: "board", hue: 5, name: "Your cutting board" },
-  { q: "electric incense burner", art: "burner", hue: 1, name: "Your incense burner" },
-  { q: "stretch velvet fabric", art: "fabric", hue: 3, name: "Your velvet fabric" },
+  { q: "titanium cutting board", art: "board", name: "Your cutting board" },
+  { q: "electric incense burner", art: "oud", name: "Your incense burner" },
+  { q: "stretch velvet fabric", art: "rolls", name: "Your velvet fabric" },
 ];
 
 /** Illustration of a product climbing search results. Runs only while motion is allowed. */
@@ -57,7 +58,7 @@ export default function RankStage() {
         <div className="rank-row mine" style={{ transform: `translateY(${place * 100}%)` }}>
           <div>
             <b>{place + 1}</b>
-            <span className={`ph hue-${s.hue}`}><Art name={s.art} /></span>
+            <span className="ph"><Image src={photo(s.art)} width={120} height={90} alt="" /></span>
             <span className="lines"><strong>{s.name}</strong><em>{place === 0 ? "Top of search" : "Climbing"}</em></span>
             <span className={place === 0 ? "up top" : "up"}><ArrowUp size={18} strokeWidth={3} /></span>
           </div>

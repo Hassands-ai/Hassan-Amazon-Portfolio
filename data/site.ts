@@ -1,6 +1,6 @@
 export const site = {
   name: "Hassan Iqbal",
-  role: "Amazon PPC and marketplace specialist",
+  role: "Amazon private label and PPC specialist",
   url: "https://hassan-ecommerce-pro.vercel.app",
   email: "mrhassaniqbal67@gmail.com",
   phone: "+92 320 6759926",
@@ -11,9 +11,9 @@ export const site = {
 
 /** Headline numbers on the homepage. Update these as your totals grow. */
 export const stats = [
+  { value: "50+", label: "brands worked with" },
   { value: "5 years", label: "in marketplace e-commerce" },
   { value: "$483K", label: "ad sales in one account, 2026" },
-  { value: "5+", label: "brands worked on" },
   { value: "5", label: "marketplaces, hands-on" },
 ];
 

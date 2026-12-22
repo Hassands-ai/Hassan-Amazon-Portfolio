@@ -1,26 +1,27 @@
-import Art from "./Art";
+import Image from "next/image";
+import { photo } from "@/data/photos";
 
-const ads = [
-  { art: "burner", hue: 1, line: "Your home, one spark from calm", sub: "Electric incense burner", cta: "Shop now" },
-  { art: "board", hue: 5, line: "Chop, rinse, done", sub: "Titanium cutting board", cta: "See sizes" },
-  { art: "fabric", hue: 3, line: "Made to move with you", sub: "Stretch velvet by the yard", cta: "Pick a color" },
-  { art: "bottle", hue: 4, line: "Two drops. Good morning.", sub: "Daily face serum", cta: "Try it" },
-  { art: "backpack", hue: 6, line: "Packs small. Carries plenty.", sub: "Everyday backpack", cta: "Shop now" },
-  { art: "mug", hue: 2, line: "Hot at 7. Still hot at noon.", sub: "Insulated travel mug", cta: "Choose yours" },
-  { art: "lamp", hue: 1, line: "Late nights, kinder light", sub: "Adjustable desk lamp", cta: "See it on" },
-  { art: "jar", hue: 5, line: "See it. Grab it. Seal it.", sub: "Glass pantry jars", cta: "Shop the set" },
-  { art: "book", hue: 6, line: "Quiet time, found", sub: "Ocean word search book", cta: "Look inside" },
-  { art: "phone", hue: 3, line: "Drop it. Shrug. Carry on.", sub: "Shockproof phone case", cta: "Find your model" },
+const ads: { art: string; dark?: boolean; line: string; sub: string; cta: string }[] = [
+  { art: "oud", line: "Your home, one spark from calm", sub: "Electric incense burner", cta: "Shop now" },
+  { art: "board", dark: true, line: "Chop, rinse, done", sub: "Titanium cutting board", cta: "See sizes" },
+  { art: "glitter", line: "Made to catch the light", sub: "Glitter fabric by the yard", cta: "Pick a color" },
+  { art: "serum", dark: true, line: "Two drops. Good morning.", sub: "Daily face serum", cta: "Try it" },
+  { art: "backpack", dark: true, line: "Packs small. Carries plenty.", sub: "Everyday backpack", cta: "Shop now" },
+  { art: "mugs", dark: true, line: "Hot at 7. Still hot at noon.", sub: "Insulated travel mug", cta: "Choose yours" },
+  { art: "lamp", line: "Late nights, kinder light", sub: "Adjustable desk lamp", cta: "See it on" },
+  { art: "jars", dark: true, line: "See it. Grab it. Seal it.", sub: "Glass pantry jars", cta: "Shop the set" },
+  { art: "book", dark: true, line: "Quiet time, found", sub: "Ocean word search book", cta: "Look inside" },
+  { art: "phone", line: "Drop it. Shrug. Carry on.", sub: "Shockproof phone case", cta: "Find your model" },
 ];
 
 export type Ad = (typeof ads)[number];
 
 export function AdCard({ ad }: { ad: Ad }) {
   return (
-    <div className={`ad hue-${ad.hue}`}>
+    <div className={ad.dark ? "ad ink" : "ad"}>
+      <Image className="ad-pic" src={photo(ad.art)} width={1120} height={840} alt="" sizes="430px" />
       <span className="ad-tag">Sponsored</span>
       <p className="ad-line">{ad.line}</p>
-      <Art name={ad.art} />
       <div className="ad-foot">
         <span>{ad.sub}</span>
         <b>{ad.cta}</b>

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "CV", description: "Read or download 
 export default function CV() {
   return (
     <>
-      <PageHero ads={3} title={<>My CV, <span className="grad">in two pages.</span></>} text="PPC, marketplaces, experience and education.">
+      <PageHero ads={3} title={<>My <span className="grad">CV.</span></>} text="PPC, marketplaces, experience and education.">
         <a className="btn btn-main" href={site.cv} download><Download size={19} /> Download CV</a>
         <a className="btn btn-soft" href={site.cv} target="_blank" rel="noopener">Open in browser <ExternalLink size={18} /></a>
       </PageHero>

@@ -1,15 +1,17 @@
-import { ArrowRight, Baby, BookOpen, Boxes, Check, CookingPot, DollarSign, EyeOff, Flame, MessageCircle, MousePointerClick, Plus, Scissors, X } from "lucide-react";
+import { ArrowRight, Boxes, Check, DollarSign, EyeOff, MessageCircle, MousePointerClick, Plus, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { AdWall } from "@/components/Ads";
 import ContactForm from "@/components/ContactForm";
+import Journey from "@/components/Journey";
 import MarketplaceGrid from "@/components/MarketplaceGrid";
 import RankStage from "@/components/RankStage";
 import SalesChart from "@/components/SalesChart";
 import SearchTermSheet from "@/components/SearchTermSheet";
-import ServiceTabs from "@/components/ServiceTabs";
 import { Aura, CaseCard, Cta, Figure, Head, order } from "@/components/ui";
 import { cases } from "@/data/all";
 import { faqs, steps } from "@/data/content";
+import { alt, photo } from "@/data/photos";
 import { site, stats } from "@/data/site";
 
 const strip = ["Amazon", "Walmart", "eBay", "TikTok Shop", "Temu", "Helium 10", "Jungle Scout", "Keepa", "SellerAmp", "Power BI", "Python"];
@@ -24,11 +26,10 @@ const pains = [
 const flow = ["Search term report", "Cleaned in Python", "Scale, watch or cut", "New bids and negatives", "Weekly report to you"];
 
 const niches = [
-  { icon: Flame, tone: "or", name: "Home fragrance", text: "Incense burners, bakhoor and perfume mists" },
-  { icon: Scissors, tone: "vi", name: "Fabric and crafts", text: "Velvet, glitter and lace, sold by the yard" },
-  { icon: CookingPot, tone: "gr", name: "Kitchen", text: "Titanium cutting boards and cooking tools" },
-  { icon: Baby, tone: "cy", name: "Baby and pet", text: "Retractable gates and magnetic blocks" },
-  { icon: BookOpen, tone: "", name: "Books", text: "Puzzle and activity books for children" },
+  { photo: "oud", name: "Home fragrance", text: "Incense burners, bakhoor and perfume mists" },
+  { photo: "rolls", name: "Fabric and crafts", text: "Velvet, glitter and lace, sold by the yard" },
+  { photo: "board", name: "Kitchen", text: "Titanium cutting boards and cooking tools" },
+  { photo: "book", name: "Books", text: "Puzzle and activity books for children" },
 ];
 
 const versus = [
@@ -39,7 +40,7 @@ const versus = [
   ["Judges tests by eye", "Checks that a result is not just luck"],
 ];
 
-const pick = ["amazon-ads-483k", "search-term-triage", "titanium-vs-burger-press", "aged-inventory", "walmart-listing-score", "ebay-ad-mix"];
+const pick = ["amazon-ads-483k", "titanium-vs-burger-press", "search-term-triage", "color-size-variations", "eight-week-launch", "keyword-map-puzzle-book", "walmart-listing-score"];
 
 export default function Home() {
   return (
@@ -49,27 +50,23 @@ export default function Home() {
         <div className="wrap">
           <p className="pill rise"><span className="dot" /> Available for clients worldwide</p>
           <h1>
-            <span className="kicker rise" style={order(1)}>Rank higher. Waste less. Sell more.</span>
-            <span className="grad rise" style={order(2)}>Amazon ads and listings that turn searches into sales.</span>
+            <span className="kicker rise" style={order(1)}>Hunt. Source. List. Launch. Scale.</span>
+            <span className="grad rise" style={order(2)}>I build private label brands that sell on Amazon.</span>
           </h1>
           <p className="lead rise" style={order(3)}>
-            I’m Hassan Iqbal, a marketplace specialist with a Data Science background. I run PPC, listings and
-            inventory for brands on <strong>Amazon, Walmart, eBay, TikTok Shop and Temu.</strong>
+            I’m Hassan Iqbal. I take products from <strong>first idea to best seller</strong>: hunting, supplier sourcing,
+            listings and PPC, with <strong>data science</strong> behind every decision.
           </p>
           <div className="acts rise" style={order(4)}>
             <a href={`https://wa.me/${site.whatsapp}`} className="btn btn-main"><MessageCircle size={19} /> Message on WhatsApp</a>
             <Link href="/case-studies" className="btn btn-soft">See {cases.length} case studies <ArrowRight className="go" size={19} /></Link>
           </div>
-          <div className="stage2 rise" style={order(5)}>
-            <div className="s-side left" data-drift="0.06">
-              <div className="metric"><span>Ad sales, Jan to Aug 2026</span><b>$483,075</b><svg viewBox="0 0 200 60" aria-hidden="true"><path className="spark" pathLength="1" d="M4 54 32 48 60 38 88 28 116 12 144 8 172 18 196 28" /></svg></div>
-              <div className="metric hot"><span>ACoS</span><b>16.92%</b></div>
-            </div>
-            <RankStage />
-            <div className="s-side right" data-drift="-0.06">
-              <div className="metric dark"><span>Purchases from ads</span><b>6,965</b><div className="eq" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div></div>
-              <div className="metric mint"><span>Sales per ad dollar</span><b>$5.91</b></div>
-            </div>
+          <div className="show rise" style={order(5)}>
+            <div className="show-pic"><Image src={photo("brand")} width={1840} height={920} alt={alt("brand")} sizes="(max-width: 1320px) 96vw, 1270px" priority /></div>
+            <div className="metric m1"><span>Ad sales, Jan to Aug 2026</span><b>$483,075</b><svg viewBox="0 0 200 60" aria-hidden="true"><path className="spark" pathLength="1" d="M4 54 32 48 60 38 88 28 116 12 144 8 172 18 196 28" /></svg></div>
+            <div className="metric hot m2"><span>ACoS</span><b>16.92%</b></div>
+            <div className="metric dark m3"><span>Purchases from ads</span><b>6,965</b><div className="eq" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div></div>
+            <div className="metric mint m4"><span>Sales per ad dollar</span><b>$5.91</b></div>
           </div>
           <div className="stats">
             {stats.map((s, i) => <div key={s.label} data-r="" style={order(i)}><Figure value={s.value} label={s.label} /></div>)}
@@ -85,8 +82,8 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
-          <Head kick="What do you need?" title="Four ways I grow your marketplace sales" text="Pick where you are stuck. Most accounts start with one and need a second soon after." />
-          <ServiceTabs />
+          <Head kick="Private label, end to end" title="Five stages between an idea and a best seller" text="Start at stage one, or join at the stage where you are stuck." />
+          <Journey />
         </div>
       </section>
 
@@ -107,8 +104,8 @@ export default function Home() {
             <Head kick="Case studies" title="The problem, the decision, the numbers" />
             <Link href="/case-studies" className="btn btn-soft">View all {cases.length} <ArrowRight className="go" size={19} /></Link>
           </div>
-          <div className="g3">{pick.map((slug, i) => <CaseCard key={slug} item={cases.find((c) => c.slug === slug)!} i={i % 3} />)}</div>
-          <p className="muted" style={{ marginTop: 26 }}>“Client work” uses real account data. “Sample project” is a modelled example, not a client result.</p>
+          <div className="g3">{pick.map((slug, i) => <CaseCard key={slug} item={cases.find((c) => c.slug === slug)!} i={i % 3} lead={i === 0} />)}</div>
+          <p className="muted" style={{ marginTop: 26 }}>Freelance projects use real account data. Growth blueprints are modelled plans.</p>
         </div>
       </section>
 
@@ -155,18 +152,28 @@ export default function Home() {
       </section>
 
       <section className="sec">
+        <div className="wrap split">
+          <div data-r="left"><RankStage /></div>
+          <div>
+            <Head kick="Rank" title="Every sale from an ad should help you rank" text="Ads bring the first sales. A listing that converts turns those sales into organic rank, and that is where a private label brand starts to make real profit." />
+            <Link href="/case-studies/acos-vs-tacos" className="btn btn-soft">See how I measure it <ArrowRight className="go" size={19} /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec alt">
         <div className="wrap">
           <Head kick="Marketplaces" title="Every platform has its own rules" text="“Hands-on” means I have worked on it. “Playbook” means it is my plan for a launch there." />
           <MarketplaceGrid />
         </div>
       </section>
 
-      <section className="sec alt">
+      <section className="sec">
         <div className="wrap">
           <Head kick="Categories" title="Products I already know" />
           <div className="niches">
-            {niches.map(({ icon: Icon, ...n }, i) => (
-              <div className="card tilt" key={n.name} data-r="zoom" style={order(i)}><span className={`ico ${n.tone}`}><Icon size={24} /></span><h3>{n.name}</h3><p>{n.text}</p></div>
+            {niches.map((n, i) => (
+              <div className="niche" key={n.name} data-r="zoom" style={order(i)}><Image src={photo(n.photo)} width={1120} height={840} alt={alt(n.photo)} sizes="(max-width: 700px) 92vw, 320px" /><div><h3>{n.name}</h3><p>{n.text}</p></div></div>
             ))}
           </div>
         </div>

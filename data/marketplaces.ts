@@ -3,6 +3,7 @@ export type Marketplace = {
   name: string;
   basis: "Hands-on" | "Playbook";
   basisNote: string;
+  photo: string;
   headline: string;
   summary: string;
   different: { heading: string; body: string }[];
@@ -15,6 +16,7 @@ export type Marketplace = {
 export const marketplaces: Marketplace[] = [
   {
     slug: "amazon",
+    photo: "laptop_ads",
     name: "Amazon",
     basis: "Hands-on",
     basisNote: "My main channel since 2022: private label, wholesale and arbitrage.",
@@ -51,6 +53,7 @@ export const marketplaces: Marketplace[] = [
   },
   {
     slug: "walmart",
+    photo: "jars",
     name: "Walmart",
     basis: "Hands-on",
     basisNote: "Listing quality, catalog setup and Walmart Connect ads.",
@@ -94,6 +97,7 @@ export const marketplaces: Marketplace[] = [
   },
   {
     slug: "ebay",
+    photo: "phone",
     name: "eBay",
     basis: "Hands-on",
     basisNote: "Listing SEO, item specifics, pricing and Promoted Listings.",
@@ -132,6 +136,7 @@ export const marketplaces: Marketplace[] = [
   },
   {
     slug: "noon",
+    photo: "gulf",
     name: "Noon",
     basis: "Playbook",
     basisNote: "My launch plan for the Gulf, informed by my work on an Amazon.ae account.",
@@ -170,6 +175,7 @@ export const marketplaces: Marketplace[] = [
   },
   {
     slug: "shopify",
+    photo: "serum",
     name: "Shopify",
     basis: "Playbook",
     basisNote: "My plan for a brand store, built on my product page and on-page SEO work for brand websites.",
@@ -206,6 +212,7 @@ export const marketplaces: Marketplace[] = [
   },
   {
     slug: "tiktok-shop",
+    photo: "creator",
     name: "TikTok Shop",
     basis: "Hands-on",
     basisNote: "Listing setup, creator and affiliate collaboration, promotions.",
@@ -242,6 +249,7 @@ export const marketplaces: Marketplace[] = [
   },
   {
     slug: "temu",
+    photo: "cartons",
     name: "Temu",
     basis: "Hands-on",
     basisNote: "Product onboarding, catalog management, price and stock control.",

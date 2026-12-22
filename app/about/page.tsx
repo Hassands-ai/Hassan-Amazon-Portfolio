@@ -18,7 +18,7 @@ const story = [
 export default function About() {
   return (
     <>
-      <PageHero ads={0} title={<>Amazon expertise, <span className="grad">strengthened by data.</span></>} text="I’m Hassan Iqbal. I manage ads, listings and operations for marketplace brands, and I like problems that come with a spreadsheet.">
+      <PageHero ads={0} title={<>Amazon expertise, <span className="grad">strengthened by data.</span></>} text="I’m Hassan Iqbal. I help sellers build private label brands, from the first product idea to ads that pay, and I use data science to make the decisions.">
         <Link href="/services" className="btn btn-main">Explore services <ArrowRight className="go" size={19} /></Link>
         <Link href="/contact" className="btn btn-soft">Start a conversation</Link>
       </PageHero>

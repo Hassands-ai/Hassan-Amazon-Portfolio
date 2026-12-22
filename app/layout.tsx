@@ -10,7 +10,7 @@ import "./globals.css";
 const jakarta = localFont({ src: "./fonts/jakarta.woff2", weight: "200 800", variable: "--font-jakarta" });
 
 const description =
-  "Amazon PPC, listings and inventory for marketplace brands. Five years of experience across Amazon, Walmart, eBay, TikTok Shop and Temu.";
+  "Amazon private label specialist: product hunting, sourcing, listings, PPC and data science. 50+ brands and five years of experience.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   <span className="mono">HI</span> {site.name}
                 </Link>
                 <p style={{ maxWidth: "38ch" }}>
-                  Amazon PPC, listings and operations for brands that want their marketplace numbers to make sense.
+                  Private label brands built and grown on Amazon: hunting, sourcing, listings, PPC and data.
                 </p>
               </div>
               {columns.map((c) => (

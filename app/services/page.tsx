@@ -9,14 +9,14 @@ export const metadata: Metadata = { title: "Services", description: "Amazon PPC,
 export default function Services() {
   return (
     <>
-      <PageHero ads={1} title={<>Amazon support built <span className="grad">around your goals.</span></>} text="Take one service, or have me run the account. Remote for clients worldwide, on-site in Lahore.">
+      <PageHero ads={1} title={<>Private label, <span className="grad">from idea to best seller.</span></>} text="Take one service, or have me run the whole brand: hunting, sourcing, listings, PPC and data. Remote worldwide, on-site in Lahore.">
         <Link href="/contact" className="btn btn-main">Discuss your project <ArrowRight className="go" size={19} /></Link>
         <Link href="/case-studies" className="btn btn-soft">View case studies</Link>
       </PageHero>
       <section className="sec alt">
         <div className="wrap">
           <Head kick="What I can help with" title="Services" />
-          <div className="g3" style={{ "--min": "270px" } as React.CSSProperties}>
+          <div className="g3" style={{ "--min": "320px" } as React.CSSProperties}>
             {services.map(({ icon: Icon, ...s }, i) => (
               <div className="card" key={s.name} data-r="" style={order(i % 4)}>
                 <span className={`ico ${s.tone}`}><Icon size={24} /></span><h3>{s.name}</h3><p>{s.text}</p><Ticks items={s.get} />

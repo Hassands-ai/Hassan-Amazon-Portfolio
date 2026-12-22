@@ -1,10 +1,11 @@
 import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Case } from "@/data/all";
+import { alt, photo } from "@/data/photos";
 import { site } from "@/data/site";
 import { AdFan } from "./Ads";
-import Art from "./Art";
 import Counter from "./Counter";
 
 export const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
@@ -88,32 +89,38 @@ export function Ticks({ items }: { items: string[] }) {
   );
 }
 
-export function Cover({ item }: { item: Case }) {
+export function Cover({ item, wide }: { item: Case; wide?: boolean }) {
+  const proof = item.images[0];
   return (
-    <div className={`cover hue-${item.hue}`}>
-      <div>
-        <span className="cover-ch">{item.channel}</span>
-        <p className="cover-n num">{item.figure.value}</p>
-      </div>
-      <Art name={item.art} />
+    <div className="cover">
+      <Image className="pic" src={photo(item.photo)} width={1120} height={840} alt={alt(item.photo)} sizes={wide ? "(max-width: 1320px) 96vw, 1270px" : "(max-width: 760px) 92vw, 430px"} priority={wide} />
+      {proof && !wide && (
+        <Image className="proof-pic" src={proof.src} width={proof.w} height={proof.h} alt="" sizes="(max-width: 760px) 92vw, 430px" />
+      )}
+      <span className="cover-ch">{item.channel}</span>
+      <p className="cover-n"><b className="num">{item.figure.value}</b><span>{item.figure.label}</span></p>
     </div>
   );
 }
 
-export function CaseCard({ item, i = 0, pop }: { item: Case; i?: number; pop?: boolean }) {
+export function CaseCard({ item, i = 0, pop, lead }: { item: Case; i?: number; pop?: boolean; lead?: boolean }) {
   return (
     <Link
       href={`/case-studies/${item.slug}`}
-      className={pop ? "card case tilt pop" : "card case tilt"}
+      className={["card case tilt", pop && "pop", lead && "lead-case"].filter(Boolean).join(" ")}
       data-r={pop ? undefined : ""}
       style={order(i)}
     >
       <Cover item={item} />
       <div className="in">
-        <span className={item.kind === "Client work" ? "tag hands" : "tag sample"}>{item.kind}</span>
-        <p className="lab">{item.figure.label}</p>
+        <span className={item.kind === "Freelance project" ? "tag hands" : "tag sample"}>{item.kind}</span>
         <h3>{item.title}</h3>
-        <p className="muted" style={{ marginTop: 8 }}>{item.summary}</p>
+        <p className="muted">{item.summary}</p>
+        {lead && (
+          <ul className="lead-facts num">
+            {item.facts.slice(0, 4).map((f) => <li key={f.label}><b>{f.value}</b><span>{f.label}</span></li>)}
+          </ul>
+        )}
         <span className="more">Read case study <ArrowRight size={18} /></span>
       </div>
     </Link>

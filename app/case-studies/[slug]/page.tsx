@@ -28,12 +28,12 @@ export default async function CasePage({ params }: Props) {
   return (
     <>
       <PageHero back={{ href: "/case-studies", label: "All case studies" }} title={item.title} text={item.summary}>
-        <span className={item.kind === "Client work" ? "tag hands" : "tag sample"}>{item.kind}</span>
+        <span className={item.kind === "Freelance project" ? "tag hands" : "tag sample"}>{item.kind}</span>
         <span className="tag">{item.context}</span>
       </PageHero>
-      <div className="wrap" style={{ paddingBottom: 32 }}><div data-r="zoom" className="cover-wide"><Cover item={item} /></div></div>
-      {item.kind === "Sample project" && (
-        <div className="wrap"><p className="notice">This is a sample project. The brand is invented and the numbers are modelled to show how I would approach the problem. It is not a client result.</p></div>
+      <div className="wrap" style={{ paddingBottom: 32 }}><div data-r="zoom" className="cover-wide"><Cover item={item} wide /></div></div>
+      {item.kind === "Growth blueprint" && (
+        <div className="wrap"><p className="notice">Growth blueprints are modelled plans. The brand is invented and the numbers show how I would approach the problem, not a past client result.</p></div>
       )}
       {item.facts.length > 0 && (
         <div className="wrap fig-strip" style={{ paddingBottom: 56 }}>
