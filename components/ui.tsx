@@ -3,9 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Case } from "@/data/all";
-import { alt, photo } from "@/data/photos";
 import { site } from "@/data/site";
-import { AdFan } from "./Ads";
 import Counter from "./Counter";
 
 export const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
@@ -41,13 +39,11 @@ export function PageHero({
   title,
   text,
   back,
-  ads,
   children,
 }: {
   title: ReactNode;
   text: string;
   back?: { href: string; label: string };
-  ads?: number;
   children?: ReactNode;
 }) {
   return (
@@ -70,7 +66,6 @@ export function PageHero({
             </div>
           )}
         </div>
-        {ads !== undefined && <AdFan from={ads} />}
       </div>
     </section>
   );
@@ -89,15 +84,29 @@ export function Ticks({ items }: { items: string[] }) {
   );
 }
 
-export function Cover({ item, wide }: { item: Case; wide?: boolean }) {
-  const proof = item.images[0];
+/** Real projects show their own screen. Blueprints show the chart from their plan. */
+export function Cover({ item }: { item: Case }) {
+  const shot = item.images[0];
+  const max = Math.max(...(item.bars?.rows.map((r) => r.value) ?? [1]));
   return (
-    <div className="cover">
-      <Image className="pic" src={photo(item.photo)} width={1120} height={840} alt={alt(item.photo)} sizes={wide ? "(max-width: 1320px) 96vw, 1270px" : "(max-width: 760px) 92vw, 430px"} priority={wide} />
-      {proof && !wide && (
-        <Image className="proof-pic" src={proof.src} width={proof.w} height={proof.h} alt="" sizes="(max-width: 760px) 92vw, 430px" />
-      )}
-      <span className="cover-ch">{item.channel}</span>
+    <div className={`cover area-${item.area.toLowerCase()}`}>
+      <div className="cover-top">
+        {shot ? (
+          <div className="win">
+            <div className="win-bar"><i /><i /><i /><span>{item.channel}</span></div>
+            <Image src={shot.src} width={shot.w} height={shot.h} alt="" sizes="(max-width: 760px) 100vw, 700px" />
+          </div>
+        ) : (
+          <div className="cover-bars" aria-hidden="true">
+            {item.bars?.rows.slice(0, 4).map((r) => (
+              <div key={r.label}>
+                <p><span>{r.label}</span><b className="num">{r.display}</b></p>
+                <i className={r.tone} style={{ width: `${Math.max(6, (r.value / max) * 100)}%` }} />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
       <p className="cover-n"><b className="num">{item.figure.value}</b><span>{item.figure.label}</span></p>
     </div>
   );
@@ -113,7 +122,7 @@ export function CaseCard({ item, i = 0, pop, lead }: { item: Case; i?: number; p
     >
       <Cover item={item} />
       <div className="in">
-        <span className={item.kind === "Freelance project" ? "tag hands" : "tag sample"}>{item.kind}</span>
+        <p className="tags-row"><span className={item.kind === "Freelance project" ? "tag hands" : "tag sample"}>{item.kind}</span><span className="tag">{item.channel}</span></p>
         <h3>{item.title}</h3>
         <p className="muted">{item.summary}</p>
         {lead && (
@@ -161,7 +170,7 @@ export function Cta({
               </Link>
             </div>
           </div>
-          <AdFan from={3} />
+          <p className="sign" aria-hidden="true">Hassan Iqbal</p>
         </div>
       </div>
     </section>

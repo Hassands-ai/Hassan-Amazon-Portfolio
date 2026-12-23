@@ -8,6 +8,7 @@ import { site } from "@/data/site";
 import "./globals.css";
 
 const jakarta = localFont({ src: "./fonts/jakarta.woff2", weight: "200 800", variable: "--font-jakarta" });
+const signature = localFont({ src: "./fonts/signature.woff2", weight: "400", variable: "--font-sign", adjustFontFallback: false });
 
 const description =
   "Amazon private label specialist: product hunting, sourcing, listings, PPC and data science. 50+ brands and five years of experience.";
@@ -25,7 +26,7 @@ const person = {
   url: site.url, email: site.email, sameAs: [site.linkedin],
 };
 
-const setup = `document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme-v3")||"light"}catch(e){}`;
+const setup = `document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme-v3")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
 
 const columns = [
   { title: "Explore", links: [["About", "/about"], ["Services", "/services"], ["Case Studies", "/case-studies"], ["Results", "/results"]] },
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: setup }} />
       </head>
-      <body className={jakarta.variable}>
+      <body className={`${jakarta.variable} ${signature.variable}`}>
         <a className="skip" href="#main">Skip to content</a>
         <Effects />
         <Navbar />
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   <span className="mono">HI</span> {site.name}
                 </Link>
                 <p style={{ maxWidth: "38ch" }}>
-                  Private label brands built and grown on Amazon: hunting, sourcing, listings, PPC and data.
+                  I help sellers find, launch and grow private label products on Amazon. Based in Lahore, working with clients worldwide.
                 </p>
               </div>
               {columns.map((c) => (
@@ -75,7 +76,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 </ul>
               </div>
             </div>
-            <p className="end">© 2026 Hassan Iqbal. Based in Lahore, working worldwide.</p>
+            <p className="end">© 2026 Hassan Iqbal</p>
           </div>
         </footer>
         <a className="fab" href={`https://wa.me/${site.whatsapp}`} aria-label="Message Hassan on WhatsApp">

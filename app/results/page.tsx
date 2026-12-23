@@ -16,7 +16,7 @@ const tiles = [
 export default function Results() {
   return (
     <>
-      <PageHero ads={2} title={<>Results you can <span className="grad">check for yourself.</span></>} text="Every number here links to the case study it came from, with the screenshot or the sums shown." />
+      <PageHero title={<>Results you can <span className="grad">check for yourself.</span></>} text="Every number here links to the case study it came from, with the screenshot or the sums shown." />
       <section className="sec night">
         <Aura />
         <div className="wrap">

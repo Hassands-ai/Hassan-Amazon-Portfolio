@@ -12,14 +12,6 @@ export const services = [
   { icon: Sparkles, tone: "cy", name: "Multi-channel expansion", text: "Taking a product that works on Amazon to Walmart, eBay, TikTok Shop and Temu.", get: ["Channel fit check", "Listings adapted per platform", "Price and stock control"] },
 ];
 
-export const journey = [
-  { step: "Hunt", photo: "board", title: "Find a product worth your money", text: "Every idea gets one scorecard: demand, price, reviews and how many new sellers are breaking in. Weak ideas stop here, before they cost you stock.", points: ["Helium 10 Xray and Cerebro", "Google Trends and seasonality", "Review gap and price check"], proof: "Titanium boards: $40 average price, 3 of the top 10 under 75 reviews", href: "/case-studies/titanium-vs-burger-press" },
-  { step: "Source", photo: "pallet", title: "Get the cost right before you order", text: "I shortlist suppliers, compare quotes and add freight, duty and fees, so you know the profit per unit before you pay a deposit.", points: ["Supplier shortlist and quotes", "Full landed cost", "First order sized to demand"], proof: "Restock planned by the case: 2,220 units across 15 SKUs", href: "/case-studies/aged-inventory" },
-  { step: "List", photo: "serum", title: "Build a listing that ranks and convinces", text: "Keywords are mapped by what the shopper wants, then placed in the title, bullets and backend. Images and A+ answer the doubts that stop a sale.", points: ["Keyword map by intent", "Titles, bullets, A+ brief", "Clean variations by flat file"], proof: "28 color and size variations accepted with zero errors", href: "/case-studies/color-size-variations" },
-  { step: "Launch", photo: "laptop_ads", title: "Launch with ads that learn fast", text: "Research campaigns find the terms that sell. Winners move to exact match, and wasted clicks are cut every week.", points: ["Research and scaling campaigns", "Negatives from real search terms", "Break-even ACoS per product"], proof: "$483K in ad sales at 16.92% ACoS", href: "/case-studies/amazon-ads-483k" },
-  { step: "Scale", photo: "growth", title: "Scale with data science, not guesswork", text: "I forecast demand, check which SKUs truly make money and test changes properly, so growth does not end in a stockout or a loss.", points: ["Demand forecasting in Python", "Profit by SKU", "A/B tests checked for luck"], proof: "7.72% TACoS, with 79% of sales organic", href: "/case-studies/acos-vs-tacos" },
-];
-
 export const steps = [
   { icon: Search, tone: "", name: "Audit", text: "I read your reports, listings and stock levels, and list the problems by what they cost you." },
   { icon: ClipboardList, tone: "or", name: "Plan", text: "You get a short written plan: what changes first, what it needs and how we will judge it." },

@@ -1,7 +1,7 @@
 import { ArrowRight, Brain, Calculator, LineChart, PackageCheck, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import RankStage from "@/components/RankStage";
+import Badge from "@/components/Badge";
 import { Cta, Head, order, PageHero } from "@/components/ui";
 import { principles } from "@/data/content";
 
@@ -18,7 +18,7 @@ const story = [
 export default function About() {
   return (
     <>
-      <PageHero ads={0} title={<>Amazon expertise, <span className="grad">strengthened by data.</span></>} text="I’m Hassan Iqbal. I help sellers build private label brands, from the first product idea to ads that pay, and I use data science to make the decisions.">
+      <PageHero title={<>Amazon expertise, <span className="grad">strengthened by data.</span></>} text="I’m Hassan Iqbal. I help sellers build private label brands, from the first product idea to ads that pay, and I use data science to make the decisions.">
         <Link href="/services" className="btn btn-main">Explore services <ArrowRight className="go" size={19} /></Link>
         <Link href="/contact" className="btn btn-soft">Start a conversation</Link>
       </PageHero>
@@ -32,7 +32,7 @@ export default function About() {
               <p>Data Science adds the last piece. I can take a messy export, clean it in Python and show you which decision it points to.</p>
             </div>
           </div>
-          <div data-r="right"><RankStage /></div>
+          <div data-r="right"><Badge /></div>
         </div>
       </section>
       <section className="sec">

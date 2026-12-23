@@ -44,7 +44,7 @@ export default function Navbar() {
             <Sun className="sun" size={19} />
           </button>
           <Link href="/contact" className="btn btn-main sm">
-            Let’s work together <ArrowRight className="go" size={17} />
+            Hire me <ArrowRight className="go" size={17} />
           </Link>
           <button
             className="icon-btn menu-btn"

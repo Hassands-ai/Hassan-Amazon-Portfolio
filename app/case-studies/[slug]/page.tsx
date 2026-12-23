@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import Shots from "@/components/Shots";
-import { CaseCard, Cover, Cta, Figure, Head, order, PageHero, Ticks } from "@/components/ui";
+import { CaseCard, Cta, Figure, Head, order, PageHero, Ticks } from "@/components/ui";
 import { cases } from "@/data/all";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,7 +31,6 @@ export default async function CasePage({ params }: Props) {
         <span className={item.kind === "Freelance project" ? "tag hands" : "tag sample"}>{item.kind}</span>
         <span className="tag">{item.context}</span>
       </PageHero>
-      <div className="wrap" style={{ paddingBottom: 32 }}><div data-r="zoom" className="cover-wide"><Cover item={item} wide /></div></div>
       {item.kind === "Growth blueprint" && (
         <div className="wrap"><p className="notice">Growth blueprints are modelled plans. The brand is invented and the numbers show how I would approach the problem, not a past client result.</p></div>
       )}

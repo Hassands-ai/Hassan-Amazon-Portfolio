@@ -15,7 +15,7 @@ const ways = [
 export default function Contact() {
   return (
     <>
-      <PageHero ads={6} title={<>Tell me <span className="grad">what you sell.</span></>} text="A product link and one sentence about the problem is enough to start." />
+      <PageHero title={<>Tell me <span className="grad">what you sell.</span></>} text="A product link and one sentence about the problem is enough to start." />
       <section className="sec alt">
         <div className="wrap split flip" style={{ alignItems: "start" }}>
           <div className="panel" data-r="left"><ContactForm /></div>

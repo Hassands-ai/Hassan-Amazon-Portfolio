@@ -3,7 +3,7 @@
  * The page for each one says so. Replace them with real projects as they become available.
  */
 export type Sample = {
-  slug: string; title: string; summary: string; channel: string; photo: string;
+  slug: string; title: string; summary: string; channel: string;
   area: "Advertising" | "Listings" | "Research" | "Operations" | "Data";
   figure: { value: string; label: string };
   brief: string; plan: string[]; sums: [string, string][]; takeaway: string;
@@ -12,7 +12,7 @@ export type Sample = {
 
 export const samples: Sample[] = [
   {
-    slug: "walmart-listing-score", channel: "Walmart", photo: "jars", area: "Listings",
+    slug: "walmart-listing-score", channel: "Walmart", area: "Listings",
     title: "Walmart: lifting a weak catalog past the Pro Seller content bar",
     summary: "A plan to take 40 kitchen storage items from a 62% content score to 80%, before spending on ads.",
     figure: { value: "80%", label: "content score target, from 62%" },
@@ -23,7 +23,7 @@ export const samples: Sample[] = [
     bars: { title: "Content quality score", rows: [{ label: "Today", value: 62, display: "62%", tone: "cut" }, { label: "Pro Seller threshold", value: 75, display: "75%", tone: "plain" }, { label: "Target", value: 80, display: "80%", tone: "keep" }] },
   },
   {
-    slug: "ebay-ad-mix", channel: "eBay", photo: "phone", area: "Advertising",
+    slug: "ebay-ad-mix", channel: "eBay", area: "Advertising",
     title: "eBay: moving from paying per click to paying per sale",
     summary: "The same 50 sales of a $24 phone case, modelled with two different ad strategies.",
     figure: { value: "$1.76", label: "modelled ad cost per sale, from $8.00" },
@@ -34,7 +34,7 @@ export const samples: Sample[] = [
     bars: { title: "Ad cost for 50 sales", rows: [{ label: "All priority", value: 400, display: "$400", tone: "cut" }, { label: "Mixed strategy", value: 88, display: "$88", tone: "keep" }] },
   },
   {
-    slug: "noon-ramadan-launch", channel: "Noon", photo: "oud", area: "Operations",
+    slug: "noon-ramadan-launch", channel: "Noon", area: "Operations",
     title: "Noon: getting home fragrance ready for Ramadan",
     summary: "A launch and stock plan for 12 products, with the bestsellers in Noon’s warehouse before demand rises.",
     figure: { value: "1,440", label: "units planned for the season" },
@@ -45,7 +45,7 @@ export const samples: Sample[] = [
     bars: { title: "Units to prepare", rows: [{ label: "Base stock", value: 1200, display: "1,200", tone: "keep" }, { label: "Safety stock", value: 240, display: "240", tone: "watch" }] },
   },
   {
-    slug: "shopify-conversion-plan", channel: "Shopify", photo: "serum", area: "Listings",
+    slug: "shopify-conversion-plan", channel: "Shopify", area: "Listings",
     title: "Shopify: more orders from the same 20,000 visits",
     summary: "A product page and checkout plan for a skincare store with steady traffic and a 1.4% conversion rate.",
     figure: { value: "+140", label: "modelled extra orders a month" },
@@ -56,7 +56,7 @@ export const samples: Sample[] = [
     bars: { title: "Orders per month", rows: [{ label: "Today at 1.4%", value: 280, display: "280", tone: "plain" }, { label: "Target at 2.1%", value: 420, display: "420", tone: "keep" }] },
   },
   {
-    slug: "tiktok-creator-launch", channel: "TikTok Shop", photo: "creator", area: "Advertising",
+    slug: "tiktok-creator-launch", channel: "TikTok Shop", area: "Advertising",
     title: "TikTok Shop: a 20-creator launch that pays for itself",
     summary: "What sending 20 samples of a $30 kitchen gadget costs, and what it takes to break even.",
     figure: { value: "21", label: "sales needed to cover the samples" },
@@ -67,7 +67,7 @@ export const samples: Sample[] = [
     bars: { title: "Where $30 goes", rows: [{ label: "Left for the brand", value: 11.7, display: "$11.70", tone: "keep" }, { label: "Product and shipping", value: 12, display: "$12.00", tone: "plain" }, { label: "Creator and platform", value: 6.3, display: "$6.30", tone: "watch" }] },
   },
   {
-    slug: "temu-clearance", channel: "Temu", photo: "cartons", area: "Operations",
+    slug: "temu-clearance", channel: "Temu", area: "Operations",
     title: "Temu: turning 900 slow units back into cash",
     summary: "A clearance plan with a floor price, kept away from the brand’s main listings.",
     figure: { value: "$7,200", label: "modelled cash recovered" },
@@ -78,7 +78,7 @@ export const samples: Sample[] = [
     bars: { title: "What 900 units bring in", rows: [{ label: "Cash after handling", value: 7200, display: "$7,200", tone: "keep" }, { label: "Original landed cost", value: 5400, display: "$5,400", tone: "plain" }] },
   },
   {
-    slug: "amazon-uae-bilingual", channel: "Amazon UAE", photo: "gulf", area: "Listings",
+    slug: "amazon-uae-bilingual", channel: "Amazon UAE", area: "Listings",
     title: "Amazon UAE: the keywords an English-only listing misses",
     summary: "Adding Arabic search phrases to a fragrance listing that only covered English.",
     figure: { value: "42", label: "search phrases covered, from 24" },
@@ -89,7 +89,7 @@ export const samples: Sample[] = [
     bars: { title: "Search phrases covered", rows: [{ label: "English only", value: 24, display: "24", tone: "plain" }, { label: "English and Arabic", value: 42, display: "42", tone: "keep" }] },
   },
   {
-    slug: "prime-day-budget", channel: "Amazon", photo: "mugs", area: "Advertising",
+    slug: "prime-day-budget", channel: "Amazon", area: "Advertising",
     title: "Prime Day: a budget that does not run out by noon",
     summary: "A $3,650 plan for travel mugs that splits spend before, during and after the event.",
     figure: { value: "$3,650", label: "planned across 25 days" },
@@ -100,7 +100,7 @@ export const samples: Sample[] = [
     bars: { title: "Budget by phase", rows: [{ label: "Before", value: 1400, display: "$1,400", tone: "keep" }, { label: "Event", value: 1200, display: "$1,200", tone: "watch" }, { label: "After", value: 1050, display: "$1,050", tone: "plain" }] },
   },
   {
-    slug: "main-image-test", channel: "Amazon", photo: "lamp", area: "Data",
+    slug: "main-image-test", channel: "Amazon", area: "Data",
     title: "Is the new main image better, or just lucky?",
     summary: "How I would judge an A/B test on a desk lamp with statistics instead of a feeling.",
     figure: { value: "97%", label: "confidence in the modelled test" },
@@ -111,7 +111,7 @@ export const samples: Sample[] = [
     bars: { title: "Conversion rate", rows: [{ label: "Old image", value: 10, display: "10.0%", tone: "plain" }, { label: "New image", value: 11.5, display: "11.5%", tone: "keep" }] },
   },
   {
-    slug: "eight-week-launch", channel: "Amazon", photo: "backpack", area: "Advertising",
+    slug: "eight-week-launch", channel: "Amazon", area: "Advertising",
     title: "An eight-week launch for a new backpack",
     summary: "Why ACoS starts at 80% on purpose, and what has to be true by week eight.",
     figure: { value: "35%", label: "ACoS target by weeks 5 to 8" },
@@ -122,7 +122,7 @@ export const samples: Sample[] = [
     bars: { title: "ACoS by phase", rows: [{ label: "Weeks 1 to 4", value: 80, display: "80%", tone: "cut" }, { label: "Break-even", value: 47.5, display: "47.5%", tone: "plain" }, { label: "Weeks 5 to 8", value: 35, display: "35%", tone: "keep" }] },
   },
   {
-    slug: "wholesale-buy-check", channel: "Amazon", photo: "pallet", area: "Research",
+    slug: "wholesale-buy-check", channel: "Amazon", area: "Research",
     title: "Wholesale: the 22% ROI deal that can vanish overnight",
     summary: "A buy or skip check that tests the price drop before the order is placed.",
     figure: { value: "22%", label: "ROI at today’s price" },
