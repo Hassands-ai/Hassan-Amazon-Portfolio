@@ -30,14 +30,33 @@ export default function Effects() {
 
     const bar = document.querySelector<HTMLElement>(".progress");
     let queued = false;
+    let pulled: HTMLElement | null | undefined = null;
     const paint = () => {
       queued = false;
       const h = document.documentElement;
       const max = h.scrollHeight - innerHeight;
       if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-      document.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => {
+      // The page light takes the color of the section in the middle of the screen.
+      let level = "";
+      document.querySelectorAll<HTMLElement>("[data-level]").forEach((el) => {
         const r = el.getBoundingClientRect();
-        el.style.setProperty("--drift", `${(r.top + r.height / 2 - innerHeight / 2) * Number(el.dataset.drift)}px`);
+        if (r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4) level = getComputedStyle(el).getPropertyValue("--glow-to");
+      });
+      document.body.style.setProperty("--glow", level || "#2f6bff");
+      document.querySelectorAll<HTMLElement>(".lit").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const done = (innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.28);
+        el.querySelectorAll("span").forEach((w, i, all) => w.toggleAttribute("data-on", i / all.length < done));
+      });
+      document.querySelectorAll<HTMLElement>(".stack").forEach((st) => {
+        const li = [...st.children] as HTMLElement[];
+        li.forEach((el, i) => {
+          const next = li[i + 1];
+          if (!next) return;
+          const a = el.getBoundingClientRect();
+          const cover = Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - a.top) / a.height));
+          el.style.setProperty("--under", cover.toFixed(3));
+        });
       });
       document.querySelectorAll<HTMLElement>(".time").forEach((t) => {
         const r = t.getBoundingClientRect();
@@ -52,6 +71,17 @@ export default function Effects() {
       }
     };
     const onMove = (e: PointerEvent) => {
+      const btn = e.pointerType === "mouse" ? (e.target as Element).closest?.<HTMLElement>(".btn") : null;
+      if (pulled && pulled !== btn) {
+        pulled.style.removeProperty("--tx");
+        pulled.style.removeProperty("--ty");
+      }
+      pulled = btn;
+      if (btn) {
+        const b = btn.getBoundingClientRect();
+        btn.style.setProperty("--tx", `${(e.clientX - b.left - b.width / 2) * 0.12}px`);
+        btn.style.setProperty("--ty", `${(e.clientY - b.top - b.height / 2) * 0.22}px`);
+      }
       const card = (e.target as Element).closest?.<HTMLElement>(".card");
       if (!card) return;
       const r = card.getBoundingClientRect();

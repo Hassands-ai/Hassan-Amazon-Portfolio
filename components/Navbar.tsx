@@ -10,12 +10,18 @@ export default function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
 
-  function toggleTheme() {
+  function toggleTheme(e: React.MouseEvent) {
     const el = document.documentElement;
     const next = el.dataset.theme === "dark" ? "light" : "dark";
-    el.dataset.theme = next;
+    const apply = () => {
+      el.dataset.theme = next;
+    };
+    el.style.setProperty("--vx", `${e.clientX}px`);
+    el.style.setProperty("--vy", `${e.clientY}px`);
+    if (document.startViewTransition) document.startViewTransition(apply);
+    else apply();
     try {
-      localStorage.setItem("portfolio-theme-v3", next);
+      localStorage.setItem("portfolio-theme-v4", next);
     } catch {}
   }
 

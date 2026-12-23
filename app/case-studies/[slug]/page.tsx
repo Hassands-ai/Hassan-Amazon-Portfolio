@@ -35,7 +35,7 @@ export default async function CasePage({ params }: Props) {
         <div className="wrap"><p className="notice">Growth blueprints are modelled plans. The brand is invented and the numbers show how I would approach the problem, not a past client result.</p></div>
       )}
       {item.facts.length > 0 && (
-        <div className="wrap fig-strip" style={{ paddingBottom: 56 }}>
+        <div className={`wrap fig-strip lv-${item.area.toLowerCase()}`} data-level={item.area.toLowerCase()} style={{ paddingBottom: 56 }}>
           {[item.figure, ...item.facts].map((f, i) => (
             <div className="card" key={f.label} data-r="" style={order(i)}><Figure value={f.value} label={f.label} /></div>
           ))}

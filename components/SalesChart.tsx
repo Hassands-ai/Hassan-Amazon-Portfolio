@@ -9,10 +9,10 @@ export default function SalesChart() {
     <svg className="chart" viewBox="-14 0 684 300" role="img" aria-label="Monthly ad sales rose from about $20K in January to about $95K in June 2026, then eased to about $57K by 23 August">
       <defs>
         <linearGradient id="ln" x1="0" x2="1" y1="0" y2="0">
-          <stop stopColor="#a285ff" /><stop offset=".5" stopColor="#f07be8" /><stop offset="1" stopColor="#ff8a7a" />
+          <stop stopColor="#5b96ff" /><stop offset=".5" stopColor="#2fd695" /><stop offset="1" stopColor="#ffb52e" />
         </linearGradient>
         <linearGradient id="ar" x1="0" x2="0" y1="0" y2="1">
-          <stop stopColor="#b04bff" stopOpacity=".42" /><stop offset="1" stopColor="#b04bff" stopOpacity="0" />
+          <stop stopColor="#2fd695" stopOpacity=".42" /><stop offset="1" stopColor="#2fd695" stopOpacity="0" />
         </linearGradient>
       </defs>
       {[0, 50, 100].map((v) => (

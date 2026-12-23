@@ -85,30 +85,57 @@ export function Ticks({ items }: { items: string[] }) {
 }
 
 /** Real projects show their own screen. Blueprints show the chart from their plan. */
-export function Cover({ item }: { item: Case }) {
+function Visual({ item, sizes }: { item: Case; sizes: string }) {
   const shot = item.images[0];
+  if (shot)
+    return (
+      <div className="win">
+        <div className="win-bar"><i /><i /><i /><span>{item.channel}</span></div>
+        <Image src={shot.src} width={shot.w} height={shot.h} alt="" sizes={sizes} />
+      </div>
+    );
   const max = Math.max(...(item.bars?.rows.map((r) => r.value) ?? [1]));
   return (
-    <div className={`cover area-${item.area.toLowerCase()}`}>
-      <div className="cover-top">
-        {shot ? (
-          <div className="win">
-            <div className="win-bar"><i /><i /><i /><span>{item.channel}</span></div>
-            <Image src={shot.src} width={shot.w} height={shot.h} alt="" sizes="(max-width: 760px) 100vw, 700px" />
-          </div>
-        ) : (
-          <div className="cover-bars" aria-hidden="true">
-            {item.bars?.rows.slice(0, 4).map((r) => (
-              <div key={r.label}>
-                <p><span>{r.label}</span><b className="num">{r.display}</b></p>
-                <i className={r.tone} style={{ width: `${Math.max(6, (r.value / max) * 100)}%` }} />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+    <div className="cover-bars" aria-hidden="true">
+      {item.bars?.rows.slice(0, 4).map((r) => (
+        <div key={r.label}>
+          <p><span>{r.label}</span><b className="num">{r.display}</b></p>
+          <i className={r.tone} style={{ width: `${Math.max(6, (r.value / max) * 100)}%` }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Cover({ item }: { item: Case }) {
+  return (
+    <div className="cover">
+      <div className="cover-top"><Visual item={item} sizes="(max-width: 760px) 100vw, 700px" /></div>
       <p className="cover-n"><b className="num">{item.figure.value}</b><span>{item.figure.label}</span></p>
     </div>
+  );
+}
+
+/** Large project panels that stack over each other while scrolling. */
+export function Stack({ items }: { items: { item: Case; skill: string }[] }) {
+  return (
+    <ol className="stack">
+      {items.map(({ item, skill }, i) => (
+        <li key={item.slug} className={`lv-${item.area.toLowerCase()}`} data-level={item.area.toLowerCase()} style={order(i)}>
+          <Link href={`/case-studies/${item.slug}`}>
+            <div className="stack-copy">
+              <span className="stack-skill">{skill}</span>
+              <p className="stack-n"><Counter value={item.figure.value} /></p>
+              <p className="stack-l">{item.figure.label}</p>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+              <span className="more">Read case study <ArrowRight size={19} /></span>
+            </div>
+            <div className="stack-view"><Visual item={item} sizes="(max-width: 900px) 150vw, 900px" /></div>
+          </Link>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -116,7 +143,7 @@ export function CaseCard({ item, i = 0, pop, lead }: { item: Case; i?: number; p
   return (
     <Link
       href={`/case-studies/${item.slug}`}
-      className={["card case tilt", pop && "pop", lead && "lead-case"].filter(Boolean).join(" ")}
+      className={["card case tilt", `lv-${item.area.toLowerCase()}`, pop && "pop", lead && "lead-case"].filter(Boolean).join(" ")}
       data-r={pop ? undefined : ""}
       style={order(i)}
     >

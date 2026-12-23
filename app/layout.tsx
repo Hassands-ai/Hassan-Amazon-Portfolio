@@ -7,7 +7,8 @@ import Navbar from "@/components/Navbar";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const jakarta = localFont({ src: "./fonts/jakarta.woff2", weight: "200 800", variable: "--font-jakarta" });
+const body = localFont({ src: "./fonts/body.woff2", weight: "100 900", variable: "--font-body" });
+const display = localFont({ src: "./fonts/display.woff2", weight: "200 800", variable: "--font-display" });
 const signature = localFont({ src: "./fonts/signature.woff2", weight: "400", variable: "--font-sign", adjustFontFallback: false });
 
 const description =
@@ -26,7 +27,7 @@ const person = {
   url: site.url, email: site.email, sameAs: [site.linkedin],
 };
 
-const setup = `document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme-v3")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
+const setup = `document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme-v4")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
 
 const columns = [
   { title: "Explore", links: [["About", "/about"], ["Services", "/services"], ["Case Studies", "/case-studies"], ["Results", "/results"]] },
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: setup }} />
       </head>
-      <body className={`${jakarta.variable} ${signature.variable}`}>
+      <body className={`${body.variable} ${display.variable} ${signature.variable}`}>
         <a className="skip" href="#main">Skip to content</a>
         <Effects />
         <Navbar />

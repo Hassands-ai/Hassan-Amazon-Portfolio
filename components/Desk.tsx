@@ -7,12 +7,12 @@ import { useEffect, useRef, useState } from "react";
 
 /** Hassan's own working files. `spot` marks the part to zoom into, as percentages of the image. */
 const screens = [
-  { icon: Search, name: "Product hunting and sourcing", file: "Product research", src: "research-titanium", w: 1672, h: 941, spot: [83.5, 25, 15.6, 12.4], text: "I score demand, price and reviews, then check supplier cost and margin before any order.", find: "3 of the top 10 sellers have under 75 reviews, so there is still room to enter.", href: "titanium-vs-burger-press" },
-  { icon: FileText, name: "Listings and keywords", file: "Keyword research", src: "keyword-research", w: 1625, h: 968, spot: [2.4, 25.7, 21, 3], text: "I map keywords by what the shopper wants, then place them in the title, bullets and backend.", find: "“Ocean coloring book” has fewer searches than “kids books”, but the right buyer.", href: "keyword-map-puzzle-book" },
-  { icon: Megaphone, name: "Amazon PPC", file: "Search term analysis", src: "search-term-report", w: 1765, h: 891, spot: [2.4, 65.6, 91.4, 28], text: "I color every search term: scale it, watch it or cut it. Then budget follows the green rows.", find: "13 searches took $81.69 and brought no orders.", href: "search-term-triage" },
-  { icon: TrendingUp, name: "Scaling", file: "Amazon Ads console", src: "ads-console-2026", w: 1740, h: 904, spot: [5.4, 29, 74, 9.6], text: "I raise spend only where the numbers hold, and watch ACoS month by month.", find: "$483,075 in ad sales at 16.92% ACoS.", href: "amazon-ads-483k" },
-  { icon: Boxes, name: "Stock and FBA", file: "Inventory plan", src: "inventory-plan", w: 1672, h: 941, spot: [53, 19.2, 31, 25], text: "I plan restocks by the case and catch old stock before the fees do.", find: "759 units were older than 180 days across 12 SKUs.", href: "aged-inventory" },
-  { icon: Brain, name: "Data science", file: "Forecasting prototype", src: "demand-forecast", w: 1672, h: 941, spot: [17, 33, 45, 30], text: "I build tools that forecast demand, so reorders are based on what is coming.", find: "A prototype I designed. The figures shown are demo data.", href: "forecasting-and-ai-prototypes" },
+  { icon: Search, level: "research", name: "Product hunting and sourcing", file: "Product research", src: "research-titanium", w: 1672, h: 941, spot: [83.5, 25, 15.6, 12.4], text: "I score demand, price and reviews, then check supplier cost and margin before any order.", find: "3 of the top 10 sellers have under 75 reviews, so there is still room to enter.", href: "titanium-vs-burger-press" },
+  { icon: FileText, level: "listings", name: "Listings and keywords", file: "Keyword research", src: "keyword-research", w: 1625, h: 968, spot: [2.4, 25.7, 21, 3], text: "I map keywords by what the shopper wants, then place them in the title, bullets and backend.", find: "“Ocean coloring book” has fewer searches than “kids books”, but the right buyer.", href: "keyword-map-puzzle-book" },
+  { icon: Megaphone, level: "advertising", name: "Amazon PPC", file: "Search term analysis", src: "search-term-report", w: 1765, h: 891, spot: [2.4, 65.6, 91.4, 28], text: "I color every search term: scale it, watch it or cut it. Then budget follows the green rows.", find: "13 searches took $81.69 and brought no orders.", href: "search-term-triage" },
+  { icon: TrendingUp, level: "scale", name: "Scaling", file: "Amazon Ads console", src: "ads-console-2026", w: 1740, h: 904, spot: [5.4, 29, 74, 9.6], text: "I raise spend only where the numbers hold, and watch ACoS month by month.", find: "$483,075 in ad sales at 16.92% ACoS.", href: "amazon-ads-483k" },
+  { icon: Boxes, level: "operations", name: "Stock and FBA", file: "Inventory plan", src: "inventory-plan", w: 1672, h: 941, spot: [53, 19.2, 31, 25], text: "I plan restocks by the case and catch old stock before the fees do.", find: "759 units were older than 180 days across 12 SKUs.", href: "aged-inventory" },
+  { icon: Brain, level: "data", name: "Data science", file: "Forecasting prototype", src: "demand-forecast", w: 1672, h: 941, spot: [17, 33, 45, 30], text: "I build tools that forecast demand, so reorders are based on what is coming.", find: "A prototype I designed. The figures shown are demo data.", href: "forecasting-and-ai-prototypes" },
 ];
 
 export default function Desk() {
@@ -34,6 +34,11 @@ export default function Desk() {
     return () => clearTimeout(id);
   }, [auto, on]);
 
+  // Tell the page light that the color changed.
+  useEffect(() => {
+    dispatchEvent(new Event("scroll"));
+  }, [on]);
+
   function choose(i: number) {
     if (box.current) box.current.dataset.held = "1";
     setAuto(false);
@@ -41,7 +46,7 @@ export default function Desk() {
   }
 
   return (
-    <div className="desk" ref={box}>
+    <div className={`desk lv-${s.level}`} data-level={s.level} ref={box}>
       <div className="desk-list" role="tablist" aria-label="My working files" aria-orientation="vertical"
         onKeyDown={(e) => {
           const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
@@ -53,7 +58,7 @@ export default function Desk() {
         }}
       >
         {screens.map(({ icon: Icon, ...x }, i) => (
-          <button key={x.name} id={`desk-${i}`} role="tab" aria-selected={i === on} aria-controls="desk-view" tabIndex={i === on ? 0 : -1} onClick={() => choose(i)} className={auto && i === on ? "auto" : undefined}>
+          <button key={x.name} id={`desk-${i}`} role="tab" aria-selected={i === on} aria-controls="desk-view" tabIndex={i === on ? 0 : -1} onClick={() => choose(i)} className={`lv-${x.level}${auto && i === on ? " auto" : ""}`}>
             <Icon size={22} /> <span>{x.name}</span>
           </button>
         ))}

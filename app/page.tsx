@@ -7,7 +7,8 @@ import Desk from "@/components/Desk";
 import MarketplaceGrid from "@/components/MarketplaceGrid";
 import SalesChart from "@/components/SalesChart";
 import SearchTermSheet from "@/components/SearchTermSheet";
-import { Aura, CaseCard, Figure, Head, order } from "@/components/ui";
+import Terrain from "@/components/Terrain";
+import { Aura, Figure, Head, order, Stack } from "@/components/ui";
 import { cases } from "@/data/all";
 import { faqs, steps } from "@/data/content";
 import { site, stats } from "@/data/site";
@@ -23,13 +24,26 @@ const path = [
 
 const flow = ["Search term report", "Cleaned in Python", "Scale, watch or cut", "New bids and negatives", "Weekly report to you"];
 
-const pick = ["amazon-ads-483k", "titanium-vs-burger-press", "search-term-triage", "color-size-variations", "aged-inventory", "acos-vs-tacos", "eight-week-launch"];
+const projects = [
+  { slug: "amazon-ads-483k", skill: "Amazon PPC" },
+  { slug: "titanium-vs-burger-press", skill: "Product hunting" },
+  { slug: "color-size-variations", skill: "Listings" },
+  { slug: "aged-inventory", skill: "Stock and FBA" },
+  { slug: "forecasting-and-ai-prototypes", skill: "Data science" },
+].map(({ slug, skill }) => ({ skill, item: cases.find((c) => c.slug === slug)! }));
+
+/** Key phrases carry the color of the skill they belong to. */
+const statement: [string, string?][] = [
+  ["A product wins when"], ["the right shopper finds it,", "k1"], ["trusts the page,", "k2"], ["and you still", ""], ["earn on the sale.", "k3"],
+  ["I work on all three, and I let the data settle the argument."],
+];
 
 export default function Home() {
   return (
     <>
       <section className="me">
         <Aura />
+        <Terrain />
         <div className="wrap me-grid">
           <div>
             <p className="pill rise"><span className="dot" /> Available for freelance work</p>
@@ -62,6 +76,14 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
+          <p className="lit">
+            {statement.flatMap(([t, k], n) => t.split(" ").map((w, i) => <span key={`${n}-${i}`} className={k}>{w} </span>))}
+          </p>
+        </div>
+      </section>
+
+      <section className="sec tight">
+        <div className="wrap">
           <Head title="Look over my shoulder" text="These are my own working files, not stock pictures. Pick a skill and I’ll show you the part that mattered." />
           <div data-r=""><Desk /></div>
         </div>
@@ -73,11 +95,11 @@ export default function Home() {
             <Head title="Projects I’m proud of" text="What was wrong, what I decided and what the numbers said." />
             <Link href="/case-studies" className="btn btn-soft">All {cases.length} case studies <ArrowRight className="go" size={19} /></Link>
           </div>
-          <div className="g3">{pick.map((slug, i) => <CaseCard key={slug} item={cases.find((c) => c.slug === slug)!} i={i % 3} lead={i === 0} />)}</div>
+          <Stack items={projects} />
         </div>
       </section>
 
-      <section className="sec night">
+      <section className="sec night lv-advertising" data-level="advertising">
         <Aura />
         <div className="wrap">
           <Head title="How one account grew" text="Amazon Ads, 1 January to 23 August 2026, and the routine I follow every week." />
@@ -103,7 +125,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec lv-research" data-level="research">
         <div className="wrap about-me">
           <div data-r="left"><Badge /></div>
           <div>
@@ -118,21 +140,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec alt">
+      <section className="sec alt lv-advertising" data-level="advertising">
         <div className="wrap try">
           <Head title="Think like me for a minute" text="Eight real rows from one of my search term reports. Cut the ones you would stop paying for, then compare with what I cut." />
           <div data-r="right"><SearchTermSheet /></div>
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec lv-listings" data-level="listings">
         <div className="wrap">
           <Head title="Where I can sell your product" text="“Hands-on” means I have worked on the platform. “Playbook” means it is my plan for a launch there." />
           <MarketplaceGrid />
         </div>
       </section>
 
-      <section className="sec alt">
+      <section className="sec alt lv-data" data-level="data">
         <div className="wrap">
           <Head title="What working with me is like" />
           <ol className="steps">

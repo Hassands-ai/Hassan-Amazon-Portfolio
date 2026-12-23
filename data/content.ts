@@ -1,15 +1,15 @@
 import { BarChart3, Boxes, ClipboardList, FileSpreadsheet, FileText, Handshake, Megaphone, Rocket, Search, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 
 export const services = [
-  { icon: Search, tone: "", name: "Product hunting", text: "Finding private label products with real demand, weak competition and room for profit.", get: ["Helium 10 demand and rival scorecard", "Trend and review gap check", "A clear yes or no on each idea"] },
-  { icon: Handshake, tone: "gr", name: "Supplier sourcing", text: "Finding suppliers, comparing quotes and working out the true landed cost before you order.", get: ["Supplier shortlist and quotes", "Landed cost and margin sheet", "Sample and first order plan"] },
+  { icon: Search, tone: "or", name: "Product hunting", text: "Finding private label products with real demand, weak competition and room for profit.", get: ["Helium 10 demand and rival scorecard", "Trend and review gap check", "A clear yes or no on each idea"] },
+  { icon: Handshake, tone: "co", name: "Supplier sourcing", text: "Finding suppliers, comparing quotes and working out the true landed cost before you order.", get: ["Supplier shortlist and quotes", "Landed cost and margin sheet", "Sample and first order plan"] },
   { icon: FileText, tone: "cy", name: "Listing creation and SEO", text: "Titles, bullets, backend keywords and A+ Content based on how shoppers search.", get: ["Keyword map by intent", "Copy ready to upload", "Image and A+ brief"] },
-  { icon: Rocket, tone: "vi", name: "Product launch", text: "The first eight weeks planned around stock, reviews and keyword rank.", get: ["Launch keyword list", "Weekly budget plan", "Stock matched to ad spend"] },
-  { icon: Megaphone, tone: "or", name: "Amazon PPC", text: "Campaign structure, bids, budgets and negatives across every Sponsored ad type.", get: ["Search term review and negative list", "Research and scaling campaigns", "Break-even ACoS for each product"] },
-  { icon: Boxes, tone: "gr", name: "FBA and inventory", text: "Shipments, restock plans and aged stock handled before fees build up.", get: ["Restock plan in full cases", "Shipment tracking", "Aged stock action list"] },
-  { icon: FileSpreadsheet, tone: "or", name: "Catalog and flat files", text: "Bulk uploads and variation fixes that Amazon accepts.", get: ["Parent and child variations", "Bulk updates", "Suppressed listing recovery"] },
+  { icon: Rocket, tone: "", name: "Product launch", text: "The first eight weeks planned around stock, reviews and keyword rank.", get: ["Launch keyword list", "Weekly budget plan", "Stock matched to ad spend"] },
+  { icon: Megaphone, tone: "gr", name: "Amazon PPC", text: "Campaign structure, bids, budgets and negatives across every Sponsored ad type.", get: ["Search term review and negative list", "Research and scaling campaigns", "Break-even ACoS for each product"] },
+  { icon: Boxes, tone: "co", name: "FBA and inventory", text: "Shipments, restock plans and aged stock handled before fees build up.", get: ["Restock plan in full cases", "Shipment tracking", "Aged stock action list"] },
+  { icon: FileSpreadsheet, tone: "cy", name: "Catalog and flat files", text: "Bulk uploads and variation fixes that Amazon accepts.", get: ["Parent and child variations", "Bulk updates", "Suppressed listing recovery"] },
   { icon: BarChart3, tone: "vi", name: "Data science for sellers", text: "Demand forecasts, SKU profit and test results worked out in Python, explained in plain language.", get: ["Demand and restock forecast", "SKU profitability", "Power BI dashboards"] },
-  { icon: Sparkles, tone: "cy", name: "Multi-channel expansion", text: "Taking a product that works on Amazon to Walmart, eBay, TikTok Shop and Temu.", get: ["Channel fit check", "Listings adapted per platform", "Price and stock control"] },
+  { icon: Sparkles, tone: "", name: "Multi-channel expansion", text: "Taking a product that works on Amazon to Walmart, eBay, TikTok Shop and Temu.", get: ["Channel fit check", "Listings adapted per platform", "Price and stock control"] },
 ];
 
 export const steps = [
