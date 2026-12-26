@@ -23,6 +23,9 @@ export const stats = [
 
 export const markets = ["USA", "United Kingdom", "Europe", "UAE", "Saudi Arabia"];
 
+/** Categories visible in the case studies and past roles. Add to this list as it grows. */
+export const industries = ["Home and kitchen", "Fragrance", "Fabric and crafts", "Books", "Toys and games"];
+
 export const nav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },

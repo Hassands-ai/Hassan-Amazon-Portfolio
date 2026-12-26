@@ -1,11 +1,10 @@
-import { Download, FileText, GraduationCap, Megaphone, ShoppingCart, Users } from "lucide-react";
+import { Download, GraduationCap } from "lucide-react";
 import type { Metadata } from "next";
-import { Cta, Head, order, PageHero, Ticks } from "@/components/ui";
-import { education, jobs, site } from "@/data/site";
+import Career from "@/components/Career";
+import { Cta, Head, order, PageHero } from "@/components/ui";
+import { education, site } from "@/data/site";
 
 export const metadata: Metadata = { title: "Experience", description: "Five years in marketplace e-commerce: PPC, listings, wholesale and operations. MS Data Science, BS Mathematics." };
-
-const marks = [{ Icon: Users, tone: "" }, { Icon: Megaphone, tone: "or" }, { Icon: FileText, tone: "cy" }, { Icon: ShoppingCart, tone: "vi" }];
 
 export default function Experience() {
   return (
@@ -14,13 +13,9 @@ export default function Experience() {
         <a href={site.cv} download className="btn btn-main"><Download size={19} /> Download CV</a>
       </PageHero>
       <section className="sec alt">
-        <div className="wrap" style={{ maxWidth: 1000 }}>
-          <Head title="Work" />
-          <ol className="time">
-            {jobs.map((j, i) => { const { Icon, tone } = marks[i]; return (
-              <li key={j.company} data-r=""><span className={`ico ${tone}`}><Icon size={24} /></span><div className="card"><p className="when">{j.dates}</p><h3>{j.title}</h3><p>{[j.company, j.place].filter(Boolean).join(", ")}</p><Ticks items={j.points} /></div></li>
-            ); })}
-          </ol>
+        <div className="wrap">
+          <Head title="Five years, role by role" text="Select a role to see what I handled there." />
+          <Career />
         </div>
       </section>
       <section className="sec">

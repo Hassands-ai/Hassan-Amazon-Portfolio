@@ -1,9 +1,9 @@
 import { ArrowRight, Download, MessageCircle, Plus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import Badge from "@/components/Badge";
+import Career from "@/components/Career";
 import ContactForm from "@/components/ContactForm";
 import Deck from "@/components/Deck";
-import Desk from "@/components/Desk";
+import Decisions from "@/components/Decisions";
 import Fix from "@/components/Fix";
 import Growth from "@/components/Growth";
 import MarketplaceGrid from "@/components/MarketplaceGrid";
@@ -15,13 +15,6 @@ import { faqs, steps } from "@/data/content";
 import { markets, site, stats, wa } from "@/data/site";
 
 const strip = ["Helium 10", "Alibaba", "1688", "Amazon Ads", "Seller Central", "Jungle Scout", "Keepa", "SellerAmp", "Brand Analytics", "Power BI", "Python", "Pandas", "Google Sheets"];
-
-const path = [
-  { year: "2022", role: "Wholesale and arbitrage", place: "Sonet Expedite", learned: "Pricing, sourcing and the Buy Box, with real stock at risk." },
-  { year: "2023", role: "Listings and catalog", place: "Worth IT Solutions", learned: "What makes a listing rank, and what breaks a variation." },
-  { year: "2024", role: "PPC and brand growth", place: "Attar Mist LLC", learned: "Running ads, launches and FBA for one brand, end to end." },
-  { year: "2026", role: "Team Lead, Operations and PPC", place: "Treszon", learned: "Leading people, while finishing my MS in Data Science." },
-];
 
 const flow = ["Search term report", "Cleaned in Python", "Scale, watch or cut", "New bids and negatives", "Weekly report to you"];
 
@@ -145,23 +138,18 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
-          <Head title="Look over my shoulder" text="These are my own working files. Pick a skill and I’ll show you the part that mattered." />
-          <div data-r=""><Desk /></div>
+          <Head title="How I make a decision" text="Six questions from real accounts, and what the numbers said." />
+          <div data-r=""><Decisions /></div>
         </div>
       </section>
 
-      <section className="sec lv-research" data-level="research">
-        <div className="wrap about-me">
-          <div data-r="left"><Badge /></div>
-          <div>
-            <Head title="Five years, four jobs, one direction" text="I started by buying stock with thin margins, so I still check the cost before I admire the sales. Every step since has added a piece of the same skill: growing a product from nothing." />
-            <ol className="path">
-              {path.map((p, i) => (
-                <li key={p.year} data-r="right" style={order(i)}><b className="num">{p.year}</b><div><h3>{p.role}</h3><p className="where">{p.place}</p><p className="muted">{p.learned}</p></div></li>
-              ))}
-            </ol>
-            <div className="acts" style={{ marginTop: 30 }}><Link href="/about" className="btn btn-soft">More about me <ArrowRight className="go" size={19} /></Link></div>
+      <section className="sec alt">
+        <div className="wrap">
+          <div className="head-row">
+            <Head title="Five years inside the industry" text="Buying stock, writing listings, running ads and leading a team. Select a role to see what I handled." />
+            <Link href="/about" className="btn btn-soft">More about me <ArrowRight className="go" size={19} /></Link>
           </div>
+          <Career />
         </div>
       </section>
 
