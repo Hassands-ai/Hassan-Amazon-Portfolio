@@ -1,5 +1,4 @@
 import { ArrowRight, Download, MessageCircle, Plus } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import Badge from "@/components/Badge";
 import ContactForm from "@/components/ContactForm";
@@ -9,7 +8,7 @@ import Growth from "@/components/Growth";
 import MarketplaceGrid from "@/components/MarketplaceGrid";
 import SearchTermSheet from "@/components/SearchTermSheet";
 import Terrain from "@/components/Terrain";
-import { Aura, Figure, Head, order, Stack } from "@/components/ui";
+import { Aura, Figure, Head, order, Stack, Ticks } from "@/components/ui";
 import { cases } from "@/data/all";
 import { faqs, steps } from "@/data/content";
 import { markets, site, stats } from "@/data/site";
@@ -32,6 +31,13 @@ const top = [
   { slug: "us-store-second-half", skill: "US store", value: "$46.6K", label: "in six months, daily sales up 42% in Q4" },
   { slug: "uk-launch-six-months", skill: "New UK account" },
 ].map(({ slug, ...rest }) => ({ ...rest, item: cases.find((c) => c.slug === slug)! }));
+
+const craft = [
+  { name: "Product hunting", level: "research", text: "Every idea goes through the same scorecard, so a product is chosen on numbers and not on a feeling. Weak ideas stop here, before they cost you stock.", checks: ["Monthly search demand and trend", "Selling price and room for ads", "Revenue spread across the top ten"], get: "A clear yes or no on each idea, with the reasons." },
+  { name: "Finding the gap", level: "data", text: "Demand alone is not enough. I look for what current sellers have missed: a size, a feature, a price point or a buyer nobody is speaking to.", checks: ["New sellers winning with few reviews", "Repeated complaints in reviews", "Weak images, titles and keywords"], get: "One specific reason a shopper would pick your product." },
+  { name: "Product development", level: "listings", text: "The gap becomes a better product. I turn buyer complaints into a written brief the factory can follow, then test the sample against it.", checks: ["Material, size and finish", "Packaging and what is in the box", "Compliance for the country of sale"], get: "A specification sheet and an approved sample." },
+  { name: "Sourcing on Alibaba and 1688", level: "operations", text: "1688 shows prices inside China, and Alibaba suppliers are set up for export. I use both, then compare factories on the full cost of reaching the warehouse.", checks: ["Supplier history and certificates", "Minimum order and lead time", "Landed cost with freight and duty"], get: "A supplier shortlist and a landed cost sheet." },
+];
 
 const models = [
   { name: "Private label", level: "research", fit: "You want a brand that is hard to copy", text: "Your own product, improved from the reviews of its rivals, made to your specification." },
@@ -78,25 +84,17 @@ export default function Home() {
 
       <section className="sec lv-research" data-level="research">
         <div className="wrap">
-          <Head title="Everything a private label needs, from one person" text="I find the gap, find the factory, improve the product and then sell it." />
-          <div className="craft">
-            <article className="lv-research" data-r="">
-              <div><h3>Product hunting</h3><p>Every idea gets one scorecard: demand, price, reviews and margin. Weak ideas stop there, before they cost you stock.</p></div>
-              <div className="craft-pic"><Image src="/work/research-titanium.webp" width={1672} height={941} alt="My product research sheet for titanium cutting boards" sizes="(max-width: 900px) 100vw, 700px" /></div>
-            </article>
-            <article className="lv-data" data-r="" style={order(1)}>
-              <div><h3>Finding the gap</h3><p>In the titanium board niche, 3 of the top 10 sellers had under 75 reviews. That is a door still open to a new brand.</p></div>
-              <div className="dots" role="img" aria-label="3 of 10 sellers highlighted">{Array.from({ length: 10 }, (_, i) => <i key={i} style={order(i)} className={i > 6 ? "on" : ""} />)}</div>
-            </article>
-            <article className="lv-operations" data-r="">
-              <div><h3>Sourcing on Alibaba and 1688</h3><p>1688 shows what factories charge at home. Alibaba is easier for export. I check both, then compare quotes on landed cost.</p></div>
-              <ol className="chain">{["Shortlist", "Quotes", "Samples", "Landed cost", "First order"].map((c) => <li key={c}>{c}</li>)}</ol>
-            </article>
-            <article className="lv-listings" data-r="" style={order(1)}>
-              <div><h3>Product development</h3><p>I read what buyers dislike about the current best sellers, turn it into a factory brief and test the sample against it.</p></div>
-              <div className="craft-pic"><Image src="/work/live-variations.webp" width={1800} height={853} alt="A live listing with color and size variations" sizes="(max-width: 900px) 100vw, 700px" /></div>
-            </article>
-          </div>
+          <Head title="Everything a private label needs, from one person" text="I find the product, find the gap, improve it and source it. Then I sell it." />
+          <ol className="craft">
+            {craft.map((c, i) => (
+              <li key={c.name} className={`lv-${c.level}`} data-r="">
+                <span className="craft-n num" aria-hidden="true">{i + 1}</span>
+                <div><h3>{c.name}</h3><p className="muted">{c.text}</p></div>
+                <div><h4>What I check</h4><Ticks items={c.checks} /></div>
+                <div className="craft-get"><h4>What you get</h4><p>{c.get}</p></div>
+              </li>
+            ))}
+          </ol>
           <div className="models">
             {models.map((m, i) => (
               <div key={m.name} className={`lv-${m.level}`} data-r="" style={order(i)}><h3>{m.name}</h3><p className="fit">{m.fit}</p><p className="muted">{m.text}</p></div>
