@@ -1,17 +1,18 @@
-import { ArrowRight, Download, MessageCircle, Plus } from "lucide-react";
+import { ArrowRight, Download, MessageCircle, Plus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import Badge from "@/components/Badge";
 import ContactForm from "@/components/ContactForm";
 import Deck from "@/components/Deck";
 import Desk from "@/components/Desk";
+import Fix from "@/components/Fix";
 import Growth from "@/components/Growth";
 import MarketplaceGrid from "@/components/MarketplaceGrid";
-import SearchTermSheet from "@/components/SearchTermSheet";
 import Terrain from "@/components/Terrain";
+import Trust from "@/components/Trust";
 import { Aura, Figure, Head, order, Stack, Ticks } from "@/components/ui";
 import { cases } from "@/data/all";
 import { faqs, steps } from "@/data/content";
-import { markets, site, stats } from "@/data/site";
+import { markets, site, stats, wa } from "@/data/site";
 
 const strip = ["Helium 10", "Alibaba", "1688", "Amazon Ads", "Seller Central", "Jungle Scout", "Keepa", "SellerAmp", "Brand Analytics", "Power BI", "Python", "Pandas", "Google Sheets"];
 
@@ -55,21 +56,27 @@ export default function Home() {
           <div>
             <p className="pill rise"><span className="dot" /> Available for freelance work</p>
             <h1>
-              <span className="hello rise" style={order(1)}>Hi, I’m</span>
-              <span className="grad rise" style={order(2)}>Hassan Iqbal</span>
+              <span className="hello rise" style={order(1)}>Hi, I’m Hassan Iqbal.</span>
+              <span className="offer rise" style={order(2)}>I build and grow Amazon brands that sell.</span>
             </h1>
-            <p className="me-line rise" style={order(3)}>I find, launch and grow private label products on Amazon.</p>
             <p className="lead rise" style={order(4)}>
               Product hunting, Alibaba and 1688 sourcing, listings and PPC, with a master’s in Data Science behind the decisions.
               I currently manage 15+ accounts in five markets.
             </p>
             <ul className="markets rise" style={order(4)} aria-label="Markets I manage accounts in">{markets.map((m) => <li key={m}>{m}</li>)}</ul>
             <div className="acts rise" style={order(5)}>
-              <a href={`https://wa.me/${site.whatsapp}`} className="btn btn-main"><MessageCircle size={19} /> Message me</a>
-              <a href={site.cv} download className="btn btn-soft"><Download size={19} /> Download CV</a>
+              <a href={wa()} className="btn btn-main"><MessageCircle size={19} /> Send me your product link</a>
+              <a href="#sales" className="btn btn-soft">See my results</a>
+              <a href={site.cv} download className="more cv-link"><Download size={18} /> CV</a>
             </div>
           </div>
-          <div className="rise" style={order(4)}><Deck /></div>
+          <div className="rise" style={order(4)}>
+            <Deck />
+            <ul className="hero-proof">
+              <li><span className="stars" aria-hidden="true">★★★★★</span><b>4.8 / 5</b> from 954 buyers on a USA account I manage</li>
+              <li><ShieldCheck size={22} /><b>0.26%</b> order defect rate on a UK account</li>
+            </ul>
+          </div>
         </div>
         <div className="wrap stats">
           {stats.map((s, i) => <div key={s.label} data-r="" style={order(i)}><Figure value={s.value} label={s.label} /></div>)}
@@ -81,6 +88,25 @@ export default function Home() {
           {[0, 1].map((n) => <ul key={n} aria-hidden={n === 1}>{strip.map((s) => <li key={s}>{s}</li>)}</ul>)}
         </div>
       </div>
+
+      <section className="sec alt" id="sales">
+        <div className="wrap">
+          <div className="head-row">
+            <Head title="Sales I can show you" text="Five results, each with the Amazon screen behind it." />
+            <Link href="/case-studies" className="btn btn-soft">All {cases.length} case studies <ArrowRight className="go" size={19} /></Link>
+          </div>
+          <Stack items={top} />
+        </div>
+      </section>
+
+      <Trust />
+
+      <section className="sec alt">
+        <div className="wrap">
+          <Head title="What is holding your sales back?" text="Pick the closest one. You will see where I would start." />
+          <Fix />
+        </div>
+      </section>
 
       <section className="sec lv-research" data-level="research">
         <div className="wrap">
@@ -100,16 +126,6 @@ export default function Home() {
               <div key={m.name} className={`lv-${m.level}`} data-r="" style={order(i)}><h3>{m.name}</h3><p className="fit">{m.fit}</p><p className="muted">{m.text}</p></div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="sec alt">
-        <div className="wrap">
-          <div className="head-row">
-            <Head title="Sales I can show you" text="Five results, each with the Amazon screen behind it." />
-            <Link href="/case-studies" className="btn btn-soft">All {cases.length} case studies <ArrowRight className="go" size={19} /></Link>
-          </div>
-          <Stack items={top} />
         </div>
       </section>
 
@@ -146,13 +162,6 @@ export default function Home() {
             </ol>
             <div className="acts" style={{ marginTop: 30 }}><Link href="/about" className="btn btn-soft">More about me <ArrowRight className="go" size={19} /></Link></div>
           </div>
-        </div>
-      </section>
-
-      <section className="sec alt lv-advertising" data-level="advertising">
-        <div className="wrap try">
-          <Head title="Think like me for a minute" text="Eight real rows from one of my search term reports. Cut the ones you would stop paying for, then compare with what I cut." />
-          <div data-r="right"><SearchTermSheet /></div>
         </div>
       </section>
 

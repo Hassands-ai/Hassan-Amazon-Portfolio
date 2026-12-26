@@ -9,6 +9,10 @@ export const site = {
   cv: "/Hassan_Iqbal_CV.pdf",
 };
 
+/** A WhatsApp link that opens with the message already written. */
+export const wa = (text = "Hi Hassan, I found your portfolio. Here is my product or store link: ") =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
 /** Headline numbers on the homepage. Update these as your totals grow. */
 export const stats = [
   { value: "15+", label: "accounts I manage right now" },

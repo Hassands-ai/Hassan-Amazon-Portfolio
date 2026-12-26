@@ -27,7 +27,7 @@ export default async function CasePage({ params }: Props) {
 
   return (
     <>
-      <PageHero back={{ href: "/case-studies", label: "All case studies" }} title={item.title} text={item.summary}>
+      <PageHero back={{ href: "/case-studies", label: "All case studies" }} title={item.title} text={item.summary} side={item.images[0] && <Shots images={item.images.slice(0, 1).map((m) => ({ ...m, detail: undefined }))} />}>
         <span className={item.kind === "Freelance project" ? "tag hands" : "tag sample"}>{item.kind}</span>
         <span className="tag">{item.context}</span>
       </PageHero>

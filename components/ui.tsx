@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Case } from "@/data/all";
-import { site } from "@/data/site";
+import { wa } from "@/data/site";
 import Counter from "./Counter";
 
 export const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
@@ -39,11 +39,13 @@ export function PageHero({
   title,
   text,
   back,
+  side,
   children,
 }: {
   title: ReactNode;
   text: string;
   back?: { href: string; label: string };
+  side?: ReactNode;
   children?: ReactNode;
 }) {
   return (
@@ -66,10 +68,31 @@ export function PageHero({
             </div>
           )}
         </div>
+        <div className="phero-side rise" style={order(2)}>{side ?? <ProofCard />}</div>
       </div>
     </section>
   );
 }
+
+const proof = [
+  ["$1.47M", "sales in one USA account, 2026", "usa-account-1-47m", "advertising"],
+  ["16.92%", "ACoS on $483K of ad sales", "amazon-ads-483k", "listings"],
+  ["4.8 / 5", "seller rating from 954 US buyers", "seller-feedback", "research"],
+  ["0.26%", "order defect rate, limit 1%", "account-health", "operations"],
+];
+
+/** Four real results beside every page title, each linked to its screenshot. */
+function ProofCard() {
+  return (
+    <ul className="proofs">
+      {proof.map(([v, l, s, lv]) => (
+        <li key={s} className={`lv-${lv}`}><Link href={`/case-studies/${s}`}><b className="num">{v}</b><span>{l}</span><ArrowRight size={18} /></Link></li>
+      ))}
+    </ul>
+  );
+}
+
+const after = ["You send a product or store link", "I look at the listing, price and visible ads", "You hear what I would fix first"];
 
 export function Ticks({ items }: { items: string[] }) {
   return (
@@ -189,15 +212,19 @@ export function Cta({
             <h2>{title}</h2>
             <p>{text}</p>
             <div className="acts">
-              <a className="btn btn-white" href={`https://wa.me/${site.whatsapp}`}>
-                <MessageCircle size={19} /> Message on WhatsApp
+              <a className="btn btn-white" href={wa()}>
+                <MessageCircle size={19} /> Send my product link
               </a>
               <Link className="btn btn-ghost" href="/contact">
                 Contact form
               </Link>
             </div>
           </div>
-          <p className="sign" aria-hidden="true">Hassan Iqbal</p>
+          <div className="cta-next">
+            <h3>What happens next</h3>
+            <ol>{after.map((a, i) => <li key={a}><b>{i + 1}</b>{a}</li>)}</ol>
+            <p className="sign" aria-hidden="true">Hassan Iqbal</p>
+          </div>
         </div>
       </div>
     </section>

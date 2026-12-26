@@ -5,11 +5,11 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { CaseStudy } from "@/data/cases";
 
-export default function Shots({ images }: { images: CaseStudy["images"] }) {
+export default function Shots({ images, trio }: { images: CaseStudy["images"]; trio?: boolean }) {
   const box = useRef<HTMLDialogElement>(null);
   const [now, setNow] = useState(images[0]);
   return (
-    <div className="shots">
+    <div className={trio ? "shots trio" : "shots"}>
       {images.map((img) => (
         <figure key={img.src} data-r="zoom">
           <button aria-label={`Enlarge: ${img.caption}`} onClick={() => { setNow(img); box.current?.showModal(); }}>

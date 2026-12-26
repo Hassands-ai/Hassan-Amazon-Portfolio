@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import Effects from "@/components/Effects";
 import Navbar from "@/components/Navbar";
-import { site } from "@/data/site";
+import { site, wa } from "@/data/site";
 import "./globals.css";
 
 const body = localFont({ src: "./fonts/body.woff2", weight: "100 900", variable: "--font-body" });
@@ -70,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <h3>Get in touch</h3>
                 <ul>
                   <li><Link href="/contact">Contact</Link></li>
-                  <li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li>
+                  <li><a href={wa()}>WhatsApp</a></li>
                   <li><a href={`mailto:${site.email}`}>Email</a></li>
                   <li><a href={site.linkedin}>LinkedIn</a></li>
                   <li><Link href="/cv">CV</Link></li>
@@ -80,8 +80,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <p className="end">© 2026 Hassan Iqbal</p>
           </div>
         </footer>
-        <a className="fab" href={`https://wa.me/${site.whatsapp}`} aria-label="Message Hassan on WhatsApp">
-          <MessageCircle size={27} />
+        <a className="fab" href={wa()} aria-label="Message Hassan on WhatsApp">
+          <MessageCircle size={27} /> <span>Message me on WhatsApp</span>
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>

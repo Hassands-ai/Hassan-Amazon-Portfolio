@@ -4,7 +4,7 @@ import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { nav, site } from "@/data/site";
+import { nav, site, wa } from "@/data/site";
 
 export default function Navbar() {
   const path = usePathname();
@@ -49,9 +49,9 @@ export default function Navbar() {
             <Moon className="moon" size={19} />
             <Sun className="sun" size={19} />
           </button>
-          <Link href="/contact" className="btn btn-main sm">
-            Hire me <ArrowRight className="go" size={17} />
-          </Link>
+          <a href={wa()} className="btn btn-main sm">
+            Message me <ArrowRight className="go" size={17} />
+          </a>
           <button
             className="icon-btn menu-btn"
             onClick={() => setOpen(!open)}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SearchTermSheet from "@/components/SearchTermSheet";
 import { Cta, Head, PageHero, Ticks } from "@/components/ui";
 import { steps } from "@/data/content";
 
@@ -23,6 +24,12 @@ export default function Process() {
               <li key={s.name} data-r=""><span className={`ico ${s.tone}`}><Icon size={24} /></span><div className="card"><h3>{s.name}</h3><p>{s.text}</p><Ticks items={detail[i]} /></div></li>
             ))}
           </ol>
+        </div>
+      </section>
+      <section className="sec lv-advertising" data-level="advertising">
+        <div className="wrap try">
+          <Head title="Think like me for a minute" text="Eight real rows from one of my search term reports. Cut the ones you would stop paying for, then compare with what I cut." />
+          <div data-r="right"><SearchTermSheet /></div>
         </div>
       </section>
       <Cta />

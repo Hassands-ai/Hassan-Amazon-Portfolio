@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Trust from "@/components/Trust";
 import Growth from "@/components/Growth";
 import { Aura, CaseCard, Cta, Figure, Head, order, PageHero } from "@/components/ui";
 import { cases } from "@/data/all";
@@ -28,7 +29,8 @@ export default function Results() {
           <Growth />
         </div>
       </section>
-      <section className="sec">
+      <Trust />
+      <section className="sec alt">
         <div className="wrap">
           <Head title="More findings" />
           <div className="g4">
@@ -36,7 +38,7 @@ export default function Results() {
           </div>
         </div>
       </section>
-      <section className="sec alt">
+      <section className="sec">
         <div className="wrap">
           <Head title="The work behind them" />
           <div className="g3">{cases.slice(0, 3).map((c, i) => <CaseCard key={c.slug} item={c} i={i} />)}</div>
