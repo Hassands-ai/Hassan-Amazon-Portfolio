@@ -7,8 +7,6 @@ import { CaseCard } from "./ui";
 
 const tests: Record<string, (c: (typeof cases)[number]) => boolean> = {
   All: () => true,
-  "Freelance projects": (c) => c.kind === "Freelance project",
-  "Growth blueprints": (c) => c.kind !== "Freelance project",
   Advertising: (c) => c.area === "Advertising",
   Listings: (c) => c.area === "Listings",
   Research: (c) => c.area === "Research",

@@ -1,19 +1,20 @@
 import { ArrowRight, Download, MessageCircle, Plus } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import Badge from "@/components/Badge";
 import ContactForm from "@/components/ContactForm";
 import Deck from "@/components/Deck";
 import Desk from "@/components/Desk";
+import Growth from "@/components/Growth";
 import MarketplaceGrid from "@/components/MarketplaceGrid";
-import SalesChart from "@/components/SalesChart";
 import SearchTermSheet from "@/components/SearchTermSheet";
 import Terrain from "@/components/Terrain";
 import { Aura, Figure, Head, order, Stack } from "@/components/ui";
 import { cases } from "@/data/all";
 import { faqs, steps } from "@/data/content";
-import { site, stats } from "@/data/site";
+import { markets, site, stats } from "@/data/site";
 
-const strip = ["Helium 10", "Amazon Ads", "Seller Central", "Jungle Scout", "Keepa", "SellerAmp", "Brand Analytics", "Power BI", "Python", "Pandas", "Google Sheets"];
+const strip = ["Helium 10", "Alibaba", "1688", "Amazon Ads", "Seller Central", "Jungle Scout", "Keepa", "SellerAmp", "Brand Analytics", "Power BI", "Python", "Pandas", "Google Sheets"];
 
 const path = [
   { year: "2022", role: "Wholesale and arbitrage", place: "Sonet Expedite", learned: "Pricing, sourcing and the Buy Box, with real stock at risk." },
@@ -24,20 +25,18 @@ const path = [
 
 const flow = ["Search term report", "Cleaned in Python", "Scale, watch or cut", "New bids and negatives", "Weekly report to you"];
 
-const projects = [
-  { slug: "usa-account-1-47m", skill: "Account growth" },
-  { slug: "titanium-cutting-board-ppc", skill: "Private label PPC" },
-  { slug: "amazon-ads-483k", skill: "Amazon PPC" },
-  { slug: "titanium-vs-burger-press", skill: "Product hunting" },
-  { slug: "color-size-variations", skill: "Listings" },
-  { slug: "aged-inventory", skill: "Stock and FBA" },
-  { slug: "forecasting-and-ai-prototypes", skill: "Data science" },
-].map(({ slug, skill }) => ({ skill, item: cases.find((c) => c.slug === slug)! }));
+const top = [
+  { slug: "usa-account-1-47m", skill: "USA account", value: "$1.47M", label: "sales in 2026, up 85%" },
+  { slug: "amazon-ads-483k", skill: "Amazon PPC", value: "$483K", label: "ad sales at 16.92% ACoS" },
+  { slug: "uk-store-q4", skill: "UK store" },
+  { slug: "us-store-second-half", skill: "US store", value: "$46.6K", label: "in six months, daily sales up 42% in Q4" },
+  { slug: "uk-launch-six-months", skill: "New UK account" },
+].map(({ slug, ...rest }) => ({ ...rest, item: cases.find((c) => c.slug === slug)! }));
 
-/** Key phrases carry the color of the skill they belong to. */
-const statement: [string, string?][] = [
-  ["A product wins when"], ["the right shopper finds it,", "k1"], ["trusts the page,", "k2"], ["and you still", ""], ["earn on the sale.", "k3"],
-  ["I work on all three, and I let the data settle the argument."],
+const models = [
+  { name: "Private label", level: "research", fit: "You want a brand that is hard to copy", text: "Your own product, improved from the reviews of its rivals, made to your specification." },
+  { name: "White label", level: "listings", fit: "You want to be live quickly", text: "A product the factory already makes, sold under your brand with your packaging and listing." },
+  { name: "Micro private label", level: "advertising", fit: "You want to test before you commit", text: "A small first order with light branding. Real sales decide whether it earns a bigger one." },
 ];
 
 export default function Home() {
@@ -55,9 +54,10 @@ export default function Home() {
             </h1>
             <p className="me-line rise" style={order(3)}>I find, launch and grow private label products on Amazon.</p>
             <p className="lead rise" style={order(4)}>
-              Product hunting, sourcing, listings and PPC, with a master’s in Data Science behind the decisions.
-              You work with me directly, from the first message to the weekly report.
+              Product hunting, Alibaba and 1688 sourcing, listings and PPC, with a master’s in Data Science behind the decisions.
+              I currently manage 15+ accounts in five markets.
             </p>
+            <ul className="markets rise" style={order(4)} aria-label="Markets I manage accounts in">{markets.map((m) => <li key={m}>{m}</li>)}</ul>
             <div className="acts rise" style={order(5)}>
               <a href={`https://wa.me/${site.whatsapp}`} className="btn btn-main"><MessageCircle size={19} /> Message me</a>
               <a href={site.cv} download className="btn btn-soft"><Download size={19} /> Download CV</a>
@@ -76,54 +76,63 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="sec">
+      <section className="sec lv-research" data-level="research">
         <div className="wrap">
-          <p className="lit">
-            {statement.flatMap(([t, k], n) => t.split(" ").map((w, i) => <span key={`${n}-${i}`} className={k}>{w} </span>))}
-          </p>
-        </div>
-      </section>
-
-      <section className="sec tight">
-        <div className="wrap">
-          <Head title="Look over my shoulder" text="These are my own working files, not stock pictures. Pick a skill and I’ll show you the part that mattered." />
-          <div data-r=""><Desk /></div>
+          <Head title="Everything a private label needs, from one person" text="I find the gap, find the factory, improve the product and then sell it." />
+          <div className="craft">
+            <article className="lv-research" data-r="">
+              <div><h3>Product hunting</h3><p>Every idea gets one scorecard: demand, price, reviews and margin. Weak ideas stop there, before they cost you stock.</p></div>
+              <div className="craft-pic"><Image src="/work/research-titanium.webp" width={1672} height={941} alt="My product research sheet for titanium cutting boards" sizes="(max-width: 900px) 100vw, 700px" /></div>
+            </article>
+            <article className="lv-data" data-r="" style={order(1)}>
+              <div><h3>Finding the gap</h3><p>In the titanium board niche, 3 of the top 10 sellers had under 75 reviews. That is a door still open to a new brand.</p></div>
+              <div className="dots" role="img" aria-label="3 of 10 sellers highlighted">{Array.from({ length: 10 }, (_, i) => <i key={i} style={order(i)} className={i > 6 ? "on" : ""} />)}</div>
+            </article>
+            <article className="lv-operations" data-r="">
+              <div><h3>Sourcing on Alibaba and 1688</h3><p>1688 shows what factories charge at home. Alibaba is easier for export. I check both, then compare quotes on landed cost.</p></div>
+              <ol className="chain">{["Shortlist", "Quotes", "Samples", "Landed cost", "First order"].map((c) => <li key={c}>{c}</li>)}</ol>
+            </article>
+            <article className="lv-listings" data-r="" style={order(1)}>
+              <div><h3>Product development</h3><p>I read what buyers dislike about the current best sellers, turn it into a factory brief and test the sample against it.</p></div>
+              <div className="craft-pic"><Image src="/work/live-variations.webp" width={1800} height={853} alt="A live listing with color and size variations" sizes="(max-width: 900px) 100vw, 700px" /></div>
+            </article>
+          </div>
+          <div className="models">
+            {models.map((m, i) => (
+              <div key={m.name} className={`lv-${m.level}`} data-r="" style={order(i)}><h3>{m.name}</h3><p className="fit">{m.fit}</p><p className="muted">{m.text}</p></div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="sec alt">
         <div className="wrap">
           <div className="head-row">
-            <Head title="Projects I’m proud of" text="What was wrong, what I decided and what the numbers said." />
+            <Head title="Sales I can show you" text="Five results, each with the Amazon screen behind it." />
             <Link href="/case-studies" className="btn btn-soft">All {cases.length} case studies <ArrowRight className="go" size={19} /></Link>
           </div>
-          <Stack items={projects} />
+          <Stack items={top} />
         </div>
       </section>
 
       <section className="sec night lv-advertising" data-level="advertising">
         <Aura />
         <div className="wrap">
-          <Head title="How one account grew" text="Amazon Ads, 1 January to 23 August 2026, and the routine I follow every week." />
-          <div className="res">
-            <div className="glass" data-r="left">
-              <h3 style={{ marginBottom: 14 }}>Ad sales by month</h3>
-              <SalesChart />
-              <p className="muted" style={{ marginTop: 12, fontSize: "0.95rem" }}>Monthly values are read from the console chart, so they are approximate. August is a part month.</p>
-            </div>
-            <div className="kpis" data-r="right">
-              <div className="glass"><Figure value="$483,075" label="Ad sales" /></div>
-              <div className="glass"><Figure value="$81,739" label="Ad spend" /></div>
-              <div className="glass"><Figure value="16.92%" label="ACoS" /></div>
-              <div className="glass"><Figure value="$11.74" label="Ad cost per purchase" /></div>
-            </div>
-          </div>
+          <Head title="How one account grew to $1.47M" text="Amazon USA in 2026, and the routine I follow every week." />
+          <Growth />
           <ol className="flow" data-r="">
             {flow.map((f, i) => <li key={f} style={order(i)}><b>{i + 1}</b><span>{f}</span></li>)}
           </ol>
           <div className="acts" style={{ marginTop: 36, position: "relative" }}>
-            <Link href="/results" className="btn btn-white">See all results <ArrowRight className="go" size={19} /></Link>
+            <Link href="/case-studies/usa-account-1-47m" className="btn btn-white">See the screenshots <ArrowRight className="go" size={19} /></Link>
           </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <Head title="Look over my shoulder" text="These are my own working files. Pick a skill and I’ll show you the part that mattered." />
+          <div data-r=""><Desk /></div>
         </div>
       </section>
 
@@ -151,7 +160,7 @@ export default function Home() {
 
       <section className="sec lv-listings" data-level="listings">
         <div className="wrap">
-          <Head title="Where I can sell your product" text="“Hands-on” means I have worked on the platform. “Playbook” means it is my plan for a launch there." />
+          <Head title="Where I can sell your product" text="I have worked hands-on with all seven. Open one to see what I change there." />
           <MarketplaceGrid />
         </div>
       </section>

@@ -10,7 +10,7 @@ export default function MarketplaceGrid() {
         <Link key={m.slug} href={`/marketplaces/${m.slug}`} className="card mk" data-r="" style={order(i % 3)}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
             <p className="big" style={{ fontSize: "1.75rem" }}>{m.name}</p>
-            <span className={m.basis === "Hands-on" ? "tag hands" : "tag"} style={{ alignSelf: "center" }}>{m.basis}</span>
+            <span className="tag hands" style={{ alignSelf: "center" }}>Hands-on</span>
           </div>
           <h3>{m.headline}</h3>
           <p>{m.basisNote}</p>

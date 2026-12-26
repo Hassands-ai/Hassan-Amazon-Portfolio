@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SalesChart from "@/components/SalesChart";
+import Growth from "@/components/Growth";
 import { Aura, CaseCard, Cta, Figure, Head, order, PageHero } from "@/components/ui";
 import { cases } from "@/data/all";
 
-export const metadata: Metadata = { title: "Results", description: "Amazon Ads, TACoS and inventory results with the evidence behind each number." };
+export const metadata: Metadata = { title: "Results", description: "Amazon sales, ads, account health and inventory results with the evidence behind each number." };
 
 const tiles = [
-  ["+85%", "sales growth on a USA account, to $1.47M", "usa-account-1-47m"],
+  ["16.92%", "ACoS on $483K of ad sales", "amazon-ads-483k"],
   ["6.45", "ROAS on a titanium cutting board in December", "titanium-cutting-board-ppc"],
-  ["4.23", "ROAS across two products on Amazon UK", "uk-ppc-two-products"],
+  ["0.26%", "order defect rate across 3,822 orders", "account-health"],
+  ["4.8 / 5", "seller rating from 954 US buyers", "seller-feedback"],
   ["13.3%", "conversion rate on a new UK account", "uk-launch-six-months"],
-  ["7.72%", "TACoS over six months, with 79% of sales organic", "acos-vs-tacos"],
   ["70%", "of reviewed ad spend traced to searches with no orders", "search-term-triage"],
   ["759", "units of aged stock found across 12 SKUs", "aged-inventory"],
   ["101", "missing units caught on one FBA shipment", "shipment-reconciliation"],
@@ -24,14 +24,8 @@ export default function Results() {
       <section className="sec night">
         <Aura />
         <div className="wrap">
-          <Head kick="Amazon Ads account, 1 January to 23 August 2026" title="$483K in ad sales on $81.7K of spend" />
-          <div className="res">
-            <div className="glass" data-r="left"><h3 style={{ marginBottom: 14 }}>Ad sales by month</h3><SalesChart /><p className="muted" style={{ marginTop: 12, fontSize: "0.95rem" }}>Monthly values are read from the console chart, so they are approximate. August is a part month.</p></div>
-            <div className="kpis" data-r="right">
-              <div className="glass"><Figure value="$483,075" label="Ad sales" /></div><div className="glass"><Figure value="16.92%" label="ACoS" /></div>
-              <div className="glass"><Figure value="6,965" label="Purchases" /></div><div className="glass"><Figure value="$11.74" label="Ad cost per purchase" /></div>
-            </div>
-          </div>
+          <Head kick="Amazon US account, 1 January to 16 December 2026" title="$1.47M in sales, up 85% in a year" />
+          <Growth />
         </div>
       </section>
       <section className="sec">

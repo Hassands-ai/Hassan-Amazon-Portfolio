@@ -29,6 +29,7 @@ export default function Badge() {
         <p>Amazon private label and PPC specialist</p>
         <dl>
           <div><dt>Now</dt><dd>Team Lead, Operations and PPC at Treszon</dd></div>
+          <div><dt>Managing</dt><dd>15+ accounts in 5 markets</dd></div>
           <div><dt>Education</dt><dd>MS Data Science, BS Mathematics</dd></div>
           <div><dt>Certified</dt><dd>Helium 10</dd></div>
           <div><dt>Languages</dt><dd>English, Urdu</dd></div>

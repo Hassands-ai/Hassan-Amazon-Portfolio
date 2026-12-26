@@ -1,16 +1,18 @@
-import { BarChart3, Boxes, FileText, Languages, Megaphone, Wrench } from "lucide-react";
+import { BarChart3, Boxes, FileText, Languages, Megaphone, Search, Store, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import { Cta, order, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Skills", description: "PPC, listing, operations and data skills, plus the tools behind them." };
 
 const groups = [
+  { icon: Search, tone: "or", name: "Product and sourcing", items: ["Product hunting", "Market gap finding", "Alibaba", "1688", "Supplier negotiation", "Product development", "Private label", "White label", "Micro private label"] },
   { icon: Megaphone, tone: "or", name: "Advertising", items: ["Sponsored Products", "Sponsored Brands and video", "Sponsored Display", "Search term harvesting", "Negative keywords", "Bids and placements", "Dayparting", "Launch and ranking", "Brand defense"] },
   { icon: FileText, tone: "", name: "Listings and catalog", items: ["Listing SEO", "Backend keywords", "A+ Content", "Brand Stores", "Flat files", "Bulk uploads", "Variation fixes", "Suppressed listings", "Amazon Custom"] },
   { icon: Boxes, tone: "gr", name: "Operations", items: ["FBA and FBM", "Demand forecasting", "Restock planning", "Shipment creation", "Landed cost", "Supplier sourcing", "Account health"] },
   { icon: BarChart3, tone: "vi", name: "Data analysis", items: ["Python", "Pandas", "Power BI", "Excel", "Google Sheets", "Machine learning", "Brand Analytics", "Search Query Performance", "SKU profitability"] },
   { icon: Wrench, tone: "cy", name: "Tools", items: ["Helium 10 (certified)", "Cerebro", "Magnet", "Adtomic", "Jungle Scout", "Keepa", "SellerAmp", "Seller Central", "Amazon Ads Console"] },
   { icon: Languages, tone: "", name: "People", items: ["Team leadership", "Intern training", "Client reporting", "Supplier negotiation", "English, professional", "Urdu, native"] },
+  { icon: Store, tone: "co", name: "Marketplaces", items: ["Amazon", "Walmart", "eBay", "Noon", "Shopify", "TikTok Shop", "Temu"] },
 ];
 
 export default function Skills() {

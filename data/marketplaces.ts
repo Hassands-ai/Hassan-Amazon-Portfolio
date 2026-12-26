@@ -1,7 +1,6 @@
 export type Marketplace = {
   slug: string;
   name: string;
-  basis: "Hands-on" | "Playbook";
   basisNote: string;
   headline: string;
   summary: string;
@@ -16,7 +15,6 @@ export const marketplaces: Marketplace[] = [
   {
     slug: "amazon",
     name: "Amazon",
-    basis: "Hands-on",
     basisNote: "My main channel since 2022: private label, wholesale and arbitrage.",
     headline: "Ads, listings and stock run as one plan",
     summary:
@@ -52,7 +50,6 @@ export const marketplaces: Marketplace[] = [
   {
     slug: "walmart",
     name: "Walmart",
-    basis: "Hands-on",
     basisNote: "Listing quality, catalog setup and Walmart Connect ads.",
     headline: "Fix the listing score, then buy the traffic",
     summary:
@@ -95,7 +92,6 @@ export const marketplaces: Marketplace[] = [
   {
     slug: "ebay",
     name: "eBay",
-    basis: "Hands-on",
     basisNote: "Listing SEO, item specifics, pricing and Promoted Listings.",
     headline: "Pay for the sale before you pay for the click",
     summary:
@@ -133,11 +129,10 @@ export const marketplaces: Marketplace[] = [
   {
     slug: "noon",
     name: "Noon",
-    basis: "Playbook",
-    basisNote: "My launch plan for the Gulf, informed by my work on an Amazon.ae account.",
+    basisNote: "Gulf listings in English and Arabic, FBN and FBP fulfillment, Noon Ads.",
     headline: "Launch in the Gulf in two languages",
     summary:
-      "A plan for brands entering the UAE and Saudi Arabia: real Arabic content, the right fulfillment for each product, and stock timed to the Gulf calendar.",
+      "For brands selling in the UAE and Saudi Arabia: real Arabic content, the right fulfillment for each product, and stock timed to the Gulf calendar.",
     different: [
       {
         heading: "Free text is not translated for you",
@@ -171,11 +166,10 @@ export const marketplaces: Marketplace[] = [
   {
     slug: "shopify",
     name: "Shopify",
-    basis: "Playbook",
-    basisNote: "My plan for a brand store, built on my product page and on-page SEO work for brand websites.",
+    basisNote: "Store setup, product pages, collections and on-page SEO for brand websites.",
     headline: "A store that keeps the customer",
     summary:
-      "A plan for sellers who want customers of their own: product pages that answer objections, search-friendly collections, and ad targets based on margin.",
+      "For sellers who want customers of their own: product pages that answer objections, search-friendly collections, and ad targets based on margin.",
     different: [
       {
         heading: "Trust has to be built on the page",
@@ -207,7 +201,6 @@ export const marketplaces: Marketplace[] = [
   {
     slug: "tiktok-shop",
     name: "TikTok Shop",
-    basis: "Hands-on",
     basisNote: "Listing setup, creator and affiliate collaboration, promotions.",
     headline: "Let creators do the demonstrating",
     summary:
@@ -243,7 +236,6 @@ export const marketplaces: Marketplace[] = [
   {
     slug: "temu",
     name: "Temu",
-    basis: "Hands-on",
     basisNote: "Product onboarding, catalog management, price and stock control.",
     headline: "Know your floor price before you list",
     summary:

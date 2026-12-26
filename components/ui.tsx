@@ -84,7 +84,7 @@ export function Ticks({ items }: { items: string[] }) {
   );
 }
 
-/** Real projects show their own screen. Blueprints show the chart from their plan. */
+/** Shows the study’s own screen, or its chart when there is none. */
 function Visual({ item, sizes }: { item: Case; sizes: string }) {
   const shot = item.images[0];
   if (shot)
@@ -117,16 +117,16 @@ export function Cover({ item }: { item: Case }) {
 }
 
 /** Large project panels that stack over each other while scrolling. */
-export function Stack({ items }: { items: { item: Case; skill: string }[] }) {
+export function Stack({ items }: { items: { item: Case; skill: string; value?: string; label?: string }[] }) {
   return (
     <ol className="stack">
-      {items.map(({ item, skill }, i) => (
+      {items.map(({ item, skill, value, label }, i) => (
         <li key={item.slug} className={`lv-${item.area.toLowerCase()}`} data-level={item.area.toLowerCase()} style={order(i)}>
           <Link href={`/case-studies/${item.slug}`}>
             <div className="stack-copy">
               <span className="stack-skill">{skill}</span>
-              <p className="stack-n"><Counter value={item.figure.value} /></p>
-              <p className="stack-l">{item.figure.label}</p>
+              <p className="stack-n"><Counter value={value ?? item.figure.value} /></p>
+              <p className="stack-l">{label ?? item.figure.label}</p>
               <h3>{item.title}</h3>
               <p>{item.summary}</p>
               <span className="more">Read case study <ArrowRight size={19} /></span>

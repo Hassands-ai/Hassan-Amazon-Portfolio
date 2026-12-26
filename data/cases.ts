@@ -241,6 +241,122 @@ export const cases: CaseStudy[] = [
     ],
   },
   {
+    slug: "account-health",
+    title: "3,822 orders at a 0.26% defect rate",
+    summary:
+      "A mostly seller-fulfilled UK account with no late dispatches, no policy issues and every service target met.",
+    area: "Operations",
+    context: "Amazon UK, account health, 30 and 60 day windows",
+    figure: { value: "0.26%", label: "order defect rate, target under 1%" },
+    facts: [
+      { value: "0", label: "Late dispatches in 1,397 orders" },
+      { value: "99.9%", label: "Valid tracking rate" },
+      { value: "99.38%", label: "On-time delivery" },
+      { value: "0", label: "Open policy issues" },
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        body: [
+          "When a seller ships its own orders, every label, scan and delivery date counts against the account. Miss the targets and Amazon can limit the listings or stop them selling, however good the ads are.",
+        ],
+      },
+      {
+        heading: "What keeps an account safe",
+        body: [
+          "Order defects come first. Ten of 3,822 seller-fulfilled orders had one in 60 days: a mix of negative feedback at 0.08% and A-to-z claims at 0.18%. The 357 orders fulfilled by Amazon had none.",
+          "Shipping comes next. Dispatch on the promised day, use tracked services, and cancel nothing that can be shipped. Stock counts have to be right for that last one to hold.",
+        ],
+      },
+      {
+        heading: "Where it stands",
+        body: [
+          "The account health rating is 536, well inside the healthy range, with zero listed under every policy category. The account is also enrolled in Amazon’s Account Health Assurance.",
+          "A-to-z claims are the larger half of the small number that remains, so late or missing parcels are the place to improve next.",
+        ],
+      },
+    ],
+    bars: {
+      title: "Order defect rate",
+      rows: [
+        { label: "Amazon’s limit", value: 1, display: "1%", tone: "plain" },
+        { label: "Seller fulfilled", value: 0.26, display: "0.26%", tone: "keep" },
+        { label: "Fulfilled by Amazon", value: 0, display: "0%", tone: "keep" },
+      ],
+    },
+    images: [
+      {
+        src: "/work/account-health.webp", w: 1840, h: 920,
+        alt: "Amazon Account Health page: 0.26% order defect rate, account health rating 536, no policy issues, 0% late dispatch, 99.9% valid tracking and 99.38% on-time delivery",
+        caption: "Account Health: every target met",
+        detail: "Customer service on the left, policy compliance in the middle and shipping on the right. Each figure sits beside the target Amazon sets for it.",
+      },
+    ],
+  },
+  {
+    slug: "seller-feedback",
+    title: "3,747 buyer ratings, with 93% at four or five stars",
+    summary:
+      "Lifetime seller feedback on two established accounts: 4.8 out of 5 in the USA and 4.7 out of 5 in the UK.",
+    area: "Operations",
+    context: "Amazon US and UK, lifetime seller feedback",
+    figure: { value: "4.8 / 5", label: "USA account, 954 ratings" },
+    facts: [
+      { value: "4.7 / 5", label: "UK account, 2,793 ratings" },
+      { value: "95%", label: "Four or five stars, USA" },
+      { value: "93%", label: "Four or five stars, UK" },
+    ],
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "Seller feedback is about the seller, not the product. It feeds the order defect rate, one of the measures Amazon uses to judge account health, and shoppers can read it before they buy.",
+        ],
+      },
+      {
+        heading: "How I read it",
+        body: [
+          "The average matters less than the pattern in the low ratings. On the UK account, recent one-star comments were about parcels that did not arrive and one wrong item. That is a courier and packing problem, not a product problem, and each has its own fix.",
+          "When Amazon fulfilled the order, delivery complaints can be struck through, because Amazon takes responsibility for them. Checking for those is a regular job.",
+        ],
+      },
+      {
+        heading: "How I protect it",
+        body: [
+          "Keep listing claims to what the product really does, answer buyer messages quickly, and treat each complaint as a fault to trace instead of a comment to argue with.",
+        ],
+      },
+    ],
+    bars: {
+      title: "Five-star share",
+      rows: [
+        { label: "USA account", value: 86, display: "86%", tone: "keep" },
+        { label: "UK account", value: 84, display: "84%", tone: "keep" },
+      ],
+    },
+    images: [
+      {
+        src: "/work/seller-feedback-us.webp", w: 1000, h: 334,
+        alt: "USA seller feedback: 4.8 out of 5 from 954 lifetime ratings, 86% five star",
+        caption: "USA account: 4.8 out of 5 from 954 ratings",
+        detail: "86% five star and 9% four star over the life of the account. Individual comments and order numbers are left out for buyer privacy.",
+      },
+      {
+        src: "/work/seller-feedback-uk.webp", w: 1000, h: 334,
+        alt: "UK seller feedback: 4.7 out of 5 from 2,793 lifetime ratings, 84% five star",
+        caption: "UK account: 4.7 out of 5 from 2,793 ratings",
+        detail: "84% five star, 9% four star and 4% one star. At this volume, a steady average says more than any single comment.",
+      },
+      {
+        src: "/work/uk-seller-feedback.webp", w: 1735, h: 925,
+        alt: "Amazon Feedback Manager for a newer UK account showing 5 out of 5 from 7 ratings, with order numbers hidden",
+        caption: "A newer UK account: 5 out of 5 from its first 7 ratings",
+        detail: "A small sample, and a clean start. Order numbers and product mentions are hidden.",
+      },
+    ],
+    note: "These are lifetime ratings for each account, so they can include sales from before I worked on it.",
+  },
+  {
     slug: "us-store-second-half",
     title: "Lifting daily sales 42% from one quarter to the next",
     summary:
@@ -446,49 +562,6 @@ export const cases: CaseStudy[] = [
     ],
   },
   {
-    slug: "uk-seller-feedback",
-    title: "Seven buyer ratings, all five stars",
-    summary:
-      "Seller feedback on a UK account from March to September 2026. Buyers mention quality, fast delivery and an accurate listing.",
-    area: "Operations",
-    context: "Amazon UK, lifetime seller feedback",
-    figure: { value: "5 / 5", label: "lifetime seller rating" },
-    facts: [
-      { value: "7", label: "Ratings received" },
-      { value: "100%", label: "Five-star ratings" },
-      { value: "0", label: "Negative or neutral ratings" },
-    ],
-    sections: [
-      {
-        heading: "Why it matters",
-        body: [
-          "Seller feedback is about the seller, not the product. It feeds the order defect rate, one of the measures Amazon uses to judge account health, so on a small account even one bad rating stands out.",
-        ],
-      },
-      {
-        heading: "What buyers talk about",
-        body: [
-          "The comments return to the same points: the item matched its description, arrived quickly and felt well made. Each one traces back to work done before the sale, in sourcing, listing accuracy and stock kept close to the buyer.",
-        ],
-      },
-      {
-        heading: "How I protect it",
-        body: [
-          "I keep listing claims to what the product really does, answer buyer messages quickly, and treat any complaint as a fault to trace, not a comment to argue with.",
-        ],
-      },
-    ],
-    images: [
-      {
-        src: "/work/uk-seller-feedback.webp", w: 1735, h: 925,
-        alt: "Amazon Feedback Manager showing 5 out of 5 from 7 ratings, with order numbers hidden",
-        caption: "Feedback Manager: 5 out of 5 from 7 lifetime ratings",
-        detail: "Comments are shown as buyers wrote them. Order numbers and product mentions are hidden for privacy.",
-      },
-    ],
-    note: "Seven ratings is a small sample. It shows a clean start, not a long record.",
-  },
-  {
     slug: "search-term-triage",
     title: "13 search terms used 70% of the spend and sold nothing",
     summary:
@@ -542,50 +615,6 @@ export const cases: CaseStudy[] = [
       },
     ],
     note: "Most winning terms had only a few clicks, so they were promising rather than proven. That is why they move to their own targets first and get bigger bids second.",
-  },
-  {
-    slug: "acos-vs-tacos",
-    title: "Why a 37% ACoS was not a problem",
-    summary:
-      "Ads looked expensive on their own. Against total sales they cost 7.7%, because four out of five dollars came in organically.",
-    area: "Advertising",
-    context: "Helium 10 Adtomic, Mar to Aug 2026",
-    figure: { value: "7.72%", label: "TACoS across six months" },
-    facts: [
-      { value: "$43,463", label: "Total sales" },
-      { value: "$9,026", label: "Sales from ads" },
-      { value: "$3,353", label: "Ad spend" },
-      { value: "$0.39", label: "Average cost per click" },
-    ],
-    sections: [
-      {
-        heading: "The challenge",
-        body: [
-          "ACoS compares ad spend with ad sales only. At 37.15%, this account looked like one that needed its bids cut hard. Doing that blindly can lower organic rank and take away sales the ads never got credit for.",
-        ],
-      },
-      {
-        heading: "How I read it",
-        body: [
-          "I put ad spend against total sales. The answer was 7.72%: the business spent under eight cents on ads for each dollar it sold.",
-          "I then compare ACoS with the break-even point of each product, not one target for the account. A product with a 45% margin before ads can carry a 37% ACoS. One with a 25% margin cannot.",
-        ],
-      },
-      {
-        heading: "What it means for the plan",
-        body: [
-          "Bids come down only on products above their own break-even. Everything else is judged on TACoS and organic share, so a cut in ads never shows up later as a drop in rank.",
-        ],
-      },
-    ],
-    bars: {
-      title: "Where $43,463 in sales came from",
-      rows: [
-        { label: "Organic sales", value: 34437, display: "$34,437 (79%)", tone: "keep" },
-        { label: "Sales from ads", value: 9026, display: "$9,026 (21%)", tone: "plain" },
-      ],
-    },
-    images: [],
   },
   {
     slug: "titanium-vs-burger-press",

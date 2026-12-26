@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Marketplaces", description: "How I w
 export default function Marketplaces() {
   return (
     <>
-      <PageHero title={<>Seven platforms, <span className="grad">seven plans.</span></>} text="Copying an Amazon listing everywhere rarely works. “Hands-on” means I have worked on the platform. “Playbook” means it is my plan for a launch there, not a past client result." />
+      <PageHero title={<>Seven platforms, <span className="grad">seven plans.</span></>} text="Copying an Amazon listing everywhere rarely works. I have worked hands-on with all seven, across the USA, UK, Europe, UAE and Saudi Arabia. Here is what I change on each one." />
       <section className="sec alt"><div className="wrap"><MarketplaceGrid /></div></section>
       <Cta />
     </>

@@ -12,7 +12,7 @@ const display = localFont({ src: "./fonts/display.woff2", weight: "200 800", var
 const signature = localFont({ src: "./fonts/signature.woff2", weight: "400", variable: "--font-sign", adjustFontFallback: false });
 
 const description =
-  "Amazon private label specialist: product hunting, sourcing, listings, PPC and data science. 50+ brands and five years of experience.";
+  "Amazon private label specialist: product hunting, sourcing, listings, PPC and data science. 15+ accounts managed across the USA, UK, Europe, UAE and Saudi Arabia.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

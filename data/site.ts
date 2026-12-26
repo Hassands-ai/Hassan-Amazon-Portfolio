@@ -11,11 +11,13 @@ export const site = {
 
 /** Headline numbers on the homepage. Update these as your totals grow. */
 export const stats = [
-  { value: "50+", label: "brands worked with" },
+  { value: "15+", label: "accounts I manage right now" },
   { value: "5 years", label: "in marketplace e-commerce" },
   { value: "$1.47M", label: "sales in one US account, 2026" },
-  { value: "5", label: "marketplaces, hands-on" },
+  { value: "50+", label: "brands worked with" },
 ];
+
+export const markets = ["USA", "United Kingdom", "Europe", "UAE", "Saudi Arabia"];
 
 export const nav = [
   { label: "Home", href: "/" },
@@ -101,6 +103,11 @@ export const education = [
 ];
 
 export const skills = [
+  {
+    name: "Product and sourcing",
+    items:
+      "Product hunting, market gap finding, Alibaba and 1688 sourcing, supplier negotiation, product development, private label, white label, micro private label",
+  },
   {
     name: "Advertising",
     items:

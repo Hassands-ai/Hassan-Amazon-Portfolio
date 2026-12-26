@@ -25,7 +25,7 @@ export default async function MarketplacePage({ params }: Props) {
   return (
     <>
       <PageHero back={{ href: "/marketplaces", label: "All marketplaces" }} title={<><span className="grad">{m.name}.</span> {m.headline}</>} text={m.summary}>
-        <span className={m.basis === "Hands-on" ? "tag hands" : "tag"}>{m.basis}</span>
+        <span className="tag hands">Hands-on</span>
         <span className="tag">{m.basisNote}</span>
       </PageHero>
       <section className="sec alt">

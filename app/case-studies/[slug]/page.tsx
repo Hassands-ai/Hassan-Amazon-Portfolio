@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import Shots from "@/components/Shots";
-import { CaseCard, Cta, Figure, Head, order, PageHero, Ticks } from "@/components/ui";
+import { CaseCard, Cta, Figure, Head, order, PageHero } from "@/components/ui";
 import { cases } from "@/data/all";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,9 +31,6 @@ export default async function CasePage({ params }: Props) {
         <span className={item.kind === "Freelance project" ? "tag hands" : "tag sample"}>{item.kind}</span>
         <span className="tag">{item.context}</span>
       </PageHero>
-      {item.kind === "Growth blueprint" && (
-        <div className="wrap"><p className="notice">Growth blueprints are modelled plans. The brand is invented and the numbers show how I would approach the problem, not a past client result.</p></div>
-      )}
       {item.facts.length > 0 && (
         <div className={`wrap fig-strip lv-${item.area.toLowerCase()}`} data-level={item.area.toLowerCase()} style={{ paddingBottom: 56 }}>
           {[item.figure, ...item.facts].map((f, i) => (
@@ -44,17 +41,13 @@ export default async function CasePage({ params }: Props) {
       <section className="sec alt">
         <div className="wrap article">
           <div>
-            {item.sections.map((s, i) => (
+            {item.sections.map((s) => (
               <Fragment key={s.heading}>
                 <section data-r=""><h2>{s.heading}</h2>{s.body.map((p) => <p key={p} className="muted">{p}</p>)}</section>
-                {i === 0 && item.plan && <section data-r=""><h2>The plan</h2><Ticks items={item.plan} /></section>}
               </Fragment>
             ))}
           </div>
           <aside>
-            {item.sums && (
-              <div className="card" data-r="right"><h3>The numbers</h3><table className="ledger num"><tbody>{item.sums.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
-            )}
             {item.bars && (
               <div className="card num" data-r="right">
                 <h3>{item.bars.title}</h3>
