@@ -25,6 +25,8 @@ const path = [
 const flow = ["Search term report", "Cleaned in Python", "Scale, watch or cut", "New bids and negatives", "Weekly report to you"];
 
 const projects = [
+  { slug: "usa-account-1-47m", skill: "Account growth" },
+  { slug: "titanium-cutting-board-ppc", skill: "Private label PPC" },
   { slug: "amazon-ads-483k", skill: "Amazon PPC" },
   { slug: "titanium-vs-burger-press", skill: "Product hunting" },
   { slug: "color-size-variations", skill: "Listings" },

@@ -13,11 +13,136 @@ export type CaseStudy = {
     title: string;
     rows: { label: string; value: number; display: string; tone: Tone }[];
   };
-  images: { src: string; w: number; h: number; alt: string; caption: string }[];
+  images: { src: string; w: number; h: number; alt: string; caption: string; detail?: string }[];
   note?: string;
 };
 
 export const cases: CaseStudy[] = [
+  {
+    slug: "usa-account-1-47m",
+    title: "Growing a USA account 85% to $1.47M",
+    summary:
+      "Sales rose from $795K to $1.47M over the same dates, while units grew 27%. The account earned more from every unit it shipped.",
+    area: "Advertising",
+    context: "Amazon US, 1 Jan to 16 Dec 2026",
+    figure: { value: "+85%", label: "sales against the same dates in 2025" },
+    facts: [
+      { value: "$1,472,208", label: "Ordered product sales" },
+      { value: "69,009", label: "Units ordered" },
+      { value: "48,176", label: "Order items" },
+      { value: "$21.33", label: "Sales per unit, up from $14.65" },
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        body: [
+          "This private label account was already selling over 54,000 units in the same period a year earlier. At that size, the easy wins are gone. The goal was to grow sales without simply buying more low-value orders.",
+        ],
+      },
+      {
+        heading: "What I did",
+        body: [
+          "On the ads, I expanded the search terms that were already winning and kept always-on campaigns behind the hero ASINs. Separate PPC defended the brand’s own terms and targeted competitor ASINs.",
+          "On the listings, I refreshed content, images and A+ Content as the catalog matured, with core keywords worked in for organic rank.",
+          "Pricing and promotions were timed around peak demand, stock was planned ahead of growth, and the whole account was reviewed every week.",
+        ],
+      },
+      {
+        heading: "What happened",
+        body: [
+          "Sales finished 85% ahead of the year before. The strongest sustained run came at the end: from 1 September to 16 December, sales reached $697,023, which is 96% up on the same weeks of 2025.",
+          "The most useful number is quieter. From 1 October to 16 December, units were almost level, up 2%, yet sales rose 71%. Growth came from the value of each unit sold, not from volume alone.",
+        ],
+      },
+    ],
+    bars: {
+      title: "Sales, 1 Jan to 16 Dec",
+      rows: [
+        { label: "2025", value: 795182, display: "$795,182", tone: "plain" },
+        { label: "2026", value: 1472209, display: "$1,472,209", tone: "keep" },
+      ],
+    },
+    images: [
+      {
+        src: "/work/us-account-2026.webp", w: 1100, h: 630,
+        alt: "Seller Central sales snapshot for 1 January to 16 December 2026 showing $1,472,208.50 in sales and 69,009 units",
+        caption: "The full year: $1.47M from 69,009 units",
+        detail: "The same dates a year earlier closed at $795,181.85 and 54,277 units, shown at the bottom of the screen. July includes one unusually large sales day, so I judge the trend on the months after it.",
+      },
+      {
+        src: "/work/us-account-sep-dec.webp", w: 1100, h: 634,
+        alt: "Seller Central sales snapshot for 1 September to 16 December 2026 showing $697,023 in sales against $356,374.88 a year earlier",
+        caption: "September to mid-December: sales up 96%",
+        detail: "$697,023 against $356,375 a year before. The teal line is 2026 and the orange line is 2025. This period is part of the $1.47M above, not added to it.",
+      },
+      {
+        src: "/work/us-account-oct-dec.webp", w: 1100, h: 633,
+        alt: "Seller Central sales snapshot for 1 October to 16 December 2026 showing $542,284 in sales and 22,132 units",
+        caption: "Peak season: 71% more sales from 2% more units",
+        detail: "$542,284 from 22,132 units, against $316,220 from 21,787. Sales per unit rose from $14.51 to $24.50. The unit lines overlap on the left while the sales lines separate on the right.",
+      },
+    ],
+    note: "All three screens show the same account over shorter and shorter windows, so their totals overlap.",
+  },
+  {
+    slug: "titanium-cutting-board-ppc",
+    title: "A titanium cutting board at 15.5% ACoS in December",
+    summary:
+      "Clicks cost twice as much in December, and the ads were still far more profitable, because the clicks were turning into orders.",
+    area: "Advertising",
+    context: "Amazon Ads US, 15 Nov to 26 Dec 2026",
+    figure: { value: "6.45", label: "ROAS, 1 to 23 December" },
+    facts: [
+      { value: "15.51%", label: "ACoS, 1 to 23 December" },
+      { value: "$4,909", label: "Ad sales in those 23 days" },
+      { value: "$762", label: "Ad spend in those 23 days" },
+      { value: "18.4%", label: "Of clicks became purchases" },
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        body: [
+          "Titanium cutting boards are a competitive private label niche, and the fourth quarter raises the price of every click. A cheap click is tempting in that market, but it only helps if the shopper buys.",
+        ],
+      },
+      {
+        heading: "How I read the account",
+        body: [
+          "I compared 1 to 23 December with the other days in the same six-week window. On those other days, clicks cost about $0.70 and 4% became purchases. In December they cost $1.49 and 18% became purchases.",
+          "Paying double for a click that is four times as likely to buy is a good trade. Ad cost per purchase fell from about $16.46 to $8.10.",
+        ],
+      },
+      {
+        heading: "What happened",
+        body: [
+          "December brought in 80% of the window’s ad sales on 62% of its spend. ROAS across all six weeks was 4.99, and 6.45 for the December stretch.",
+          "The next step is to protect the targets behind those purchases and raise budget in small steps, checking that conversion holds once the holiday demand passes.",
+        ],
+      },
+    ],
+    bars: {
+      title: "ACoS within the six weeks",
+      rows: [
+        { label: "Other days in the window", value: 38.6, display: "38.6%", tone: "cut" },
+        { label: "1 to 23 December", value: 15.51, display: "15.51%", tone: "keep" },
+      ],
+    },
+    images: [
+      {
+        src: "/work/titanium-ppc-december.webp", w: 1605, h: 590,
+        alt: "Amazon Ads portfolio for a titanium cutting board, 1 to 23 December 2026: $761.57 cost, $4,908.97 sales, ROAS 6.45, ACoS 15.51%",
+        caption: "1 to 23 December: $6.45 back for every ad dollar",
+        detail: "94 purchases from 512 clicks. The line is daily ROAS, which peaks on 11 and 20 December.",
+      },
+      {
+        src: "/work/titanium-ppc-full.webp", w: 1602, h: 595,
+        alt: "Amazon Ads portfolio for a titanium cutting board, 15 November to 26 December 2026: $1,222.53 cost, $6,101.69 sales, ROAS 4.99, ACoS 20.04%",
+        caption: "The full six weeks: 4.99 ROAS at 20.04% ACoS",
+        detail: "$6,101.69 in ad sales from $1,222.53 of spend. Late November includes several days with no sales, which is what the December stretch is measured against.",
+      },
+    ],
+    note: "December also carries holiday demand, so part of this improvement is seasonal. The figures for “other days” are the full window minus 1 to 23 December.",
+  },
   {
     slug: "amazon-ads-483k",
     title: "$483K in ad sales at a 16.92% ACoS",
@@ -63,6 +188,305 @@ export const cases: CaseStudy[] = [
         caption: "Amazon Ads console, account view, 1 Jan to 23 Aug 2026.",
       },
     ],
+  },
+  {
+    slug: "uk-ppc-two-products",
+    title: "£10K in UK ad sales, and why one product earns more",
+    summary:
+      "Two product portfolios in one UK ad account. The one with the lower conversion rate turned out to be the better investment.",
+    area: "Advertising",
+    context: "Amazon Ads UK, Feb to Dec 2026",
+    figure: { value: "4.23", label: "ROAS across both products" },
+    facts: [
+      { value: "£10,040", label: "Ad sales" },
+      { value: "£2,375", label: "Ad spend" },
+      { value: "337", label: "Purchases" },
+      { value: "23.65%", label: "Average ACoS" },
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        body: [
+          "An account average hides its products. At 23.65% ACoS this account looks steady, but one product sits at 21% and the other at 37%.",
+        ],
+      },
+      {
+        heading: "How I read it",
+        body: [
+          "Conversion was not the reason. Magnetic blocks turned 11.5% of clicks into purchases, against 9.6% for the lead product.",
+          "The gap came from price. Magnetic blocks paid £0.94 a click for about £22 per purchase. The lead product paid £0.65 for about £32.",
+        ],
+      },
+      {
+        heading: "What it means for the plan",
+        body: [
+          "The lead product earns the next increase in budget. Magnetic blocks need cheaper clicks through longer, more specific searches, or a bundle that raises order value. Cutting them for “poor conversion” would have fixed the wrong thing.",
+        ],
+      },
+    ],
+    bars: {
+      title: "ROAS by product",
+      rows: [
+        { label: "Lead product", value: 4.72, display: "4.72", tone: "keep" },
+        { label: "Magnetic blocks", value: 2.69, display: "2.69", tone: "watch" },
+      ],
+    },
+    images: [
+      {
+        src: "/work/uk-ppc-portfolios.webp", w: 1595, h: 601,
+        alt: "Amazon Ads UK portfolios: £2,374.60 cost, £10,039.96 sales, ROAS 4.23, ACoS 23.65%, with one portfolio name hidden",
+        caption: "Two portfolios, £10,039.96 in lifetime ad sales",
+        detail: "Blue is monthly spend and orange is ROAS. ROAS recovered from its low in May to its best level in September while spend held up, then eased into December. One product name is hidden for the client.",
+      },
+    ],
+  },
+  {
+    slug: "us-store-second-half",
+    title: "Lifting daily sales 42% from one quarter to the next",
+    summary:
+      "A US store went from about $216 a day in July to September to $307 a day from October to 26 December.",
+    area: "Operations",
+    context: "Amazon US, 1 Jul to 26 Dec 2026",
+    figure: { value: "+42%", label: "average daily sales, quarter on quarter" },
+    facts: [
+      { value: "$46,601", label: "Sales since 1 July" },
+      { value: "1,563", label: "Units ordered" },
+      { value: "$26,737", label: "Sales since 1 October" },
+      { value: "$32.06", label: "Per order item, Q4" },
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        body: [
+          "This store was running behind its previous year. In that position the first job is to find out whether sales are still falling or have started to turn, because each calls for a different plan.",
+        ],
+      },
+      {
+        heading: "How I read it",
+        body: [
+          "I compared daily averages instead of totals, since the two periods have different lengths. Sales went from $216 to $307 a day, and units from 7.6 to 9.9.",
+          "Sales per order item also moved up, so the recovery did not come from discounting alone.",
+        ],
+      },
+      {
+        heading: "Where it stands",
+        body: [
+          "The direction is right and the gap to last year is still open. The orange line, last year, stays above the teal line for most of the chart.",
+          "Last year’s November peak was the biggest single difference. Closing it means having the deal, the stock and the ad budget for that week planned by early October.",
+        ],
+      },
+    ],
+    bars: {
+      title: "Average sales per day",
+      rows: [
+        { label: "July to September", value: 215.92, display: "$216", tone: "plain" },
+        { label: "1 October to 26 December", value: 307.32, display: "$307", tone: "keep" },
+      ],
+    },
+    images: [
+      {
+        src: "/work/us-store-half-year.webp", w: 1596, h: 627,
+        alt: "Seller Central sales dashboard, 1 July to 26 December 2026: $46,601.46 in sales and 1,563 units",
+        caption: "Half a year on one screen: $46,601.46",
+        detail: "1,496 order items and 1,563 units. The teal line is 2026 and the orange line is the same period of 2025.",
+      },
+      {
+        src: "/work/us-store-q4.webp", w: 1596, h: 627,
+        alt: "Seller Central sales dashboard, 1 October to 26 December 2026: $26,736.68 in sales and 862 units",
+        caption: "Since 1 October: $26,736.68, or 57% of the half year",
+        detail: "862 units at an average of $32.06 per order item. The tall orange peak is last year’s late-November event.",
+      },
+    ],
+    note: "October to December includes holiday demand, which supports part of the rise.",
+  },
+  {
+    slug: "uk-store-q4",
+    title: "Running a UK store through £82,887 of peak season",
+    summary:
+      "6,290 order items in 87 days, at a £13 average. At that price, small costs decide whether the season makes money.",
+    area: "Operations",
+    context: "Amazon UK, 1 Oct to 26 Dec 2026",
+    figure: { value: "£82,887", label: "sales in 87 days" },
+    facts: [
+      { value: "7,131", label: "Units ordered" },
+      { value: "6,290", label: "Order items" },
+      { value: "72", label: "Order items a day" },
+      { value: "£13.18", label: "Average per order item" },
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        body: [
+          "A £13 store lives on volume. Fees, storage and ad cost take a large share of each sale, and a few days out of stock are hard to win back.",
+        ],
+      },
+      {
+        heading: "How I read it",
+        body: [
+          "I split the season in two. October made £36,414 at about £1,175 a day. From November to 26 December the store made £46,473 at about £830 a day.",
+          "The average order barely moved, at £13.28 and then £13.10. So the slowdown was in the number of orders, not in price. That points to traffic, stock and ad coverage before it points to discounts.",
+        ],
+      },
+      {
+        heading: "Where I would push next",
+        body: [
+          "Last year ran higher through November and December, so the late season is the opportunity. The plan is multi-packs to lift the £13 order, earlier stock for the best sellers, and ad budget held back in October for the weeks that need it.",
+        ],
+      },
+    ],
+    bars: {
+      title: "Average sales per day",
+      rows: [
+        { label: "October", value: 1174.63, display: "£1,175", tone: "keep" },
+        { label: "1 Nov to 26 Dec", value: 829.88, display: "£830", tone: "watch" },
+      ],
+    },
+    images: [
+      {
+        src: "/work/uk-store-q4.webp", w: 1596, h: 626,
+        alt: "Seller Central UK sales dashboard, 1 October to 26 December 2026: £82,886.86 in sales and 7,131 units",
+        caption: "The full season: £82,886.86 from 7,131 units",
+        detail: "The teal line is 2026 and the orange line is 2025. October kept pace with last year, then the lines separate in November.",
+      },
+      {
+        src: "/work/uk-store-nov-dec.webp", w: 1597, h: 626,
+        alt: "Seller Central UK sales dashboard, 1 November to 26 December 2026: £46,473.33 in sales and 3,987 units",
+        caption: "November and December: £46,473.33 from 3,987 units",
+        detail: "3,548 order items at £13.10 each. These sales are part of the £82,886.86 above.",
+      },
+    ],
+  },
+  {
+    slug: "uk-launch-six-months",
+    title: "From no sales history to £22,836 in six months",
+    summary:
+      "A young Amazon UK account with a 13.3% conversion rate, a 98.9% featured offer share and its best days in December.",
+    area: "Listings",
+    context: "Amazon UK and Europe, 26 Jun to 25 Dec 2026",
+    figure: { value: "£22,836", label: "sales in six months" },
+    facts: [
+      { value: "794", label: "Units ordered" },
+      { value: "13.3%", label: "Conversion rate" },
+      { value: "98.9%", label: "Featured offer share" },
+      { value: "£28.76", label: "Average sales per unit" },
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        body: [
+          "A new account starts with no ranking, no reviews and no sales record. The comparison line for last year sits at zero, so everything on this chart had to be built.",
+        ],
+      },
+      {
+        heading: "What I watch on a new account",
+        body: [
+          "Conversion rate comes first. If visitors do not buy, more ads only make the problem more expensive. Here, 13.3% says the listing is doing its job.",
+          "Featured offer share comes next. At 98.9%, almost every visitor saw this seller’s offer behind the buy button. Ads and organic traffic were not feeding someone else’s sale.",
+        ],
+      },
+      {
+        heading: "What happened",
+        body: [
+          "Daily sales were small and uneven in the summer, steadier by September and strongest in December, with a peak above £800 in one day.",
+          "With conversion and the featured offer in place, traffic is what is left to grow. That makes it the right time to widen keyword coverage.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/work/uk-launch-dashboard.webp", w: 1775, h: 726,
+        alt: "Seller Central UK home dashboard for the last six months: £22,836.14 in sales, 794 units, 13.3% conversion and 98.9% featured offer",
+        caption: "Six months of a new account: £22,836.14 from 794 units",
+        detail: "The dotted line at zero is the same period last year. Most orders shipped through FBA. The store name is left out for the client.",
+      },
+    ],
+  },
+  {
+    slug: "us-ads-42-portfolios",
+    title: "$0.33 clicks across 42 ad portfolios",
+    summary:
+      "A wide US catalog where the skill is not one brilliant campaign, but keeping dozens of small ones honest.",
+    area: "Advertising",
+    context: "Amazon Ads US, 1 Oct to 26 Dec 2026",
+    figure: { value: "3.46", label: "ROAS across the account" },
+    facts: [
+      { value: "$9,339", label: "Ad sales" },
+      { value: "$2,698", label: "Ad spend" },
+      { value: "272", label: "Purchases" },
+      { value: "$0.33", label: "Average cost per click" },
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        body: [
+          "With 42 portfolios sharing under $2,700, most products get a few dollars a week. Waste hides easily, because no single campaign looks big enough to worry about.",
+        ],
+      },
+      {
+        heading: "How I read it",
+        body: [
+          "Clicks were cheap at $0.33 and ads were relevant enough for a 0.94% click rate. About 3.3% of clicks became purchases, so each purchase cost $9.92 in ads and brought in about $34.",
+          "Traffic was not the limit. Conversion was, which makes the product page the first place to work and bids the second.",
+        ],
+      },
+      {
+        heading: "What it means for the plan",
+        body: [
+          "Group the portfolios by result: proven sellers get their own budget, products with clicks and no orders get a listing check, and the rest share a small test budget. At this cost per click, moving conversion from 3.3% to 4.5% would bring ACoS from 28.9% to about 21%.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/work/us-ads-42-portfolios.webp", w: 1555, h: 544,
+        alt: "Amazon Ads US portfolio totals, 1 October to 26 December 2026: $2,698.42 cost, $9,338.70 sales, ROAS 3.46, ACoS 28.90%",
+        caption: "42 portfolios: $9,338.70 in ad sales at 28.90% ACoS",
+        detail: "Blue bars are daily impressions and the orange line is daily ROAS. Impressions fell from mid-November, while several of the best ROAS days came after that point.",
+      },
+    ],
+  },
+  {
+    slug: "uk-seller-feedback",
+    title: "Seven buyer ratings, all five stars",
+    summary:
+      "Seller feedback on a UK account from March to September 2026. Buyers mention quality, fast delivery and an accurate listing.",
+    area: "Operations",
+    context: "Amazon UK, lifetime seller feedback",
+    figure: { value: "5 / 5", label: "lifetime seller rating" },
+    facts: [
+      { value: "7", label: "Ratings received" },
+      { value: "100%", label: "Five-star ratings" },
+      { value: "0", label: "Negative or neutral ratings" },
+    ],
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "Seller feedback is about the seller, not the product. It feeds the order defect rate, one of the measures Amazon uses to judge account health, so on a small account even one bad rating stands out.",
+        ],
+      },
+      {
+        heading: "What buyers talk about",
+        body: [
+          "The comments return to the same points: the item matched its description, arrived quickly and felt well made. Each one traces back to work done before the sale, in sourcing, listing accuracy and stock kept close to the buyer.",
+        ],
+      },
+      {
+        heading: "How I protect it",
+        body: [
+          "I keep listing claims to what the product really does, answer buyer messages quickly, and treat any complaint as a fault to trace, not a comment to argue with.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/work/uk-seller-feedback.webp", w: 1735, h: 925,
+        alt: "Amazon Feedback Manager showing 5 out of 5 from 7 ratings, with order numbers hidden",
+        caption: "Feedback Manager: 5 out of 5 from 7 lifetime ratings",
+        detail: "Comments are shown as buyers wrote them. Order numbers and product mentions are hidden for privacy.",
+      },
+    ],
+    note: "Seven ratings is a small sample. It shows a clean start, not a long record.",
   },
   {
     slug: "search-term-triage",

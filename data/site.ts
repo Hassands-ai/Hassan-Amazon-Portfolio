@@ -13,7 +13,7 @@ export const site = {
 export const stats = [
   { value: "50+", label: "brands worked with" },
   { value: "5 years", label: "in marketplace e-commerce" },
-  { value: "$483K", label: "ad sales in one account, 2026" },
+  { value: "$1.47M", label: "sales in one US account, 2026" },
   { value: "5", label: "marketplaces, hands-on" },
 ];
 

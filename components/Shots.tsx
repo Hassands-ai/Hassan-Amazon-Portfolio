@@ -16,7 +16,7 @@ export default function Shots({ images }: { images: CaseStudy["images"] }) {
             <Image src={img.src} width={img.w} height={img.h} alt={img.alt} sizes="(max-width: 1248px) 94vw, 1200px" />
             <span className="zoom"><Maximize2 size={16} /> Enlarge</span>
           </button>
-          <figcaption>{img.caption}</figcaption>
+          <figcaption><b>{img.caption}</b>{img.detail && <span>{img.detail}</span>}</figcaption>
         </figure>
       ))}
       <dialog ref={box} className="light" aria-label={now.caption} onClick={(e) => { if (!(e.target instanceof HTMLImageElement)) box.current?.close(); }}>

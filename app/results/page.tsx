@@ -7,6 +7,10 @@ import { cases } from "@/data/all";
 export const metadata: Metadata = { title: "Results", description: "Amazon Ads, TACoS and inventory results with the evidence behind each number." };
 
 const tiles = [
+  ["+85%", "sales growth on a USA account, to $1.47M", "usa-account-1-47m"],
+  ["6.45", "ROAS on a titanium cutting board in December", "titanium-cutting-board-ppc"],
+  ["4.23", "ROAS across two products on Amazon UK", "uk-ppc-two-products"],
+  ["13.3%", "conversion rate on a new UK account", "uk-launch-six-months"],
   ["7.72%", "TACoS over six months, with 79% of sales organic", "acos-vs-tacos"],
   ["70%", "of reviewed ad spend traced to searches with no orders", "search-term-triage"],
   ["759", "units of aged stock found across 12 SKUs", "aged-inventory"],

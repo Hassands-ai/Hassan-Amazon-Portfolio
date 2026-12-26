@@ -354,7 +354,9 @@ html[data-theme="dark"] .marq { background: #162332; }
 html[data-theme="dark"] .shots button { background: #243952; }
 .shots img { width: 100%; border-radius: 16px; }
 .shots .zoom { position: absolute; right: 26px; bottom: 26px; background: #0c1622; color: #fff; padding: 9px 16px; border-radius: 999px; font-weight: 650; font-size: 0.95rem; display: flex; gap: 8px; align-items: center; }
-.shots figcaption { margin-top: 12px; color: var(--muted); text-align: center; }
+.shots figcaption { margin: 16px auto 0; max-width: 72ch; color: var(--muted); text-align: center; }
+.shots figcaption b { display: block; color: var(--ink); font-size: 1.15rem; font-weight: 700; }
+.shots figcaption span { display: block; margin-top: 6px; }
 dialog.light { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: rgba(5, 9, 22, 0.94); }
 dialog.light[open] { animation: fade 0.25s; }
 @keyframes fade { from { opacity: 0; } }
