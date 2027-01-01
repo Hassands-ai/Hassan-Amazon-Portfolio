@@ -1,4 +1,5 @@
 import { Download, GraduationCap } from "lucide-react";
+import { RingSide } from "@/components/Sides";
 import type { Metadata } from "next";
 import Career from "@/components/Career";
 import { Cta, Head, order, PageHero } from "@/components/ui";
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Experience", description: "Five year
 export default function Experience() {
   return (
     <>
-      <PageHero title={<>5 years of <span className="grad">marketplace experience.</span></>} text="From wholesale buying to listings, to PPC, to leading a team. I currently manage 15+ accounts across the USA, UK, Europe, UAE and Saudi Arabia.">
+      <PageHero side={<RingSide />} title={<>5 years of <span className="grad">marketplace experience.</span></>} text="From wholesale buying to listings, to PPC, to leading a team. I currently manage 15+ accounts across the USA, UK, Europe, UAE and Saudi Arabia.">
         <a href={site.cv} download className="btn btn-main"><Download size={19} /> Download CV</a>
       </PageHero>
       <section className="sec alt">
@@ -26,7 +27,7 @@ export default function Experience() {
           </div>
         </div>
       </section>
-      <Cta />
+      <Cta title="Hiring, or need a freelancer?" text="I’m open to remote roles and client projects. Tell me what you need handled." />
     </>
   );
 }

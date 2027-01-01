@@ -1,4 +1,5 @@
 import { Lightbulb, Rocket, Search, Wrench } from "lucide-react";
+import { OtherSide } from "@/components/Sides";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Cta, Head, order, PageHero } from "@/components/ui";
@@ -24,7 +25,7 @@ export default async function MarketplacePage({ params }: Props) {
   if (!m) notFound();
   return (
     <>
-      <PageHero back={{ href: "/marketplaces", label: "All marketplaces" }} title={<><span className="grad">{m.name}.</span> {m.headline}</>} text={m.summary}>
+      <PageHero side={<OtherSide slug={m.slug} />} back={{ href: "/marketplaces", label: "All marketplaces" }} title={<><span className="grad">{m.name}.</span> {m.headline}</>} text={m.summary}>
         <span className="tag hands">Hands-on</span>
         <span className="tag">{m.basisNote}</span>
       </PageHero>
@@ -57,7 +58,7 @@ export default async function MarketplacePage({ params }: Props) {
           {m.sources && <p className="src muted" style={{ marginTop: 32 }}>Platform rules checked in December 2026: {m.sources.map((s, i) => <span key={s.href}>{i > 0 && ", "}<a href={s.href}>{s.label}</a></span>)}. They can change.</p>}
         </div>
       </section>
-      <Cta />
+      <Cta title="Want this plan for your product?" text="Send me the link and I’ll tell you what I would change on this marketplace first." />
     </>
   );
 }

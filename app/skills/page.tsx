@@ -1,4 +1,5 @@
 import { BarChart3, Boxes, FileText, Languages, Megaphone, Search, Store, Wrench } from "lucide-react";
+import { CodeSide } from "@/components/Sides";
 import type { Metadata } from "next";
 import { Cta, order, PageHero } from "@/components/ui";
 
@@ -18,7 +19,7 @@ const groups = [
 export default function Skills() {
   return (
     <>
-      <PageHero title={<>Marketplace skills <span className="grad">with a data edge.</span></>} text="What I use to run ads, fix listings, plan stock and explain the numbers." />
+      <PageHero side={<CodeSide />} title={<>Marketplace skills <span className="grad">with a data edge.</span></>} text="What I use to run ads, fix listings, plan stock and explain the numbers." />
       <section className="sec alt">
         <div className="wrap g3">
           {groups.map(({ icon: Icon, ...g }, i) => (
@@ -26,7 +27,7 @@ export default function Skills() {
           ))}
         </div>
       </section>
-      <Cta />
+      <Cta title="Need one of these skills?" text="Tell me the task. It can be a single job or the whole account." />
     </>
   );
 }

@@ -30,9 +30,7 @@ export const principles = [
 ];
 
 export const faqs = [
-  { q: "Private label, white label or micro private label: which one suits me?", a: "It depends on your budget and how different the product needs to be. White label is quickest, because you brand something the factory already makes. Micro private label starts with a small order to test demand. Full private label costs more and gives you a product that is hard to copy. I can compare all three for your product idea." },
   { q: "Can you build a private label brand from zero?", a: "Yes. I can take it from product hunting and supplier sourcing to the listing, launch and PPC. If you already have a product, we start at the stage you are in." },
-  { q: "Which marketplaces do you work on?", a: "Amazon is my main channel. I also work hands-on with Walmart, eBay, Noon, Shopify, TikTok Shop and Temu. I currently manage 15+ accounts across the USA, UK, Europe, UAE and Saudi Arabia." },
   { q: "How do we start?", a: "Send me a product or store link on WhatsApp or through the contact form, with one sentence about the problem. I will look at it and tell you what I would check first." },
   { q: "Do you need my Amazon password?", a: "No. You invite me as a user in Seller Central and choose what I can see and change. You can remove that access whenever you like." },
   { q: "How do you decide if ads are working?", a: "I compare ACoS with the break-even point of each product, and look at TACoS to see what ads cost against total sales. A single ACoS target for a whole account hides good and bad products." },

@@ -1,22 +1,18 @@
-import { ArrowRight, Download, MessageCircle, Plus, ShieldCheck } from "lucide-react";
+import { ArrowRight, Download, MessageCircle, Plus } from "lucide-react";
 import Link from "next/link";
 import Career from "@/components/Career";
 import ContactForm from "@/components/ContactForm";
 import Deck from "@/components/Deck";
 import Decisions from "@/components/Decisions";
-import Fix from "@/components/Fix";
-import Growth from "@/components/Growth";
 import MarketplaceGrid from "@/components/MarketplaceGrid";
 import Terrain from "@/components/Terrain";
 import Trust from "@/components/Trust";
 import { Aura, Figure, Head, order, Stack, Ticks } from "@/components/ui";
 import { cases } from "@/data/all";
-import { faqs, steps } from "@/data/content";
+import { faqs } from "@/data/content";
 import { markets, site, stats, wa } from "@/data/site";
 
 const strip = ["Helium 10", "Alibaba", "1688", "Amazon Ads", "Seller Central", "Jungle Scout", "Keepa", "SellerAmp", "Brand Analytics", "Power BI", "Python", "Pandas", "Google Sheets"];
-
-const flow = ["Search term report", "Cleaned in Python", "Scale, watch or cut", "New bids and negatives", "Weekly report to you"];
 
 const top = [
   { slug: "usa-account-1-47m", skill: "USA account", value: "$1.47M", label: "sales in 2026, up 85%" },
@@ -54,7 +50,6 @@ export default function Home() {
             </h1>
             <p className="lead rise" style={order(4)}>
               Product hunting, Alibaba and 1688 sourcing, listings and PPC, with a master’s in Data Science behind the decisions.
-              I currently manage 15+ accounts in five markets.
             </p>
             <ul className="markets rise" style={order(4)} aria-label="Markets I manage accounts in">{markets.map((m) => <li key={m}>{m}</li>)}</ul>
             <div className="acts rise" style={order(5)}>
@@ -65,10 +60,6 @@ export default function Home() {
           </div>
           <div className="rise" style={order(4)}>
             <Deck />
-            <ul className="hero-proof">
-              <li><span className="stars" aria-hidden="true">★★★★★</span><b>4.8 / 5</b> from 954 buyers on a USA account I manage</li>
-              <li><ShieldCheck size={22} /><b>0.26%</b> order defect rate on a UK account</li>
-            </ul>
           </div>
         </div>
         <div className="wrap stats">
@@ -94,14 +85,7 @@ export default function Home() {
 
       <Trust />
 
-      <section className="sec alt">
-        <div className="wrap">
-          <Head title="What is holding your sales back?" text="Pick the closest one. You will see where I would start." />
-          <Fix />
-        </div>
-      </section>
-
-      <section className="sec lv-research" data-level="research">
+      <section className="sec alt lv-research" data-level="research">
         <div className="wrap">
           <Head title="Everything a private label needs, from one person" text="I find the product, find the gap, improve it and source it. Then I sell it." />
           <ol className="craft">
@@ -122,23 +106,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec night lv-advertising" data-level="advertising">
-        <Aura />
-        <div className="wrap">
-          <Head title="How one account grew to $1.47M" text="Amazon USA in 2026, and the routine I follow every week." />
-          <Growth />
-          <ol className="flow" data-r="">
-            {flow.map((f, i) => <li key={f} style={order(i)}><b>{i + 1}</b><span>{f}</span></li>)}
-          </ol>
-          <div className="acts" style={{ marginTop: 36, position: "relative" }}>
-            <Link href="/case-studies/usa-account-1-47m" className="btn btn-white">See the screenshots <ArrowRight className="go" size={19} /></Link>
-          </div>
-        </div>
-      </section>
-
       <section className="sec">
         <div className="wrap">
-          <Head title="How I make a decision" text="Six questions from real accounts, and what the numbers said." />
+          <Head title="How I make a decision" text="Five questions from real accounts, and what the numbers said." />
           <div data-r=""><Decisions /></div>
         </div>
       </section>
@@ -149,7 +119,7 @@ export default function Home() {
             <Head title="Five years inside the industry" text="Buying stock, writing listings, running ads and leading a team. Select a role to see what I handled." />
             <Link href="/about" className="btn btn-soft">More about me <ArrowRight className="go" size={19} /></Link>
           </div>
-          <Career />
+          <Career short />
         </div>
       </section>
 
@@ -157,17 +127,6 @@ export default function Home() {
         <div className="wrap">
           <Head title="Where I can sell your product" text="I have worked hands-on with all seven. Open one to see what I change there." />
           <MarketplaceGrid />
-        </div>
-      </section>
-
-      <section className="sec alt lv-data" data-level="data">
-        <div className="wrap">
-          <Head title="What working with me is like" />
-          <ol className="steps">
-            {steps.map(({ icon: Icon, ...s }, i) => (
-              <li className="card tilt" key={s.name} data-r="" style={order(i)}><span className="n" aria-hidden="true">{i + 1}</span><span className={`ico ${s.tone}`}><Icon size={24} /></span><h3>{s.name}</h3><p>{s.text}</p></li>
-            ))}
-          </ol>
         </div>
       </section>
 

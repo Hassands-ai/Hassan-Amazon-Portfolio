@@ -1,3 +1,4 @@
+import { LoopSide } from "@/components/Sides";
 import type { Metadata } from "next";
 import SearchTermSheet from "@/components/SearchTermSheet";
 import { Cta, Head, PageHero, Ticks } from "@/components/ui";
@@ -15,7 +16,7 @@ const detail = [
 export default function Process() {
   return (
     <>
-      <PageHero title={<>A clear process, <span className="grad">from audit to growth.</span></>} text="You always know what is being changed, why, and how we will judge it." />
+      <PageHero side={<LoopSide />} title={<>A clear process, <span className="grad">from audit to growth.</span></>} text="You always know what is being changed, why, and how we will judge it." />
       <section className="sec alt">
         <div className="wrap" style={{ maxWidth: 960 }}>
           <Head title="Four steps, repeated" />
@@ -32,7 +33,7 @@ export default function Process() {
           <div data-r="right"><SearchTermSheet /></div>
         </div>
       </section>
-      <Cta />
+      <Cta title="Ready for step one?" text="The audit starts with a link. Send yours and I’ll tell you what I would look at first." />
     </>
   );
 }

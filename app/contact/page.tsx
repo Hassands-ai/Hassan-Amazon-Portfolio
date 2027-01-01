@@ -1,4 +1,5 @@
 import { Link2, Mail, MessageCircle } from "lucide-react";
+import { NextSide } from "@/components/Sides";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { order, PageHero } from "@/components/ui";
@@ -15,7 +16,7 @@ const ways = [
 export default function Contact() {
   return (
     <>
-      <PageHero title={<>Tell me <span className="grad">what you sell.</span></>} text="A product link and one sentence about the problem is enough to start. I read every message myself." />
+      <PageHero side={<NextSide />} title={<>Tell me <span className="grad">what you sell.</span></>} text="A product link and one sentence about the problem is enough to start. I read every message myself." />
       <section className="sec alt">
         <div className="wrap split flip" style={{ alignItems: "start" }}>
           <div className="panel" data-r="left"><ContactForm /></div>

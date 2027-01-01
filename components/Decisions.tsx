@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Boxes, Brain, FileText, Megaphone, Search, TrendingUp } from "lucide-react";
+import { ArrowRight, Boxes, Brain, FileText, Megaphone, Search } from "lucide-react";
 import Link from "next/link";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 
@@ -76,14 +76,12 @@ const tabs: { icon: typeof Search; level: string; name: string; ask: string; ans
     scene: <Versus a="Titanium cutting board" b="Burger press" rows={[["Average price", 40, "$40", 16, "$16"], ["Average revenue", 81423, "$81,423", 48823, "$48,823"], ["Monthly searches", 69824, "69,824", 37579, "37,579"]]} /> },
   { icon: FileText, level: "listings", name: "Listings and keywords", ask: "Which searches belong in this listing?", answer: "The biggest keyword was the wrong one.", act: "“Kids books” could mean anything. Specific searches bring the parent who wants this book.", href: "keyword-map-puzzle-book", scene: <Placed /> },
   { icon: Megaphone, level: "advertising", name: "Amazon PPC", ask: "Where is the ad money going?", answer: "13 of 33 search terms took 70% of the spend and sold nothing.", act: "Those 13 go to negatives. The 19 that sold get targets of their own.", href: "search-term-triage", scene: <Sorted /> },
-  { icon: TrendingUp, level: "scale", name: "Scaling", ask: "Is the account growing, or just busier?", answer: "Growing. Sales per day beat 2025 in every period.", act: "Units rose 27% and sales rose 85%, so most of the growth came from the value of each unit.", href: "usa-account-1-47m",
-    scene: <Versus a="2026, sales per day" b="2025" rows={[["January to August", 3190, "$3,190", 1806, "$1,806"], ["September", 5158, "$5,158", 1338, "$1,338"], ["October to 16 December", 7043, "$7,043", 4107, "$4,107"]]} /> },
   { icon: Boxes, level: "operations", name: "Stock and FBA", ask: "Which stock is quietly costing money?", answer: "759 of 879 units were over 180 days old.", act: "Most sat in one age band, early enough to clear with a price cut before it aged further.", href: "aged-inventory", scene: <Ages /> },
   { icon: Brain, level: "data", name: "Data science", ask: "Are cheaper clicks better clicks?", answer: "No. The $0.70 clicks cost twice as much per sale.", act: "Splitting one campaign by date showed it. December clicks cost more and led to a purchase far more often.", href: "titanium-cutting-board-ppc",
     scene: <Versus a="1 to 23 December" b="Other days" rows={[["Cost per click", 1.49, "$1.49", 0.7, "$0.70"], ["Clicks that became purchases", 18.4, "18.4%", 4.2, "4.2%"], ["Ad cost per purchase", 8.1, "$8.10", 16.46, "$16.46"]]} /> },
 ];
 
-/** Six real decisions, each drawn from the numbers in its case study. */
+/** Five real decisions, each drawn from the numbers in its case study. */
 export default function Decisions() {
   const [on, setOn] = useState(2);
   const [seen, setSeen] = useState(false);

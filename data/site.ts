@@ -17,8 +17,8 @@ export const wa = (text = "Hi Hassan, I found your portfolio. Here is my product
 export const stats = [
   { value: "15+", label: "accounts I manage right now" },
   { value: "5 years", label: "in marketplace e-commerce" },
-  { value: "$1.47M", label: "sales in one US account, 2026" },
   { value: "50+", label: "brands worked with" },
+  { value: "7", label: "marketplaces, hands-on" },
 ];
 
 export const markets = ["USA", "United Kingdom", "Europe", "UAE", "Saudi Arabia"];

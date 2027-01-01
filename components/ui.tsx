@@ -68,27 +68,9 @@ export function PageHero({
             </div>
           )}
         </div>
-        <div className="phero-side rise" style={order(2)}>{side ?? <ProofCard />}</div>
+        {side && <div className="phero-side rise" style={order(2)}>{side}</div>}
       </div>
     </section>
-  );
-}
-
-const proof = [
-  ["$1.47M", "sales in one USA account, 2026", "usa-account-1-47m", "advertising"],
-  ["16.92%", "ACoS on $483K of ad sales", "amazon-ads-483k", "listings"],
-  ["4.8 / 5", "seller rating from 954 US buyers", "seller-feedback", "research"],
-  ["0.26%", "order defect rate, limit 1%", "account-health", "operations"],
-];
-
-/** Four real results beside every page title, each linked to its screenshot. */
-function ProofCard() {
-  return (
-    <ul className="proofs">
-      {proof.map(([v, l, s, lv]) => (
-        <li key={s} className={`lv-${lv}`}><Link href={`/case-studies/${s}`}><b className="num">{v}</b><span>{l}</span><ArrowRight size={18} /></Link></li>
-      ))}
-    </ul>
   );
 }
 

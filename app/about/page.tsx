@@ -1,4 +1,5 @@
 import { ArrowRight, Brain, Calculator, LineChart, PackageCheck, Users } from "lucide-react";
+import { ProofSide } from "@/components/Sides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Badge from "@/components/Badge";
@@ -18,7 +19,7 @@ const story = [
 export default function About() {
   return (
     <>
-      <PageHero title={<>Amazon expertise, <span className="grad">strengthened by data.</span></>} text="I’m Hassan Iqbal. I help sellers build private label brands, from the first product idea to ads that pay, and I use data science to make the decisions.">
+      <PageHero side={<ProofSide />} title={<>Amazon expertise, <span className="grad">strengthened by data.</span></>} text="I’m Hassan Iqbal. I help sellers build private label brands, from the first product idea to ads that pay, and I use data science to make the decisions.">
         <Link href="/services" className="btn btn-main">Explore services <ArrowRight className="go" size={19} /></Link>
         <Link href="/contact" className="btn btn-soft">Start a conversation</Link>
       </PageHero>
@@ -58,7 +59,7 @@ export default function About() {
           </ol>
         </div>
       </section>
-      <Cta />
+      <Cta title="Let’s talk about your brand" text="Tell me where it is today and where you want it to be. I’ll tell you what I would do first." />
     </>
   );
 }

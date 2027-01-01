@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const cards = [
-  { src: "us-account-2026", w: 1100, h: 630, name: "USA account, $1.47M" },
-  { src: "uk-store-q4", w: 1596, h: 626, name: "UK store, £82,887" },
-  { src: "ads-console-2026", w: 1740, h: 904, name: "Amazon Ads, $483K" },
-  { src: "account-health", w: 1840, h: 920, name: "Account health" },
+  { src: "titanium-ppc-december", w: 1605, h: 590, name: "Titanium board, 6.45 ROAS" },
+  { src: "research-titanium", w: 1672, h: 941, name: "Product research" },
+  { src: "uk-ppc-portfolios", w: 1595, h: 601, name: "UK ads, 4.23 ROAS" },
+  { src: "keyword-research", w: 1625, h: 968, name: "Keyword research" },
 ];
 
 /** A stack of Hassan's real screens that deals the next one to the front. */

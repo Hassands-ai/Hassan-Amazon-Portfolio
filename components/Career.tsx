@@ -14,7 +14,7 @@ const spans = [
 const roles = jobs.map((j, i) => ({ ...j, ...spans[i] })).reverse();
 
 /** Five years on one time line. Pick a role to see what it covered. */
-export default function Career() {
+export default function Career({ short }: { short?: boolean }) {
   const [on, setOn] = useState(roles.length - 1);
   const r = roles[on];
   return (
@@ -42,10 +42,12 @@ export default function Career() {
           <ul className="role-skills">{r.skills.map((s) => <li key={s}>{s}</li>)}</ul>
         </div>
       </div>
-      <div className="reach">
+      <div className={short ? "reach one" : "reach"}>
         <div data-r=""><h3>Product categories</h3><ul>{industries.map((x) => <li key={x}>{x}</li>)}</ul></div>
+        {!short && <>
         <div data-r=""><h3>Marketplaces</h3><ul>{["Amazon", "Walmart", "eBay", "Noon", "Shopify", "TikTok Shop", "Temu"].map((x) => <li key={x}>{x}</li>)}</ul></div>
         <div data-r=""><h3>Countries and regions</h3><ul>{markets.map((x) => <li key={x}>{x}</li>)}</ul></div>
+        </>}
       </div>
     </div>
   );
