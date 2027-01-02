@@ -22,7 +22,7 @@ export default function SalesChart() {
       </defs>
       {[0, 2000, 4000, 6000, 8000].map((v) => (
         <g key={v}>
-          <path d={`M52 ${y(v)}H600`} stroke="#fff" strokeOpacity=".1" />
+          <path d={`M52 ${y(v)}H600`} stroke="currentColor" strokeOpacity=".14" />
           <text className="y" x="42" y={y(v) + 5} textAnchor="end">{v ? `$${v / 1000}K` : "0"}</text>
         </g>
       ))}
@@ -32,7 +32,7 @@ export default function SalesChart() {
       {labels.map((l, i) => (
         <g key={l}>
           <circle className="late" cx={x(i)} cy={y(before[i])} r="5" fill="#9fb4c9" />
-          <circle className="late" cx={x(i)} cy={y(now[i])} r="7" fill="#fff" />
+          <circle className="late" cx={x(i)} cy={y(now[i])} r="7" fill="currentColor" />
           <text className="val late" x={x(i)} y={y(now[i]) - 17} textAnchor="middle">{usd(now[i])}</text>
           <text className="late" x={x(i)} y={y(before[i]) + 24} textAnchor="middle">{usd(before[i])}</text>
           <text x={x(i)} y="300" textAnchor="middle">{l}</text>

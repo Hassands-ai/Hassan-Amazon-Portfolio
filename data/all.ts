@@ -8,3 +8,7 @@ export const cases: Case[] = studies.map((c) => ({
   kind: c.area === "Data" ? "Concept" : "Freelance project",
   channel: c.area === "Data" ? "AI and data" : "Amazon",
 }));
+
+/** Screens from the case studies by file name, for the walls on other pages. */
+export const screens = (...names: string[]) =>
+  names.map((n) => studies.flatMap((c) => c.images).find((i) => i.src === `/work/${n}.webp`)!);

@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Badge from "@/components/Badge";
 import { Cta, Head, order, PageHero } from "@/components/ui";
+import Shots from "@/components/Shots";
+import { screens } from "@/data/all";
 import { principles } from "@/data/content";
 
 export const metadata: Metadata = { title: "About", description: "Hassan Iqbal: five years in marketplace e-commerce, with degrees in Mathematics and Data Science." };
@@ -57,6 +59,12 @@ export default function About() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+      <section className="sec">
+        <div className="wrap">
+          <Head title="From my own desk" text="The research sheets I fill in before a product or a listing gets a yes." />
+          <Shots wall images={screens("research-titanium", "keyword-research")} />
         </div>
       </section>
       <Cta title="Let’s talk about your brand" text="Tell me where it is today and where you want it to be. I’ll tell you what I would do first." />

@@ -14,6 +14,12 @@ const ways = [
   { icon: Link2, tone: "", name: "LinkedIn", value: "hassan-iqbal-153346297", href: site.linkedin },
 ];
 
+const send = [
+  ["Your product or store link", "I can see the listing, price, reviews and rivals from the link alone."],
+  ["One number that worries you", "ACoS, falling sales, aged stock or a low conversion rate. One is enough."],
+  ["What you want next", "A launch, a cheaper ad account, a new marketplace or a second opinion."],
+];
+
 export default function Contact() {
   return (
     <>
@@ -29,6 +35,14 @@ export default function Contact() {
         </div>
       </section>
       <section className="sec">
+        <div className="wrap">
+          <Head title="What to send me" text="None of it is required. Each one makes my first answer more useful." />
+          <div className="g3">
+            {send.map(([name, text], i) => <div className="card" key={name} data-r="" style={order(i)}><h3 style={{ marginTop: 0 }}>{name}</h3><p>{text}</p></div>)}
+          </div>
+        </div>
+      </section>
+      <section className="sec alt">
         <div className="wrap">
           <Head center title="Before you message me" />
           <div className="faq">

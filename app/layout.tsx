@@ -9,7 +9,7 @@ import "./globals.css";
 
 const body = localFont({ src: "./fonts/body.woff2", weight: "100 900", variable: "--font-body" });
 const display = localFont({ src: "./fonts/display.woff2", weight: "200 800", variable: "--font-display" });
-const signature = localFont({ src: "./fonts/signature.woff2", weight: "400", variable: "--font-sign", adjustFontFallback: false });
+const signature = localFont({ src: "./fonts/signature.woff2", weight: "400", variable: "--font-sign", adjustFontFallback: false, preload: false });
 
 const description =
   "I build and grow Amazon brands. $483K in ad sales at 16.92% ACoS, 15+ accounts managed, and real screenshots behind every result.";

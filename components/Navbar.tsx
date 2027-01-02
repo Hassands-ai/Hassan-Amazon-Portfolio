@@ -3,7 +3,7 @@
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { nav, site, wa } from "@/data/site";
 
 export default function Navbar() {
@@ -16,14 +16,24 @@ export default function Navbar() {
     const apply = () => {
       el.dataset.theme = next;
     };
-    el.style.setProperty("--vx", `${e.clientX}px`);
-    el.style.setProperty("--vy", `${e.clientY}px`);
+    const r = e.currentTarget.getBoundingClientRect();
+    el.style.setProperty("--vx", `${r.left + r.width / 2}px`);
+    el.style.setProperty("--vy", `${r.top + r.height / 2}px`);
     if (document.startViewTransition) document.startViewTransition(apply);
     else apply();
     try {
       localStorage.setItem("portfolio-theme-v4", next);
     } catch {}
   }
+
+  // Keep other open tabs of the site on the same theme.
+  useEffect(() => {
+    const sync = (e: StorageEvent) => {
+      if (e.key === "portfolio-theme-v4" && e.newValue) document.documentElement.dataset.theme = e.newValue;
+    };
+    addEventListener("storage", sync);
+    return () => removeEventListener("storage", sync);
+  }, []);
 
   return (
     <header className="nav-shell">

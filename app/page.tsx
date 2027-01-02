@@ -1,10 +1,12 @@
 import { ArrowRight, BriefcaseBusiness, Download, Globe, MessageCircle, Package, Route } from "lucide-react";
 import Link from "next/link";
 import Deck from "@/components/Deck";
+import Shots from "@/components/Shots";
 import Terrain from "@/components/Terrain";
 import Trust from "@/components/Trust";
 import { Aura, Cta, Figure, Head, order, Stack } from "@/components/ui";
-import { cases } from "@/data/all";
+import { cases, screens } from "@/data/all";
+import { steps } from "@/data/content";
 import { markets, site, stats, wa } from "@/data/site";
 
 const strip = ["Helium 10", "Alibaba", "1688", "Amazon Ads", "Seller Central", "Jungle Scout", "Keepa", "SellerAmp", "Brand Analytics", "Power BI", "Python", "Pandas", "Google Sheets"];
@@ -14,6 +16,18 @@ const top = [
   { slug: "uk-store-q4", skill: "UK store" },
   { slug: "us-store-second-half", skill: "US store", value: "$46.6K", label: "in six months, daily sales up 42% in Q4" },
 ].map(({ slug, ...rest }) => ({ ...rest, item: cases.find((c) => c.slug === slug)! }));
+
+const wall = screens("titanium-ppc-full", "us-ads-42-portfolios", "uk-store-nov-dec", "us-store-q4", "search-term-report", "shipment-tracker").map((s, i) => ({
+  ...s,
+  ...[
+    { caption: "Titanium board: 4.99 ROAS in six weeks", detail: "$6,102 in ad sales from $1,223 of spend, at 20.04% ACoS." },
+    { caption: "42 ad portfolios at $0.33 a click", detail: "$9,339 in ad sales from $2,698 of spend in under three months." },
+    { caption: "UK store: £46,473 in eight weeks", detail: "3,987 units in November and December. Orange is the year before." },
+    { caption: "US store: $26,737 since October", detail: "862 units at about $32 per order item. Orange is the year before." },
+    { caption: "Search terms sorted by what they earn", detail: "Green to scale, red to cut. 13 of 33 terms had taken 70% of the spend." },
+    { caption: "Every FBA shipment tracked to the unit", detail: "This sheet caught 101 missing units. Order numbers are hidden." },
+  ][i],
+}));
 
 const doors = [
   { icon: Package, level: "research", href: "/services", name: "Build a private label", text: "Product hunting, Alibaba and 1688 sourcing, listings and launch.", go: "See services" },
@@ -70,7 +84,28 @@ export default function Home() {
         </div>
       </section>
 
-      <Trust />
+      <section className="sec">
+        <div className="wrap">
+          <div className="head-row">
+            <Head title="Straight from the accounts" text="Ads, stores, search terms and stock. Select any screen to enlarge it." />
+            <Link href="/results" className="btn btn-soft">All results <ArrowRight className="go" size={19} /></Link>
+          </div>
+          <Shots wall images={wall} />
+        </div>
+      </section>
+
+      <Trust alt />
+
+      <section className="sec">
+        <div className="wrap">
+          <Head title="How we would work together" text="The same four steps for one product or a whole store." />
+          <ol className="steps">
+            {steps.map(({ icon: Icon, ...s }, i) => (
+              <li className="card" key={s.name} data-r="" style={order(i)}><span className="n" aria-hidden="true">{i + 1}</span><span className={`ico ${s.tone}`}><Icon size={24} /></span><h3>{s.name}</h3><p>{s.text}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       <section className="sec alt">
         <div className="wrap">

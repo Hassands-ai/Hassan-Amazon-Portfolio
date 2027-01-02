@@ -10,8 +10,8 @@ const palette = Array.from({ length: 32 }, (_, i) => {
   const c = stops[k].map((v, n) => Math.round(v + (stops[k + 1][n] - v) * (t - k)));
   return `rgb(${c.join(",")})`;
 });
-const COLS = 104;
-const ROWS = 40;
+const COLS = 84;
+const ROWS = 30;
 
 export default function Terrain() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -58,8 +58,13 @@ export default function Terrain() {
       }
       g.globalAlpha = 1;
     };
+    let last = 0;
     const loop = (ms: number) => {
-      draw(ms);
+      // 30 frames a second is enough for a slow drift, and it halves the work.
+      if (ms - last > 32) {
+        last = ms;
+        draw(ms);
+      }
       if (seen) frame = requestAnimationFrame(loop);
     };
     const move = (e: PointerEvent) => { target = e.clientX / innerWidth; };

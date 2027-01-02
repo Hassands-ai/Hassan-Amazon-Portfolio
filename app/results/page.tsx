@@ -8,6 +8,13 @@ import { cases } from "@/data/all";
 
 export const metadata: Metadata = { title: "Results", description: "Amazon sales, ads, account health and inventory results with the evidence behind each number." };
 
+const ads = [
+  ["Titanium board, USA", "1 to 23 Dec", "$762", "$4,909", "6.45", "15.51%", "titanium-cutting-board-ppc"],
+  ["Large account, USA", "1 Jan to 23 Aug", "$81,739", "$483,075", "5.91", "16.92%", "amazon-ads-483k"],
+  ["Two products, UK", "Feb to Dec", "£2,375", "£10,040", "4.23", "23.65%", "uk-ppc-two-products"],
+  ["42 portfolios, USA", "1 Oct to 26 Dec", "$2,698", "$9,339", "3.46", "28.90%", "us-ads-42-portfolios"],
+];
+
 const tiles = [
   ["6.45", "ROAS on a titanium cutting board in December", "titanium-cutting-board-ppc"],
   ["4.23", "ROAS across two products on Amazon UK", "uk-ppc-two-products"],
@@ -28,7 +35,18 @@ export default function Results() {
           <Growth />
         </div>
       </section>
-      <Trust />
+      <section className="sec">
+        <div className="wrap">
+          <Head title="Ad accounts, compared" text="Spend, sales and return from each Amazon Ads screen." />
+          <div className="tablewrap" data-r="">
+            <table className="compare num">
+              <thead><tr><th scope="col">Account</th><th scope="col">Period in 2026</th><th scope="col">Ad spend</th><th scope="col">Ad sales</th><th scope="col">ROAS</th><th scope="col">ACoS</th><th scope="col">Story</th></tr></thead>
+              <tbody>{ads.map(([name, when, spend, sales, roas, acos, slug], i) => <tr key={slug}><th scope="row">{name}</th><td>{when}</td><td>{spend}</td><td>{sales}</td><td className={i === 0 ? "best" : undefined}>{roas}</td><td className={i === 0 ? "best" : undefined}>{acos}</td><td><Link href={`/case-studies/${slug}`}>Read</Link></td></tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <Trust alt />
       <section className="sec alt">
         <div className="wrap">
           <Head title="More findings" />

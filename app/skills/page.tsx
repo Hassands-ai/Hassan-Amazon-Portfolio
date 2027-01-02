@@ -1,7 +1,9 @@
 import { BarChart3, Boxes, FileText, Languages, Megaphone, Search, Store, Wrench } from "lucide-react";
+import Shots from "@/components/Shots";
+import { screens } from "@/data/all";
 import { CodeSide } from "@/components/Sides";
 import type { Metadata } from "next";
-import { Cta, order, PageHero } from "@/components/ui";
+import { Cta, Head, order, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Skills", description: "PPC, listing, operations and data skills, plus the tools behind them." };
 
@@ -25,6 +27,12 @@ export default function Skills() {
           {groups.map(({ icon: Icon, ...g }, i) => (
             <div className="card" key={g.name} data-r="" style={order(i % 3)}><span className={`ico ${g.tone}`}><Icon size={24} /></span><h3>{g.name}</h3><ul className="tags">{g.items.map((t) => <li key={t}>{t}</li>)}</ul></div>
           ))}
+        </div>
+      </section>
+      <section className="sec">
+        <div className="wrap">
+          <Head title="The same skills, in real files" text="Catalog work, variations, product research and restock planning." />
+          <Shots wall images={screens("flat-file", "live-variations", "research-burger-press", "inventory-plan")} />
         </div>
       </section>
       <Cta title="Need one of these skills?" text="Tell me the task. It can be a single job or the whole account." />

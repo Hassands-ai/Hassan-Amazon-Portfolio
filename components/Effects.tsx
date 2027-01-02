@@ -29,6 +29,8 @@ export default function Effects() {
     mo.observe(document.body, { childList: true, subtree: true });
 
     const bar = document.querySelector<HTMLElement>(".progress");
+    const stacks = document.querySelectorAll<HTMLElement>(".stack");
+    const times = document.querySelectorAll<HTMLElement>(".time");
     let queued = false;
     let pulled: HTMLElement | null | undefined = null;
     const paint = () => {
@@ -36,19 +38,7 @@ export default function Effects() {
       const h = document.documentElement;
       const max = h.scrollHeight - innerHeight;
       if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-      // The page light takes the color of the section in the middle of the screen.
-      let level = "";
-      document.querySelectorAll<HTMLElement>("[data-level]").forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4) level = getComputedStyle(el).getPropertyValue("--glow-to");
-      });
-      document.body.style.setProperty("--glow", level || "#2f6bff");
-      document.querySelectorAll<HTMLElement>(".lit").forEach((el) => {
-        const r = el.getBoundingClientRect();
-        const done = (innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.28);
-        el.querySelectorAll("span").forEach((w, i, all) => w.toggleAttribute("data-on", i / all.length < done));
-      });
-      document.querySelectorAll<HTMLElement>(".stack").forEach((st) => {
+      stacks.forEach((st) => {
         const li = [...st.children] as HTMLElement[];
         li.forEach((el, i) => {
           const next = li[i + 1];
@@ -58,7 +48,7 @@ export default function Effects() {
           el.style.setProperty("--under", cover.toFixed(3));
         });
       });
-      document.querySelectorAll<HTMLElement>(".time").forEach((t) => {
+      times.forEach((t) => {
         const r = t.getBoundingClientRect();
         const fill = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
         t.style.setProperty("--fill", String(fill));
