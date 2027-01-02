@@ -49,7 +49,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="phero">
+    <section className="phero ink">
       <Aura />
       <div className="wrap phero-grid">
         <div>

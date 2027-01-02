@@ -1,5 +1,6 @@
 import { LoopSide } from "@/components/Sides";
 import type { Metadata } from "next";
+import Decisions from "@/components/Decisions";
 import SearchTermSheet from "@/components/SearchTermSheet";
 import { Cta, Head, PageHero, Ticks } from "@/components/ui";
 import { steps } from "@/data/content";
@@ -27,7 +28,13 @@ export default function Process() {
           </ol>
         </div>
       </section>
-      <section className="sec lv-advertising" data-level="advertising">
+      <section className="sec">
+        <div className="wrap">
+          <Head title="How I make a decision" text="Five questions from real accounts, and what the numbers said." />
+          <div data-r=""><Decisions /></div>
+        </div>
+      </section>
+      <section className="sec alt lv-advertising" data-level="advertising">
         <div className="wrap try">
           <Head title="Think like me for a minute" text="Eight real rows from one of my search term reports. Cut the ones you would stop paying for, then compare with what I cut." />
           <div data-r="right"><SearchTermSheet /></div>

@@ -1,8 +1,9 @@
-import { Link2, Mail, MessageCircle } from "lucide-react";
+import { Link2, Mail, MessageCircle, Plus } from "lucide-react";
 import { NextSide } from "@/components/Sides";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
-import { order, PageHero } from "@/components/ui";
+import { Head, order, PageHero } from "@/components/ui";
+import { faqs } from "@/data/content";
 import { site, wa } from "@/data/site";
 
 export const metadata: Metadata = { title: "Contact", description: "Contact Hassan Iqbal about Amazon PPC and marketplace work by WhatsApp, email or LinkedIn." };
@@ -24,6 +25,16 @@ export default function Contact() {
             <h2 style={{ fontSize: "1.7rem", marginBottom: 8 }}>Or reach me directly</h2>
             {ways.map(({ icon: Icon, ...w }, i) => <a key={w.name} href={w.href} className="card way" data-r="right" style={order(i)}><span className={`ico ${w.tone}`}><Icon size={24} /></span><span><span className="muted">{w.name}</span><b>{w.value}</b></span></a>)}
             <p className="muted" style={{ marginTop: 10 }}>Based in Lahore, Pakistan (UTC+5). Open to remote roles and clients worldwide.</p>
+          </div>
+        </div>
+      </section>
+      <section className="sec">
+        <div className="wrap">
+          <Head center title="Before you message me" />
+          <div className="faq">
+            {faqs.map((f, i) => (
+              <details key={f.q} data-r="" style={order(i % 3)} name="faq"><summary>{f.q} <Plus size={22} /></summary><p>{f.a}</p></details>
+            ))}
           </div>
         </div>
       </section>

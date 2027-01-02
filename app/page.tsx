@@ -1,69 +1,56 @@
-import { ArrowRight, Download, MessageCircle, Plus } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Download, Globe, MessageCircle, Package, Route } from "lucide-react";
 import Link from "next/link";
-import Career from "@/components/Career";
-import ContactForm from "@/components/ContactForm";
 import Deck from "@/components/Deck";
-import Decisions from "@/components/Decisions";
-import MarketplaceGrid from "@/components/MarketplaceGrid";
 import Terrain from "@/components/Terrain";
 import Trust from "@/components/Trust";
-import { Aura, Figure, Head, order, Stack, Ticks } from "@/components/ui";
+import { Aura, Cta, Figure, Head, order, Stack } from "@/components/ui";
 import { cases } from "@/data/all";
-import { faqs } from "@/data/content";
 import { markets, site, stats, wa } from "@/data/site";
 
 const strip = ["Helium 10", "Alibaba", "1688", "Amazon Ads", "Seller Central", "Jungle Scout", "Keepa", "SellerAmp", "Brand Analytics", "Power BI", "Python", "Pandas", "Google Sheets"];
 
 const top = [
   { slug: "usa-account-1-47m", skill: "USA account", value: "$1.47M", label: "sales in 2026, up 85%" },
-  { slug: "amazon-ads-483k", skill: "Amazon PPC", value: "$483K", label: "ad sales at 16.92% ACoS" },
   { slug: "uk-store-q4", skill: "UK store" },
   { slug: "us-store-second-half", skill: "US store", value: "$46.6K", label: "in six months, daily sales up 42% in Q4" },
-  { slug: "uk-launch-six-months", skill: "New UK account" },
 ].map(({ slug, ...rest }) => ({ ...rest, item: cases.find((c) => c.slug === slug)! }));
 
-const craft = [
-  { name: "Product hunting", level: "research", text: "Every idea goes through the same scorecard, so a product is chosen on numbers and not on a feeling. Weak ideas stop here, before they cost you stock.", checks: ["Monthly search demand and trend", "Selling price and room for ads", "Revenue spread across the top ten"], get: "A clear yes or no on each idea, with the reasons." },
-  { name: "Finding the gap", level: "data", text: "Demand alone is not enough. I look for what current sellers have missed: a size, a feature, a price point or a buyer nobody is speaking to.", checks: ["New sellers winning with few reviews", "Repeated complaints in reviews", "Weak images, titles and keywords"], get: "One specific reason a shopper would pick your product." },
-  { name: "Product development", level: "listings", text: "The gap becomes a better product. I turn buyer complaints into a written brief the factory can follow, then test the sample against it.", checks: ["Material, size and finish", "Packaging and what is in the box", "Compliance for the country of sale"], get: "A specification sheet and an approved sample." },
-  { name: "Sourcing on Alibaba and 1688", level: "operations", text: "1688 shows prices inside China, and Alibaba suppliers are set up for export. I use both, then compare factories on the full cost of reaching the warehouse.", checks: ["Supplier history and certificates", "Minimum order and lead time", "Landed cost with freight and duty"], get: "A supplier shortlist and a landed cost sheet." },
-];
-
-const models = [
-  { name: "Private label", level: "research", fit: "You want a brand that is hard to copy", text: "Your own product, improved from the reviews of its rivals, made to your specification." },
-  { name: "White label", level: "listings", fit: "You want to be live quickly", text: "A product the factory already makes, sold under your brand with your packaging and listing." },
-  { name: "Micro private label", level: "advertising", fit: "You want to test before you commit", text: "A small first order with light branding. Real sales decide whether it earns a bigger one." },
+const doors = [
+  { icon: Package, level: "research", href: "/services", name: "Build a private label", text: "Product hunting, Alibaba and 1688 sourcing, listings and launch.", go: "See services" },
+  { icon: Route, level: "advertising", href: "/process", name: "See how I decide", text: "Five real decisions, and what the numbers said each time.", go: "See my process" },
+  { icon: Globe, level: "listings", href: "/marketplaces", name: "Sell on more platforms", text: "Walmart, eBay, Noon, Shopify, TikTok Shop and Temu.", go: "See marketplaces" },
+  { icon: BriefcaseBusiness, level: "data", href: "/experience", name: "Check my background", text: "Five years from wholesale buying to leading a PPC team.", go: "See experience" },
 ];
 
 export default function Home() {
   return (
     <>
-      <section className="me">
+      <section className="me ink">
         <Aura />
         <Terrain />
         <div className="wrap me-grid">
           <div>
             <p className="pill rise"><span className="dot" /> Available for freelance work</p>
             <h1>
-              <span className="hello rise" style={order(1)}>Hi, I’m Hassan Iqbal.</span>
+              <span className="hello rise" style={order(1)}>Hassan Iqbal</span>
               <span className="offer rise" style={order(2)}>I build and grow Amazon brands that sell.</span>
             </h1>
-            <p className="lead rise" style={order(4)}>
-              Product hunting, Alibaba and 1688 sourcing, listings and PPC, with a master’s in Data Science behind the decisions.
+            <p className="lead rise" style={order(3)}>
+              Product hunting, sourcing, listings and PPC, with a master’s in Data Science behind every decision.
             </p>
-            <ul className="markets rise" style={order(4)} aria-label="Markets I manage accounts in">{markets.map((m) => <li key={m}>{m}</li>)}</ul>
-            <div className="acts rise" style={order(5)}>
+            <div className="acts rise" style={order(4)}>
               <a href={wa()} className="btn btn-main"><MessageCircle size={19} /> Send me your product link</a>
               <a href="#sales" className="btn btn-soft">See my results</a>
               <a href={site.cv} download className="more cv-link"><Download size={18} /> CV</a>
             </div>
           </div>
-          <div className="rise" style={order(4)}>
-            <Deck />
-          </div>
+          <div className="rise" style={order(3)}><Deck /></div>
         </div>
-        <div className="wrap stats">
-          {stats.map((s, i) => <div key={s.label} data-r="" style={order(i)}><Figure value={s.value} label={s.label} /></div>)}
+        <div className="wrap">
+          <div className="facts-row">
+            {stats.map((s, i) => <div key={s.label} data-r="" style={order(i)}><Figure value={s.value} label={s.label} /></div>)}
+          </div>
+          <p className="where">{markets.join("  /  ")}</p>
         </div>
       </section>
 
@@ -76,7 +63,7 @@ export default function Home() {
       <section className="sec alt" id="sales">
         <div className="wrap">
           <div className="head-row">
-            <Head title="Sales I can show you" text="Five results, each with the Amazon screen behind it." />
+            <Head title="Stores I have grown and run" text="Each panel opens the full story and its Amazon screens." />
             <Link href="/case-studies" className="btn btn-soft">All {cases.length} case studies <ArrowRight className="go" size={19} /></Link>
           </div>
           <Stack items={top} />
@@ -85,71 +72,20 @@ export default function Home() {
 
       <Trust />
 
-      <section className="sec alt lv-research" data-level="research">
-        <div className="wrap">
-          <Head title="Everything a private label needs, from one person" text="I find the product, find the gap, improve it and source it. Then I sell it." />
-          <ol className="craft">
-            {craft.map((c, i) => (
-              <li key={c.name} className={`lv-${c.level}`} data-r="">
-                <span className="craft-n num" aria-hidden="true">{i + 1}</span>
-                <div><h3>{c.name}</h3><p className="muted">{c.text}</p></div>
-                <div><h4>What I check</h4><Ticks items={c.checks} /></div>
-                <div className="craft-get"><h4>What you get</h4><p>{c.get}</p></div>
-              </li>
-            ))}
-          </ol>
-          <div className="models">
-            {models.map((m, i) => (
-              <div key={m.name} className={`lv-${m.level}`} data-r="" style={order(i)}><h3>{m.name}</h3><p className="fit">{m.fit}</p><p className="muted">{m.text}</p></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap">
-          <Head title="How I make a decision" text="Five questions from real accounts, and what the numbers said." />
-          <div data-r=""><Decisions /></div>
-        </div>
-      </section>
-
       <section className="sec alt">
         <div className="wrap">
-          <div className="head-row">
-            <Head title="Five years inside the industry" text="Buying stock, writing listings, running ads and leading a team. Select a role to see what I handled." />
-            <Link href="/about" className="btn btn-soft">More about me <ArrowRight className="go" size={19} /></Link>
-          </div>
-          <Career short />
-        </div>
-      </section>
-
-      <section className="sec lv-listings" data-level="listings">
-        <div className="wrap">
-          <Head title="Where I can sell your product" text="I have worked hands-on with all seven. Open one to see what I change there." />
-          <MarketplaceGrid />
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap">
-          <Head center title="Before you message me" />
-          <div className="faq">
-            {faqs.map((f, i) => (
-              <details key={f.q} data-r="" style={order(i % 3)} name="faq"><summary>{f.q} <Plus size={22} /></summary><p>{f.a}</p></details>
+          <Head title="Where would you like to go next?" />
+          <div className="doors">
+            {doors.map(({ icon: Icon, ...d }, i) => (
+              <Link key={d.href} href={d.href} className={`lv-${d.level}`} data-r="" style={order(i)}>
+                <Icon size={30} strokeWidth={1.7} /><h3>{d.name}</h3><p>{d.text}</p><span className="more">{d.go} <ArrowRight size={18} /></span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec alt">
-        <div className="wrap split flip" style={{ alignItems: "center" }}>
-          <div>
-            <Head title="Tell me what you sell" text="A product link and one sentence about the problem is enough. I read every message myself." />
-            <p className="sign big-sign" aria-hidden="true">Hassan Iqbal</p>
-          </div>
-          <div className="panel" data-r="right"><ContactForm /></div>
-        </div>
-      </section>
+      <Cta />
     </>
   );
 }

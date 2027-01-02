@@ -3,6 +3,7 @@ import { RoadSide } from "@/components/Sides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cta, Head, order, PageHero, Ticks } from "@/components/ui";
+import Build from "@/components/Build";
 import Fix from "@/components/Fix";
 import { wa } from "@/data/site";
 import { services } from "@/data/content";
@@ -34,6 +35,7 @@ export default function Services() {
           </div>
         </div>
       </section>
+      <Build />
       <Cta title="Not sure which service you need?" text="Send me the product. I’ll tell you which one would help most, even if it is only one task." />
     </>
   );

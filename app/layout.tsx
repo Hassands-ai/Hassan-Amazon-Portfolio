@@ -12,7 +12,7 @@ const display = localFont({ src: "./fonts/display.woff2", weight: "200 800", var
 const signature = localFont({ src: "./fonts/signature.woff2", weight: "400", variable: "--font-sign", adjustFontFallback: false });
 
 const description =
-  "Amazon private label specialist: product hunting, sourcing, listings, PPC and data science. 15+ accounts managed across the USA, UK, Europe, UAE and Saudi Arabia.";
+  "I build and grow Amazon brands. $483K in ad sales at 16.92% ACoS, 15+ accounts managed, and real screenshots behind every result.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 </ul>
               </div>
             </div>
-            <p className="end">© 2026 Hassan Iqbal</p>
+            <p className="end">© {new Date().getFullYear()} Hassan Iqbal</p>
           </div>
         </footer>
         <a className="fab" href={wa()} aria-label="Message Hassan on WhatsApp">

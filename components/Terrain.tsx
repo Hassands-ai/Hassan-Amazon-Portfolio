@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-/** A field of points that rises to the right and changes color with height: blue, teal, green, then amber. */
-const stops = [[47, 107, 255], [26, 190, 214], [46, 214, 149], [255, 184, 58]];
+/** A field of points that rises to the right and changes color with height: deep blue, steel, sand, then gold. */
+const stops = [[38, 84, 158], [74, 128, 190], [206, 178, 128], [255, 190, 84]];
 const palette = Array.from({ length: 32 }, (_, i) => {
   const t = (i / 31) * (stops.length - 1);
   const k = Math.min(stops.length - 2, Math.floor(t));
